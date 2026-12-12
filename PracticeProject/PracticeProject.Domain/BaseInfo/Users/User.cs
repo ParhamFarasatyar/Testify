@@ -24,6 +24,12 @@ public class User : IEntity
     public Person Person { get; set; }
 
     public Role Role { get; set; }
+    
+    public SkillLevel? SkillLevel { get; set; }
+    
+    public int TotalXp { get; set; }
+    
+    public decimal Rate { get; set; }
 
     public string Email { get; set; }
 
