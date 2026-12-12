@@ -59,9 +59,13 @@
     <Compile Include="DataAccess\BaseInfos\Security\Pbkdf2PasswordHasher.cs" />
     <Compile Include="DataAccess\BaseInfos\UserManagement\SearchUsers.cs" />
     <Compile Include="DataAccess\BaseInfos\UserManagement\UserDataAccess.cs" />
+    <Compile Include="EntityConfigurations\Answers\AnswerConfiguration.cs" />
+    <Compile Include="EntityConfigurations\ExamAttempts\ExamAttemptConfiguration.cs" />
     <Compile Include="EntityConfigurations\Exams\ExamConfiguration.cs" />
     <Compile Include="EntityConfigurations\Logs\LogConfiguration.cs" />
     <Compile Include="EntityConfigurations\Persons\PersonConfiguration.cs" />
+    <Compile Include="EntityConfigurations\Questions\QuestionConfiguration.cs" />
+    <Compile Include="EntityConfigurations\Questions\QuestionOptionConfiguration.cs" />
     <Compile Include="EntityConfigurations\Users\UserConfiguration.cs" />
     <Compile Include="Migrations\202610310659388_Init.cs" />
     <Compile Include="Migrations\202610310659388_Init.Designer.cs">
