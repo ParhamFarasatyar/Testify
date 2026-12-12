@@ -15,16 +15,6 @@ public class ExamConfiguration : EntityTypeConfiguration<Exam>
         
         HasRequired(e => e.Instructor).WithMany().HasForeignKey(e => e.InstructorId);
         
-        Property(e => e.InstructorId).HasColumnAnnotation(
-            IndexAnnotation.AnnotationName,
-            new IndexAnnotation(
-                new IndexAttribute("IX_Exam_InstructorId")
-                {
-                    IsUnique = true
-                }
-            )
-        );
-        
         Property(e => e.State).IsRequired();
         
         Property(e => e.Title).IsRequired().HasMaxLength(50);
@@ -33,15 +23,15 @@ public class ExamConfiguration : EntityTypeConfiguration<Exam>
 
         Property(e => e.Difficulty).IsRequired();
 
-        HasMany(e => e.Questions).WithRequired().HasForeignKey(q => q.ExamId);
+        HasMany(e => e.Questions).WithRequired(q => q.Exam).HasForeignKey(q => q.ExamId);
         
         Property(e => e.TimeLimit).IsRequired();
         
         Property(e => e.CreatedAt).IsRequired();
         
-        Property(e => e.StartedAt).IsRequired();
+        Property(e => e.StartedAt).IsOptional();
         
-        Property(e => e.FinishedAt).IsRequired();
+        Property(e => e.FinishedAt).IsOptional();
 
         Property(e => e.UpdatedAt).IsRequired();
 
@@ -49,6 +39,6 @@ public class ExamConfiguration : EntityTypeConfiguration<Exam>
         
         Property(e => e.IncorrectAnswersPerNegativePoint).IsOptional();
 
-        Property(e => e.Token).IsRequired();
+        Property(e => e.Token).IsRequired().HasMaxLength(200);
     }
 }

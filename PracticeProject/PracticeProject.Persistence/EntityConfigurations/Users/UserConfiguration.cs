@@ -23,7 +23,24 @@ public class UserConfiguration : EntityTypeConfiguration<User>
             )
         );
 
-        Property(u => u.Email).IsRequired().HasMaxLength(250);
+        Property(u => u.SkillLevel).IsOptional();
+
+        Property(u => u.TotalXp).IsOptional();
+
+        Property(u => u.Rate).IsRequired().HasPrecision(3, 2);
+        
+        Property(u => u.Email)
+            .IsRequired()
+            .HasMaxLength(250)
+            .HasColumnAnnotation(
+                IndexAnnotation.AnnotationName,
+                new IndexAnnotation(
+                    new IndexAttribute("IX_User_Email")
+                    {
+                        IsUnique = true
+                    }
+                )
+            );
 
         Property(u => u.Password).IsRequired().HasMaxLength(500);
     }
