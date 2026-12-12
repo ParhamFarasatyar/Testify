@@ -1,7 +1,11 @@
 ﻿using System.Data.Entity;
 using System.Linq;
 using PracticeProject.Application;
+using PracticeProject.Domain.BaseInfo.Answers;
+using PracticeProject.Domain.BaseInfo.ExamAttempts;
+using PracticeProject.Domain.BaseInfo.Exams;
 using PracticeProject.Domain.BaseInfo.Persons;
+using PracticeProject.Domain.BaseInfo.Questions;
 using PracticeProject.Domain.BaseInfo.Users;
 using PracticeProject.Persistence.EntityConfigurations.Logs;
 using PracticeProject.Persistence.EntityConfigurations.Persons;
@@ -14,6 +18,16 @@ public class DataBaseContext() : DbContext("name=PracticeProject"), IDb
     public DbSet<User> Users { get; set; }
 
     public DbSet<Person> Persons { get; set; }
+    
+    public DbSet<Exam> Exams { get; set; }
+    
+    public DbSet<Question>  Questions { get; set; }
+    
+    public DbSet<QuestionOption>  QuestionOptions { get; set; }
+    
+    public DbSet<ExamAttempt>  ExamAttempts { get; set; }
+    
+    public DbSet<Answer>  Answers { get; set; }
 
     IQueryable<TEntity> IDb.Query<TEntity>()
     {
