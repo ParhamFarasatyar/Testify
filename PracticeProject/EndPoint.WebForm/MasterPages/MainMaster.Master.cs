@@ -26,11 +26,11 @@ public partial class MainMaster : MasterPage
         }
 
         var isAdmin = user.Role == Role.Admin;
-        var isInstructor = user.Role == Role.Instructor;
+        var isUser = user.Role == Role.Instructor || user.Role == Role.Student;
 
         phGuestNavbar.Visible = false;
         phAdminNavbar.Visible = isAdmin;
-        phUserNavbar.Visible = isInstructor;
+        phUserNavbar.Visible = isUser;
 
         var fullName = user.FullName ?? "";
 
@@ -41,7 +41,7 @@ public partial class MainMaster : MasterPage
             var currentPage =
                 Path.GetFileName(Request.AppRelativeCurrentExecutionFilePath);
 
-            if (currentPage.Equals(
+            if (currentPage!.Equals(
                     "Logs.aspx",
                     StringComparison.OrdinalIgnoreCase))
             {
@@ -54,7 +54,7 @@ public partial class MainMaster : MasterPage
                 hlAdminNavigation.NavigateUrl = "~/Logs.aspx";
             }
         }
-        else if (isInstructor)
+        else if (isUser)
         {
             lblUserFullName.Text = fullName;
         }
