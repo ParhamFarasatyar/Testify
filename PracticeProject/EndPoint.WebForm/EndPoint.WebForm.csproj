@@ -118,7 +118,6 @@
     <Content Include="Assets\Styles\Theme.css" />
     <Content Include="Assets\Styles\PageLoaderStyle.css" />
     <Content Include="Assets\Styles\ToastStyle.css" />
-    <Content Include="Assets\Videos\usersPageVideo.mp4" />
     <Content Include="Controls\AgeTextBox.ascx" />
     <Content Include="Controls\EmailTexttBox.ascx" />
     <Content Include="Controls\PasswordTextBox.ascx" />
