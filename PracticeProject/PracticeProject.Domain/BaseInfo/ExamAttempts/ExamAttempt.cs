@@ -7,6 +7,11 @@ namespace PracticeProject.Domain.BaseInfo.ExamAttempts;
 
 public class ExamAttempt : IEntity
 {
+    public ExamAttempt()
+    {
+        Answers = new List<Answer>();
+    }
+    
     public int Id { get; set; }
     
     public int StudentId { get; set; }
