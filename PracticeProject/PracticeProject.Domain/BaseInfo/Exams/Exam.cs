@@ -17,6 +17,8 @@ public class Exam : IEntity
     
     public User Instructor { get; set; }
     
+    public ExamState State { get; set; }
+    
     public string Title { get; set; }
     
     public string Description { get; set; }
