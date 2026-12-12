@@ -55,6 +55,7 @@
     <Compile Include="BaseInfo\Answers\Answer.cs" />
     <Compile Include="BaseInfo\ExamAttempts\ExamAttempt.cs" />
     <Compile Include="BaseInfo\Exams\Exam.cs" />
+    <Compile Include="BaseInfo\Exams\ExamState.cs" />
     <Compile Include="BaseInfo\Questions\Question.cs" />
     <Compile Include="BaseInfo\Questions\QuestionOption.cs" />
     <Compile Include="BaseInfo\Users\SkillLevel.cs" />
