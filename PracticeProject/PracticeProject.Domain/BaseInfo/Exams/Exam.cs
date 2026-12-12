@@ -5,7 +5,7 @@ using PracticeProject.Domain.BaseInfo.Users;
 
 namespace PracticeProject.Domain.BaseInfo.Exams;
 
-public class Exam
+public class Exam : IEntity
 {
     public Exam()
     {

@@ -3,7 +3,7 @@ using PracticeProject.Domain.BaseInfo.Users;
 
 namespace PracticeProject.Domain.BaseInfo.Questions;
 
-public class Question
+public class Question : IEntity
 {
     public int Id { get; set; }
     

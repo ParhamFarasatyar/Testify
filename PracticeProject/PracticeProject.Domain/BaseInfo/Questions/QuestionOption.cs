@@ -1,6 +1,6 @@
 ﻿namespace PracticeProject.Domain.BaseInfo.Questions;
 
-public class QuestionOption
+public class QuestionOption : IEntity
 {
     public int Id { get; set; }
     
