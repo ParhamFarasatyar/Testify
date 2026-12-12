@@ -31,15 +31,15 @@ public class Exam : IEntity
     
     public DateTime CreatedAt { get; set; }
     
-    public DateTime StartedAt { get; set; }
+    public DateTime? StartedAt { get; set; }
     
-    public DateTime FinishedAt { get; set; }
+    public DateTime? FinishedAt { get; set; }
     
     public DateTime UpdatedAt { get; set; }
     
     public bool HasNegativePoint { get; set; }
     
-    public int IncorrectAnswersPerNegativePoint { get; set; }
+    public int? IncorrectAnswersPerNegativePoint { get; set; }
     
     public string Token { get; set; }
 }

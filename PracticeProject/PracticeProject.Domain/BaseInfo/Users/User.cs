@@ -27,7 +27,7 @@ public class User : IEntity
     
     public SkillLevel? SkillLevel { get; set; }
     
-    public int TotalXp { get; set; }
+    public int? TotalXp { get; set; }
     
     public decimal Rate { get; set; }
 
