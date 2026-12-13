@@ -52,12 +52,20 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="BaseInfos\ExamManagement\CreateExam\CreateExam.cs" />
+    <Compile Include="BaseInfos\ExamManagement\CreateExam\ICreateExam.cs" />
     <Compile Include="BaseInfos\Extensions\QueryableExtensions.cs" />
     <Compile Include="BaseInfos\GetPage\GetPage.cs" />
     <Compile Include="BaseInfos\GetPage\IGetPage.cs" />
     <Compile Include="BaseInfos\IExamDataAccess.cs" />
     <Compile Include="BaseInfos\ILogDataAccess.cs" />
     <Compile Include="BaseInfos\IPersonDataAccess.cs" />
+    <Compile Include="BaseInfos\IQuestionDataAccess.cs" />
+    <Compile Include="BaseInfos\IQuestionOptionDataAccess.cs" />
+    <Compile Include="BaseInfos\QuestionManagement\CreateQuestionOption\CreateQuestionOption.cs" />
+    <Compile Include="BaseInfos\QuestionManagement\CreateQuestionOption\ICreateQuestionOption.cs" />
+    <Compile Include="BaseInfos\QuestionManagement\CreateQuestion\CreateQuestion.cs" />
+    <Compile Include="BaseInfos\QuestionManagement\CreateQuestion\ICreateQuestion.cs" />
     <Compile Include="SystemManagement\LogManagement\CreateLog\CreateLog.cs" />
     <Compile Include="SystemManagement\LogManagement\CreateLog\ICreateLog.cs" />
     <Compile Include="SystemManagement\LogManagement\GetLogs\GetLogs.cs" />

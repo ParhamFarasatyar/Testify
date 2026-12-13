@@ -53,6 +53,9 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Contexts\DataBaseContext.cs" />
+    <Compile Include="DataAccess\BaseInfos\ExamManagement\ExamDataAcces.cs" />
+    <Compile Include="DataAccess\BaseInfos\QuestionManagement\QuestionDataAccess.cs" />
+    <Compile Include="DataAccess\BaseInfos\QuestionManagement\QuestionOptionDataAccess.cs" />
     <Compile Include="DataAccess\SystemManagement\LogManagement\LogDataAccess.cs" />
     <Compile Include="DataAccess\BaseInfos\PersonManagement\PersonDataAccess.cs" />
     <Compile Include="DataAccess\BaseInfos\PersonManagement\SearchPersons.cs" />
@@ -103,6 +106,10 @@
     <Compile Include="Migrations\202612130549412_NewEntitiesAdded.Designer.cs">
       <DependentUpon>202612130549412_NewEntitiesAdded.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\202612130907168_ConfigureExamProperty.cs" />
+    <Compile Include="Migrations\202612130907168_ConfigureExamProperty.Designer.cs">
+      <DependentUpon>202612130907168_ConfigureExamProperty.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
@@ -147,6 +154,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\202612130549412_NewEntitiesAdded.resx">
       <DependentUpon>202612130549412_NewEntitiesAdded.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202612130907168_ConfigureExamProperty.resx">
+      <DependentUpon>202612130907168_ConfigureExamProperty.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
