@@ -30,16 +30,7 @@ namespace EndPoint.WebForm
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox tboxTitle;
-
-        /// <summary>
-        /// rfvTitle control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.RequiredFieldValidator rfvTitle;
+        protected global::EndPoint.WebForm.Controls.StringTextBox tboxTitle;
 
         /// <summary>
         /// tboxDescription control.
@@ -60,6 +51,15 @@ namespace EndPoint.WebForm
         protected global::System.Web.UI.WebControls.DropDownList ddlState;
 
         /// <summary>
+        /// rfvState control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.RequiredFieldValidator rfvState;
+
+        /// <summary>
         /// ddlDifficulty control.
         /// </summary>
         /// <remarks>
@@ -69,31 +69,22 @@ namespace EndPoint.WebForm
         protected global::System.Web.UI.WebControls.DropDownList ddlDifficulty;
 
         /// <summary>
+        /// rfvDifficulty control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.RequiredFieldValidator rfvDifficulty;
+
+        /// <summary>
         /// tboxTimeLimit control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox tboxTimeLimit;
-
-        /// <summary>
-        /// rfvTimeLimit control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.RequiredFieldValidator rfvTimeLimit;
-
-        /// <summary>
-        /// rvTimeLimit control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.RangeValidator rvTimeLimit;
+        protected global::EndPoint.WebForm.Controls.RangeTextBox tboxTimeLimit;
 
         /// <summary>
         /// chkHasNegativePoint control.
@@ -111,7 +102,7 @@ namespace EndPoint.WebForm
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox tboxNegativePoint;
+        protected global::EndPoint.WebForm.Controls.RangeTextBox tboxNegativePoint;
 
         /// <summary>
         /// hdnQuestions control.

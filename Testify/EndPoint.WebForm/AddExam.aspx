@@ -1,4 +1,6 @@
 ﻿<%@ Page Title="Title" Language="C#" MasterPageFile="~/MasterPages/MainMaster.Master" CodeBehind="~/AddExam.aspx.cs" Inherits="EndPoint.WebForm.AddExam" %>
+<%@ Register tagPrefix="string" tagName="StringTextBox" src="Controls/StringTextBox.ascx" %>
+<%@ Register tagPrefix="range" tagName="RangeTextBox" src="Controls/RangeTextBox.ascx" %>
 
 <asp:Content runat="server" ID="HeadSection" ContentPlaceHolderID="HeadContent">
     <link href="./Assets/Styles/CreateExamStyle.css" rel="stylesheet" />
@@ -48,19 +50,14 @@
 
                 <div class="form-group full-width">
                     <label for="<%= tboxTitle.ClientID %>">Title</label>
-                    <asp:TextBox
+                    <string:StringTextBox
                         ID="tboxTitle"
                         runat="server"
                         CssClass="form-control"
                         Placeholder="Enter exam title"
-                        MaxLength="50" />
-                    <asp:RequiredFieldValidator
-                        ID="rfvTitle"
-                        runat="server"
-                        ControlToValidate="tboxTitle"
-                        ErrorMessage="Title is required (maximum 50 characters)"
-                        Display="Dynamic"
-                        CssClass="validation-message" />
+                        MaxLength="50"
+                        IsRequired="True"
+                        RequiredErrorMessage="Title is required (maximum 50 characters)"/>
                 </div>
 
                 <div class="form-group full-width">
@@ -80,46 +77,53 @@
                     <div class="form-group">
                         <label for="<%= ddlState.ClientID %>">State</label>
                         <asp:DropDownList ID="ddlState" runat="server" CssClass="form-control">
-                            <asp:ListItem Text="Published" Value="Published" />
-                            <asp:ListItem Text="Closed" Value="Closed" />
+                            <asp:ListItem Text="Choose exam state" Value="" />
+                            <asp:ListItem Text="Published" Value="0" />
+                            <asp:ListItem Text="Closed" Value="1" />
                         </asp:DropDownList>
+                        <asp:RequiredFieldValidator
+                            ID="rfvState"
+                            CssClass="validation-message"
+                            runat="server"
+                            ControlToValidate="ddlState"
+                            InitialValue=""
+                            ErrorMessage="Please choose a state for exam"
+                            Display="Dynamic">
+                        </asp:RequiredFieldValidator>
                     </div>
 
                     <div class="form-group">
                         <label for="<%= ddlDifficulty.ClientID %>">Difficulty</label>
                         <asp:DropDownList ID="ddlDifficulty" runat="server" CssClass="form-control">
-                            <asp:ListItem Text="Beginner" Value="Beginner" />
-                            <asp:ListItem Text="MidLevel" Value="MidLevel" />
-                            <asp:ListItem Text="Advanced" Value="Advanced" />
+                            <asp:ListItem Text="Select exam difficulty" Value=""/>
+                            <asp:ListItem Text="Beginner" Value="0" />
+                            <asp:ListItem Text="MidLevel" Value="1" />
+                            <asp:ListItem Text="Advanced" Value="2" />
                         </asp:DropDownList>
+                        <asp:RequiredFieldValidator
+                            ID="rfvDifficulty"
+                            CssClass="validation-message"
+                            runat="server"
+                            ControlToValidate="ddlDifficulty"
+                            InitialValue=""
+                            ErrorMessage="Please choose the exam difficulty"
+                            Display="Dynamic">
+                        </asp:RequiredFieldValidator>
                     </div>
 
                     <div class="form-group">
                         <label for="<%= tboxTimeLimit.ClientID %>">Time Limit (minutes)</label>
-                        <asp:TextBox
+                        <range:RangeTextBox
                             ID="tboxTimeLimit"
                             runat="server"
                             CssClass="form-control"
-                            TextMode="Number"
-                            Min="1"
-                            placeholder="Enter time limit" />
-                        <asp:RequiredFieldValidator
-                            ID="rfvTimeLimit"
-                            runat="server"
-                            ControlToValidate="tboxTimeLimit"
-                            ErrorMessage="Time limit is required"
-                            Display="Dynamic"
-                            CssClass="validation-message" />
-                        <asp:RangeValidator
-                            ID="rvTimeLimit"
-                            runat="server"
-                            ControlToValidate="tboxTimeLimit"
-                            Type="Integer"
-                            MinimumValue="1"
-                            MaximumValue="1440"
-                            ErrorMessage="Time limit must be between 1 and 1440 minutes"
-                            Display="Dynamic"
-                            CssClass="validation-message" />
+                            Placeholder="Enter time limit" 
+                            IsRequired="True"
+                            RequiredErrorMessage="Time limit is required"
+                            UseRange="True"
+                            RangeErrorMessage="Time limit must be between 1 and 180 minutes"
+                            RangeMinValue="1"
+                            RangeMaxValue="180"/>
                     </div>
 
                     <div class="form-group">
@@ -130,13 +134,11 @@
                                 runat="server"
                                 CssClass="check-label"
                                 Text="Use negative point" />
-                            <asp:TextBox
+                            <range:RangeTextBox
                                 ID="tboxNegativePoint"
                                 runat="server"
                                 CssClass="form-control negative-point-input"
-                                TextMode="Number"
-                                Min="1"
-                                placeholder="Incorrect answers" />
+                                Placeholder="Incorrect answers" />
                         </div>
                         <span class="field-hint">Incorrect answers needed for one negative point</span>
                     </div>
