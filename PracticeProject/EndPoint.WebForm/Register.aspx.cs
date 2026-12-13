@@ -1,8 +1,8 @@
 ﻿using System;
 using EndPoint.WebForm.Helpers;
-using PracticeProject.Application.BaseInfos.UserManagement.CreateUser;
-using PracticeProject.Domain.BaseInfo.Persons;
-using PracticeProject.Domain.BaseInfo.Users;
+using Testify.Application.BaseInfos.UserManagement.CreateUser;
+using Testify.Domain.BaseInfo.Persons;
+using Testify.Domain.BaseInfo.Users;
 
 namespace EndPoint.WebForm;
 

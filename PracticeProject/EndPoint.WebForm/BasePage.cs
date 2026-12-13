@@ -1,8 +1,8 @@
 using System;
 using System.Web.UI;
 using EndPoint.WebForm.Helpers;
-using PracticeProject.Domain.BaseInfo.Users;
-using PracticeProject.Domain.Exceptions;
+using Testify.Domain.BaseInfo.Users;
+using Testify.Domain.Exceptions;
 
 namespace EndPoint.WebForm;
 

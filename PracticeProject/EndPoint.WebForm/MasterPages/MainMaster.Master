@@ -5,7 +5,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>
-        <asp:ContentPlaceHolder ID="TitleContent" runat="server">PracticeProject</asp:ContentPlaceHolder>
+        <asp:ContentPlaceHolder ID="TitleContent" runat="server">Testify</asp:ContentPlaceHolder>
     </title>
     <link rel="stylesheet" href="<%= ResolveUrl("~/Assets/Styles/Theme.css") %>" />
     <link rel="stylesheet" href="<%= ResolveUrl("~/Assets/Styles/ToastStyle.css") %>" />
@@ -17,8 +17,8 @@
 
         <nav class="navbar">
             <a href="<%= ResolveUrl("~/HomePage.aspx") %>" class="logo">
-                <span class="logo-icon">P</span>
-                <span>PracticeProject</span>
+                <span class="logo-icon">T</span>
+                <span>Testify</span>
             </a>
 
             <div class="nav-links">

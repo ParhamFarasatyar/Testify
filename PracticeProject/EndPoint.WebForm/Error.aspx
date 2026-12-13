@@ -4,7 +4,7 @@
     <link href="./Assets/Styles/ErrorStyle.css" rel="stylesheet" />
 </asp:Content>
 
-<asp:Content ID="TitleSection" runat="server" ContentPlaceHolderID="TitleContent">PracticeProject - Error</asp:Content>
+<asp:Content ID="TitleSection" runat="server" ContentPlaceHolderID="TitleContent">Testify - Error</asp:Content>
 
 <asp:Content ID="ErrorContent" runat="server" ContentPlaceHolderID="MainContent">
     <main class="error-container">
@@ -52,7 +52,7 @@
             </a>
 
             <p class="footer-text">
-                PracticeProject &copy; 2026
+                Testify &copy; 2026
             </p>
 
         </section>

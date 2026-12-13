@@ -1,4 +1,4 @@
-using PracticeProject.Domain.BaseInfo.Users;
+using Testify.Domain.BaseInfo.Users;
 
 namespace EndPoint.WebForm.Helpers;
 

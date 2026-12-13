@@ -1,7 +1,7 @@
 ﻿using System;
 using EndPoint.WebForm.Helpers;
-using PracticeProject.Application.BaseInfos.UserManagement.LoginUser;
-using PracticeProject.Domain.BaseInfo.Users;
+using Testify.Application.BaseInfos.UserManagement.LoginUser;
+using Testify.Domain.BaseInfo.Users;
 
 namespace EndPoint.WebForm;
 

@@ -112,5 +112,19 @@ namespace EndPoint.WebForm
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Literal litUserAgent;
+
+        /// <summary>
+        /// Master property.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated property.
+        /// </remarks>
+        public new EndPoint.WebForm.MasterPages.MainMaster Master
+        {
+            get
+            {
+                return ((EndPoint.WebForm.MasterPages.MainMaster)(base.Master));
+            }
+        }
     }
 }

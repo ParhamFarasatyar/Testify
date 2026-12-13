@@ -1,6 +1,6 @@
 ﻿using Autofac;
 using Autofac.Integration.Web;
-using PracticeProject.Application.SystemManagement.LogManagement.CreateLog;
+using Testify.Application.SystemManagement.LogManagement.CreateLog;
 using System;
 using System.Web;
 

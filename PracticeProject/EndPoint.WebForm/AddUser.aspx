@@ -9,7 +9,7 @@
 </asp:Content>
 
 <asp:Content runat="server" ID="TitleSection" ContentPlaceHolderID="TitleContent">
-    PracticeProject - Add User
+    Testify - Add User
 </asp:Content>
 
 <asp:Content runat="server" ID="AddUserContent" ContentPlaceHolderID="MainContent">

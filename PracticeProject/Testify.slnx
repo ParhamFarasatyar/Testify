@@ -1,0 +1,10 @@
+<Solution>
+    <Folder Name="/Src/">
+        <Project Path="EndPoint.WebForm/EndPoint.WebForm.csproj" Id="fc887211-cda7-4a00-9649-4cfbdd2dbe24"/>
+        <Project Path="Testify.Application/Testify.Application.csproj"
+                 Id="757a67b0-3b99-462d-a5f5-301647d1bf75"/>
+        <Project Path="Testify.Domain/Testify.Domain.csproj" Id="da845681-5e67-4349-9879-6bd6bcbbd6b8"/>
+        <Project Path="Testify.Persistence/Testify.Persistence.csproj"
+                 Id="ef77e83f-5e61-4f59-9ff8-244b4e15774e"/>
+    </Folder>
+</Solution>
