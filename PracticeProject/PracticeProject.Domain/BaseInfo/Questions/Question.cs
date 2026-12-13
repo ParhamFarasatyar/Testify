@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
+using PracticeProject.Domain.BaseInfo.Answers;
 using PracticeProject.Domain.BaseInfo.Exams;
-using PracticeProject.Domain.BaseInfo.Users;
 
 namespace PracticeProject.Domain.BaseInfo.Questions;
 
@@ -9,6 +9,7 @@ public class Question : IEntity
     public Question()
     {
         Options = new List<QuestionOption>();
+        Answers = new List<Answer>();
     }
     
     public int Id { get; set; }
@@ -24,4 +25,6 @@ public class Question : IEntity
     public int Grade { get; set; }
     
     public List<QuestionOption> Options { get; set; }
+
+    public List<Answer> Answers { get; set; }
 }
