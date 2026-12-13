@@ -42,7 +42,7 @@ public partial class Register : BasePage
             });
 
             SessionToast.SetSessionMessage(
-                $"Hi! Welcome to Practice Project {createdUser.Person.FirstName}",
+                $"Hi! Welcome to Testify {createdUser.Person.FirstName}",
                 MessageTypes.Success);
 
             if (createdUser.Role == Role.Instructor)

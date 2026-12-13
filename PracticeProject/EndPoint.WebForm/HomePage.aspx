@@ -9,10 +9,10 @@
         <div class="badge">
             ✦ &nbsp; Welcome to Testify
         </div>
-        <h1>A Project <span>For CRUD Operation</span></h1>
+        <h1>A Project <span>For Train Your Brain</span></h1>
         <p>
-            Welcome to Practice Project!
-        An environment for managing users with admin accessibility
+            Welcome to Testify!
+        An environment for managing exams and answering them by students
         </p>
     </section>
 

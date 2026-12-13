@@ -6,7 +6,7 @@
 </asp:Content>
 
 <asp:Content runat="server" ID="TitleSection" ContentPlaceHolderID="TitleContent">
-    PracticeProgect - Admin
+    Testify - Admin
 </asp:Content>
 
 <asp:Content runat="server" ID="AdminContent" ContentPlaceHolderID="MainContent">
