@@ -25,7 +25,10 @@ public class ExamAttemptConfiguration : EntityTypeConfiguration<ExamAttempt>
             )
         );
         
-        HasRequired(x => x.Exam).WithMany().HasForeignKey(x => x.ExamId);
+        HasRequired(x => x.Exam)
+            .WithMany(e => e.Attempts)
+            .HasForeignKey(x => x.ExamId)
+            .WillCascadeOnDelete(false);
         Property(x => x.ExamId).HasColumnAnnotation(
             IndexAnnotation.AnnotationName,
             new IndexAnnotation(

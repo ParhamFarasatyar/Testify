@@ -9,10 +9,39 @@ public class AnswerConfiguration : EntityTypeConfiguration<Answer>
 {
     public AnswerConfiguration()
     {
+        ToTable("Answers");
+
         HasKey(a => a.Id);
         
-        HasRequired(a => a.Question).WithMany().HasForeignKey(a => a.QuestionId);
-        
-        HasOptional(a => a.QuestionOption).WithMany().HasForeignKey(a => a.QuestionOptionId);
+        HasRequired(a => a.Question)
+            .WithMany(q => q.Answers)
+            .HasForeignKey(a => a.QuestionId)
+            .WillCascadeOnDelete(false);
+
+        HasOptional(a => a.QuestionOption)
+            .WithMany()
+            .HasForeignKey(a => a.QuestionOptionId);
+
+        Property(a => a.ExamAttemptId).HasColumnAnnotation(
+            IndexAnnotation.AnnotationName,
+            new IndexAnnotation(
+                new IndexAttribute("IX_Answer_ExamAttempt_Question")
+                {
+                    IsUnique = true,
+                    Order = 1
+                }
+            )
+        );
+
+        Property(a => a.QuestionId).HasColumnAnnotation(
+            IndexAnnotation.AnnotationName,
+            new IndexAnnotation(
+                new IndexAttribute("IX_Answer_ExamAttempt_Question")
+                {
+                    IsUnique = true,
+                    Order = 2
+                }
+            )
+        );
     }
 }

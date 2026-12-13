@@ -9,6 +9,8 @@ public class QuestionOptionConfiguration : EntityTypeConfiguration<QuestionOptio
 {
     public QuestionOptionConfiguration()
     {
+        ToTable("QuestionOptions");
+
         HasKey(o => o.Id);
         
         Property(o => o.Content).HasMaxLength(200).IsRequired();
