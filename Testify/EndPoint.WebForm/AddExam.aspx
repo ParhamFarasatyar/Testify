@@ -1,4 +1,4 @@
-﻿<%@ Page Title="Title" Language="C#" MasterPageFile="~/MasterPages/MainMaster.Master" CodeBehind="CreateExam.aspx.cs" Inherits="EndPoint.WebForm.CreateExam" %>
+﻿<%@ Page Title="Title" Language="C#" MasterPageFile="~/MasterPages/MainMaster.Master" CodeBehind="~/AddExam.aspx.cs" Inherits="EndPoint.WebForm.AddExam" %>
 
 <asp:Content runat="server" ID="HeadSection" ContentPlaceHolderID="HeadContent">
     <link href="./Assets/Styles/CreateExamStyle.css" rel="stylesheet" />

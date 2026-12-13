@@ -11,7 +11,7 @@ namespace EndPoint.WebForm
 {
 
 
-    public partial class CreateExam
+    public partial class AddExam
     {
 
         /// <summary>

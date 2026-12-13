@@ -10,7 +10,7 @@ using Testify.Domain.BaseInfo.Users;
 
 namespace EndPoint.WebForm;
 
-public partial class CreateExam : InstructorBasePage
+public partial class AddExam : InstructorBasePage
 {
     public ICreateExam CreateExamApp { get; set; }
     protected void Page_Load(object sender, EventArgs e)

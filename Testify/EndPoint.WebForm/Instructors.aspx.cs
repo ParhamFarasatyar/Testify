@@ -25,7 +25,7 @@ public partial class Instructors : InstructorBasePage
     
     protected void btnCreateExam_Click(object sender, EventArgs e)
     {
-        RedirectTo("./CreateExam.aspx");
+        RedirectTo("./AddExam.aspx");
     }
     protected void btnDeleteExam_Click(object sender, EventArgs e)
     {

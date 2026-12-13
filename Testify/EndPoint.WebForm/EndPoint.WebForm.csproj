@@ -125,7 +125,7 @@
     <Content Include="Controls\EmailTexttBox.ascx" />
     <Content Include="Controls\PasswordTextBox.ascx" />
     <Content Include="Controls\StringTextBox.ascx" />
-    <Content Include="CreateExam.aspx" />
+    <Content Include="AddExam.aspx" />
     <Content Include="EditUser.aspx" />
     <Content Include="Error.aspx" />
     <Content Include="HomePage.aspx" />
@@ -193,12 +193,12 @@
     <Compile Include="Controls\StringTextBox.ascx.designer.cs">
       <DependentUpon>StringTextBox.ascx</DependentUpon>
     </Compile>
-    <Compile Include="CreateExam.aspx.cs">
+    <Compile Include="AddExam.aspx.cs">
       <SubType>ASPXCodeBehind</SubType>
-      <DependentUpon>CreateExam.aspx</DependentUpon>
+      <DependentUpon>AddExam.aspx</DependentUpon>
     </Compile>
-    <Compile Include="CreateExam.aspx.designer.cs">
-      <DependentUpon>CreateExam.aspx</DependentUpon>
+    <Compile Include="AddExam.aspx.designer.cs">
+      <DependentUpon>AddExam.aspx</DependentUpon>
     </Compile>
     <Compile Include="EditUser.aspx.cs">
       <DependentUpon>EditUser.aspx</DependentUpon>
