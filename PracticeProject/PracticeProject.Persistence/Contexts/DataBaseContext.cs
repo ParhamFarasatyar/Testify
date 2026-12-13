@@ -7,8 +7,12 @@ using PracticeProject.Domain.BaseInfo.Exams;
 using PracticeProject.Domain.BaseInfo.Persons;
 using PracticeProject.Domain.BaseInfo.Questions;
 using PracticeProject.Domain.BaseInfo.Users;
+using PracticeProject.Persistence.EntityConfigurations.Answers;
+using PracticeProject.Persistence.EntityConfigurations.ExamAttempts;
+using PracticeProject.Persistence.EntityConfigurations.Exams;
 using PracticeProject.Persistence.EntityConfigurations.Logs;
 using PracticeProject.Persistence.EntityConfigurations.Persons;
+using PracticeProject.Persistence.EntityConfigurations.Questions;
 using PracticeProject.Persistence.EntityConfigurations.Users;
 
 namespace PracticeProject.Persistence.Contexts;
@@ -75,6 +79,11 @@ public class DataBaseContext() : DbContext("name=PracticeProject"), IDb
         modelBuilder.Configurations.Add(new UserConfiguration());
         modelBuilder.Configurations.Add(new PersonConfiguration());
         modelBuilder.Configurations.Add(new LogConfiguration());
+        modelBuilder.Configurations.Add(new ExamConfiguration());
+        modelBuilder.Configurations.Add(new QuestionConfiguration());
+        modelBuilder.Configurations.Add(new QuestionOptionConfiguration());
+        modelBuilder.Configurations.Add(new ExamAttemptConfiguration());
+        modelBuilder.Configurations.Add(new AnswerConfiguration());
 
         base.OnModelCreating(modelBuilder);
     }
