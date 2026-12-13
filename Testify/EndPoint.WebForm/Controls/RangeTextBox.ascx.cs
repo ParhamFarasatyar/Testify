@@ -4,7 +4,7 @@ using System.Web.UI;
 namespace EndPoint.WebForm.Controls;
 
 [ValidationProperty(nameof(Value))]
-public partial class AgeTextBox : UserControl
+public partial class RangeTextBox : UserControl
 {
     public int Value
     {
@@ -58,8 +58,8 @@ public partial class AgeTextBox : UserControl
     {
         rvInput.Enabled = UseRange;
         rvInput.ErrorMessage = RangeErrorMessage ?? string.Empty;
-        rvInput.MinimumValue = RangeMinValue ?? string.Empty;
-        rvInput.MaximumValue = RangeMaxValue ?? string.Empty;
+        rvInput.MinimumValue = RangeMinValue ?? "0";
+        rvInput.MaximumValue = RangeMaxValue ?? "100";
         rvInput.CssClass = ValidatorsCssClass ?? string.Empty;
     }
 

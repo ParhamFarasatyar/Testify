@@ -121,7 +121,7 @@
     <Content Include="Assets\Styles\Theme.css" />
     <Content Include="Assets\Styles\PageLoaderStyle.css" />
     <Content Include="Assets\Styles\ToastStyle.css" />
-    <Content Include="Controls\AgeTextBox.ascx" />
+    <Content Include="Controls\RangeTextBox.ascx" />
     <Content Include="Controls\EmailTexttBox.ascx" />
     <Content Include="Controls\PasswordTextBox.ascx" />
     <Content Include="Controls\StringTextBox.ascx" />
@@ -165,12 +165,12 @@
       <DependentUpon>Administrator.aspx</DependentUpon>
     </Compile>
     <Compile Include="BasePage.cs" />
-    <Compile Include="Controls\AgeTextBox.ascx.cs">
+    <Compile Include="Controls\RangeTextBox.ascx.cs">
       <SubType>ASPXCodeBehind</SubType>
-      <DependentUpon>AgeTextBox.ascx</DependentUpon>
+      <DependentUpon>RangeTextBox.ascx</DependentUpon>
     </Compile>
-    <Compile Include="Controls\AgeTextBox.ascx.designer.cs">
-      <DependentUpon>AgeTextBox.ascx</DependentUpon>
+    <Compile Include="Controls\RangeTextBox.ascx.designer.cs">
+      <DependentUpon>RangeTextBox.ascx</DependentUpon>
     </Compile>
     <Compile Include="Controls\EmailTexttBox.ascx.cs">
       <SubType>ASPXCodeBehind</SubType>

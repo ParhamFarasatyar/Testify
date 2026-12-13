@@ -1,4 +1,4 @@
-﻿<%@ Control Language="C#" CodeBehind="AgeTextBox.ascx.cs" Inherits="EndPoint.WebForm.Controls.AgeTextBox" %>
+﻿<%@ Control Language="C#" CodeBehind="~/Controls/RangeTextBox.ascx.cs" Inherits="EndPoint.WebForm.Controls.RangeTextBox" %>
 
 <asp:TextBox 
     ID="tboxInput"

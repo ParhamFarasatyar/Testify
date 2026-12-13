@@ -1,6 +1,6 @@
 ﻿<%@ Page Language="C#" MasterPageFile="~/MasterPages/MainMaster.Master" AutoEventWireup="true" CodeBehind="AddUser.aspx.cs" Inherits="EndPoint.WebForm.AddUser" %>
 <%@ Register tagPrefix="string" tagName="StringTextBox" src="Controls/StringTextBox.ascx" %>
-<%@ Register tagPrefix="age" tagName="AgeTextBox" src="Controls/AgeTextBox.ascx" %>
+<%@ Register tagPrefix="range" tagName="RangeTextBox" src="Controls/RangeTextBox.ascx" %>
 <%@ Register tagPrefix="email" tagName="EmailTextBox" src="Controls/EmailTexttBox.ascx" %>
 <%@ Register tagPrefix="password" tagName="PasswordTextBox" src="Controls/PasswordTextBox.ascx" %>
 
@@ -77,7 +77,7 @@
 
                     <div class="form-group">
                         <label for="<%= tboxAge.ClientID %>">Age</label>
-                        <age:AgeTextBox
+                        <range:RangeTextBox
                             ID="tboxAge"
                             runat="server"
                             Placeholder="Enter age"
@@ -88,7 +88,7 @@
                             RangeErrorMessage="Age must be between 18 and 80"
                             RangeMinValue="18"
                             RangeMaxValue="80"
-                            ValidatorsCssClass="validation-message"></age:AgeTextBox>
+                            ValidatorsCssClass="validation-message"></range:RangeTextBox>
                     </div>
 
                     <div class="form-group">

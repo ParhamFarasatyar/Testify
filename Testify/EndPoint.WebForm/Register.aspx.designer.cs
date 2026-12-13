@@ -39,7 +39,7 @@ namespace EndPoint.WebForm
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::EndPoint.WebForm.Controls.AgeTextBox tboxAge;
+        protected global::EndPoint.WebForm.Controls.RangeTextBox tboxAge;
 
         /// <summary>
         /// ddlGender control.

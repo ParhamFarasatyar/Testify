@@ -1,6 +1,6 @@
 ﻿<%@ Page Language="C#" MasterPageFile="~/MasterPages/MainMaster.Master" AutoEventWireup="true" CodeBehind="Register.aspx.cs" Inherits="EndPoint.WebForm.Register" %>
 <%@ Register tagPrefix="string" tagName="StringTextBox" src="Controls/StringTextBox.ascx" %>
-<%@ Register tagPrefix="age" tagName="AgeTextBox" src="Controls/AgeTextBox.ascx" %>
+<%@ Register tagPrefix="range" tagName="RangeTextBox" src="Controls/RangeTextBox.ascx" %>
 <%@ Register tagPrefix="email" tagName="EmailTextBox" src="Controls/EmailTexttBox.ascx" %>
 <%@ Register tagPrefix="password" tagName="PasswordTextBox" src="Controls/PasswordTextBox.ascx" %>
 
@@ -42,7 +42,7 @@
                     MaxLength="100">
                 </string:StringTextBox>
 
-                <age:AgeTextBox
+                <range:RangeTextBox
                     ID="tboxAge"
                     runat="server"
                     Placeholder="Age"
@@ -53,7 +53,7 @@
                     RangeErrorMessage="Age should between 18 to 80"
                     RangeMinValue="18"
                     RangeMaxValue="80">
-                </age:AgeTextBox>
+                </range:RangeTextBox>
 
                 <asp:DropDownList
                     ID="ddlGender"

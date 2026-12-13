@@ -11,7 +11,7 @@ namespace EndPoint.WebForm.Controls
 {
 
 
-    public partial class AgeTextBox
+    public partial class RangeTextBox
     {
 
         /// <summary>
