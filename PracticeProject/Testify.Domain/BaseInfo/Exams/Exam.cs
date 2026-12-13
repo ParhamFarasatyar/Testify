@@ -12,6 +12,7 @@ public class Exam : IEntity
     {
         Questions = new List<Question>();
         Attempts = new List<ExamAttempt>();
+        Token = $"exam_{Guid.NewGuid()}";
     }
     
     public int Id { get; set; }
