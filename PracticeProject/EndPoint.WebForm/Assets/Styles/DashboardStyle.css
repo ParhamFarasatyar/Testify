@@ -1,0 +1,196 @@
+/* Instructor and student dashboards - shared look comes from Theme.css */
+
+.dashboard-layout {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+    width: min(94%, 1240px);
+    margin: 0 auto;
+    padding: 36px 0 60px;
+}
+
+/* -------------------- Side menu -------------------- */
+
+.side-menu {
+    position: sticky;
+    top: 94px;
+    padding: 24px 20px;
+}
+
+.profile-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 6px 0 2px;
+    text-align: center;
+    border-radius: var(--radius);
+    transition: background .25s var(--ease);
+}
+
+.profile-link:hover {
+    background: rgba(96, 165, 250, .07);
+}
+
+.profile-avatar {
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    width: 88px;
+    height: 88px;
+    margin: 0 auto;
+    padding: 0;
+    line-height: 0;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 2px solid var(--stroke-strong);
+    border-radius: 50%;
+    box-shadow: 0 0 28px rgba(59, 130, 246, .18);
+    transition: transform .25s var(--ease), border-color .25s var(--ease);
+}
+
+.profile-avatar:hover {
+    transform: scale(1.04);
+    border-color: var(--accent);
+}
+
+.profile-avatar svg {
+    display: block;
+    width: 42px;
+    height: 42px;
+    margin: 0 auto;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.profile-name {
+    color: var(--text);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.profile-role {
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: .4px;
+}
+
+.profile-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 16px;
+    padding: 16px;
+    background: rgba(8, 14, 26, .45);
+    border: 1px solid var(--stroke-soft);
+    border-radius: var(--radius);
+}
+
+.profile-panel .detail-item {
+    margin-bottom: 0;
+}
+
+.profile-panel .detail-item label {
+    margin-bottom: 4px;
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: .6px;
+    text-transform: uppercase;
+}
+
+/* Short values, so no monospace scroll box here */
+.profile-panel .detail-item pre {
+    max-height: none;
+    padding: 0;
+    overflow: visible;
+    color: var(--text);
+    background: none;
+    border: none;
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.profile-panel .detail-item .back-button {
+    width: 100%;
+    justify-content: center;
+}
+
+.side-menu .menu {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--stroke-soft);
+}
+
+.side-menu .menu-link {
+    justify-content: flex-start;
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 14px;
+    font-size: 13px;
+}
+
+/* -------------------- Main panel -------------------- */
+
+.main-panel {
+    min-width: 0;
+}
+
+.main-panel > .page-header {
+    align-items: flex-start;
+    margin-bottom: 24px;
+    text-align: left;
+}
+
+.main-panel > .page-header .header-icon {
+    width: 54px;
+    height: 54px;
+    margin: 0 0 14px;
+    border-radius: 16px;
+}
+
+.main-panel > .page-header .header-icon svg {
+    width: 26px;
+    height: 26px;
+}
+
+.main-panel > .page-header h1 {
+    font-size: clamp(24px, 3.4vw, 32px);
+    letter-spacing: -.5px;
+}
+
+.main-panel > .content-card {
+    padding: 26px 28px 22px;
+}
+
+/* -------------------- Responsive -------------------- */
+
+@media (max-width: 1000px) {
+    .dashboard-layout {
+        grid-template-columns: 1fr;
+        padding-top: 24px;
+    }
+
+    .side-menu {
+        position: static;
+    }
+}
+
+@media (max-width: 650px) {
+    .main-panel > .content-card {
+        padding: 18px;
+    }
+
+    .side-menu {
+        padding: 20px 16px;
+    }
+}

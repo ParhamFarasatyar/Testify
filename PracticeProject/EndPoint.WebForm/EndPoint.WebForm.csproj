@@ -110,6 +110,7 @@
     <Content Include="Assets\Styles\AccessDeniedStyle.css" />
     <Content Include="Assets\Styles\AddUserStyle.css" />
     <Content Include="Assets\Styles\AdministratorStyle.css" />
+    <Content Include="Assets\Styles\DashboardStyle.css" />
     <Content Include="Assets\Styles\EditUserStyle.css" />
     <Content Include="Assets\Styles\ErrorStyle.css" />
     <Content Include="Assets\Styles\HomePageStyle.css" />
