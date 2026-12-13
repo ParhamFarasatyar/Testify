@@ -19,7 +19,7 @@ public class ExamConfiguration : EntityTypeConfiguration<Exam>
         
         Property(e => e.Title).IsRequired().HasMaxLength(50);
         
-        Property(e => e.Description).IsRequired().HasMaxLength(150);
+        Property(e => e.Description).IsOptional().HasMaxLength(150);
 
         Property(e => e.Difficulty).IsRequired();
 
