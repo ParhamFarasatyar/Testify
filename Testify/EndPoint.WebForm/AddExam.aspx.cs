@@ -20,23 +20,28 @@ public partial class AddExam : InstructorBasePage
 
     protected void btnCreateExam_Click(object sender, EventArgs e)
     {
-        var questions = new JavaScriptSerializer().Deserialize<List<Question>>(hdnQuestions.Value);
-        
-        var request = new ICreateExam.Request
+        TryCatchException(() =>
         {
-            InstructorId = AuthCookie.Get().UserId,
-            State = (ExamState)Convert.ToInt32(ddlState.SelectedValue),
-            Title = tboxTitle.Text,
-            Description = tboxTitle.Text,
-            Difficulty = (SkillLevel)Convert.ToInt32(ddlDifficulty.SelectedValue),
-            Questions = questions,
-            TimeLimit = Convert.ToInt32(tboxTimeLimit.Text),
-            HasNegativePoint = chkHasNegativePoint.Checked,
-            IncorrectAnswersPerNegativePoint = Convert.ToInt32(tboxNegativePoint.Text)
-        };
-
-        var exam = CreateExamApp.Respond(request);
+            var questions = new JavaScriptSerializer().Deserialize<List<Question>>(hdnQuestions.Value);
         
-        SessionToast.SetSessionMessage($"New exam \"{exam.Title.Substring(0, Math.Min(exam.Title.Length, 5))}\" created");
+            var request = new ICreateExam.Request
+            {
+                InstructorId = AuthCookie.Get().UserId,
+                State = (ExamState)Convert.ToInt32(ddlState.SelectedValue),
+                Title = tboxTitle.Value,
+                Description = string.IsNullOrWhiteSpace(tboxTitle.Value) ? null : tboxTitle.Value,
+                Difficulty = (SkillLevel)Convert.ToInt32(ddlDifficulty.SelectedValue),
+                Questions = questions,
+                TimeLimit = tboxTimeLimit.Value,
+                HasNegativePoint = chkHasNegativePoint.Checked,
+                IncorrectAnswersPerNegativePoint = tboxNegativePoint.Value == 0 ? null : tboxNegativePoint.Value
+            };
+
+            var exam = CreateExamApp.Respond(request);
+        
+            SessionToast.SetSessionMessage($"New exam created", MessageTypes.Success);
+            
+            RedirectTo("~/Instructors.aspx");
+        }, this);
     }
 }
