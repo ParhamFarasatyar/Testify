@@ -104,12 +104,14 @@
     <Content Include="AccessDenied.aspx" />
     <Content Include="AddUser.aspx" />
     <Content Include="Administrator.aspx" />
+    <Content Include="Assets\Scripts\CreateExamScript.js" />
     <Content Include="Assets\Scripts\FormScripts.js" />
     <Content Include="Assets\Scripts\PageLoaderScript.js" />
     <Content Include="Assets\Scripts\ToastScript.js" />
     <Content Include="Assets\Styles\AccessDeniedStyle.css" />
     <Content Include="Assets\Styles\AddUserStyle.css" />
     <Content Include="Assets\Styles\AdministratorStyle.css" />
+    <Content Include="Assets\Styles\CreateExamStyle.css" />
     <Content Include="Assets\Styles\DashboardStyle.css" />
     <Content Include="Assets\Styles\EditUserStyle.css" />
     <Content Include="Assets\Styles\ErrorStyle.css" />
@@ -123,6 +125,7 @@
     <Content Include="Controls\EmailTexttBox.ascx" />
     <Content Include="Controls\PasswordTextBox.ascx" />
     <Content Include="Controls\StringTextBox.ascx" />
+    <Content Include="CreateExam.aspx" />
     <Content Include="EditUser.aspx" />
     <Content Include="Error.aspx" />
     <Content Include="HomePage.aspx" />
@@ -189,6 +192,13 @@
     </Compile>
     <Compile Include="Controls\StringTextBox.ascx.designer.cs">
       <DependentUpon>StringTextBox.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="CreateExam.aspx.cs">
+      <SubType>ASPXCodeBehind</SubType>
+      <DependentUpon>CreateExam.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CreateExam.aspx.designer.cs">
+      <DependentUpon>CreateExam.aspx</DependentUpon>
     </Compile>
     <Compile Include="EditUser.aspx.cs">
       <DependentUpon>EditUser.aspx</DependentUpon>
