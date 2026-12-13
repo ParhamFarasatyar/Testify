@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using PracticeProject.Domain.BaseInfo.ExamAttempts;
 using PracticeProject.Domain.BaseInfo.Questions;
 using PracticeProject.Domain.BaseInfo.Users;
 
@@ -9,6 +10,8 @@ public class Exam : IEntity
 {
     public Exam()
     {
+        Questions = new List<Question>();
+        Attempts = new List<ExamAttempt>();
     }
     
     public int Id { get; set; }
@@ -26,6 +29,8 @@ public class Exam : IEntity
     public SkillLevel Difficulty { get; set; }
 
     public List<Question> Questions { get; set; }
+
+    public List<ExamAttempt> Attempts { get; set; }
     
     public int TimeLimit { get; set; }
     
