@@ -99,6 +99,10 @@
     <Compile Include="Migrations\202611300848524_CreateLogTable.Designer.cs">
       <DependentUpon>202611300848524_CreateLogTable.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\202612130444191_NewEntitiesAdded.cs" />
+    <Compile Include="Migrations\202612130444191_NewEntitiesAdded.Designer.cs">
+      <DependentUpon>202612130444191_NewEntitiesAdded.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
@@ -140,6 +144,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\202611300848524_CreateLogTable.resx">
       <DependentUpon>202611300848524_CreateLogTable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202612130444191_NewEntitiesAdded.resx">
+      <DependentUpon>202612130444191_NewEntitiesAdded.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
