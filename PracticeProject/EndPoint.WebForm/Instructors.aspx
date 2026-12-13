@@ -1,23 +1,7 @@
-<%@ Page Language="C#" MasterPageFile="~/MasterPages/MainMaster.Master" AutoEventWireup="true" CodeBehind="Instructors.aspx.cs" Inherits="EndPoint.WebForm.Instructors" %>
+﻿<%@ Page Language="C#" MasterPageFile="~/MasterPages/MainMaster.Master" AutoEventWireup="true" CodeBehind="Instructors.aspx.cs" Inherits="EndPoint.WebForm.Instructors" %>
 
 <asp:Content runat="server" ID="HeadSection" ContentPlaceHolderID="HeadContent">
-    <style>
-        .dashboard-layout { display: grid; grid-template-columns: 260px 1fr; gap: 24px; align-items: start; max-width: 1240px; margin: 0 auto; }
-        .side-menu { position: sticky; top: 90px; padding: 24px 20px; }
-        .profile-link { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
-        .profile-avatar { display: grid; place-items: center; width: 96px; height: 96px; color: var(--accent); background: var(--accent-soft); border: 2px solid var(--stroke-strong); border-radius: 50%; box-shadow: 0 0 28px rgba(59, 130, 246, .18); transition: transform .25s var(--ease), border-color .25s var(--ease); }
-        .profile-avatar:hover { transform: scale(1.04); border-color: var(--accent); }
-        .profile-avatar svg { width: 46px; height: 46px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-        .profile-name { color: var(--text); font-size: 16px; font-weight: 700; }
-        .profile-role { color: var(--muted); font-size: 12px; letter-spacing: .4px; }
-        .profile-panel { margin-top: 16px; padding: 14px; background: rgba(8, 14, 26, .45); border: 1px solid var(--stroke-soft); border-radius: var(--radius-sm); }
-        .profile-panel .detail-item { margin-bottom: 10px; }
-        .profile-panel .detail-item:last-child { margin-bottom: 0; }
-        .side-menu .menu { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
-        .side-menu .menu-link { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 44px; padding: 10px 14px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 650; transition: all .25s var(--ease); }
-        .main-panel { min-width: 0; }
-        @media (max-width: 900px) { .dashboard-layout { grid-template-columns: 1fr; } .side-menu { position: static; } }
-    </style>
+    <link href="./Assets/Styles/DashboardStyle.css" rel="stylesheet" />
 </asp:Content>
 
 <asp:Content runat="server" ID="TitleSection" ContentPlaceHolderID="TitleContent">
@@ -29,7 +13,7 @@
         <aside class="side-menu content-card">
             <asp:LinkButton ID="btnProfile" runat="server" CssClass="profile-link" OnClick="btnProfile_Click" ToolTip="View profile">
                 <span class="profile-avatar">
-                    <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /></svg>
+                    <svg viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></svg>
                 </span>
                 <span class="profile-name"><asp:Label ID="lblProfileName" runat="server" Text="Instructor" /></span>
                 <span class="profile-role">Instructor</span>
