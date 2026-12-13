@@ -1,7 +1,10 @@
 ﻿using Autofac;
 using Testify.Application;
 using Testify.Application.BaseInfos;
+using Testify.Application.BaseInfos.ExamManagement.CreateExam;
 using Testify.Application.BaseInfos.PersonManagement.SearchPersons;
+using Testify.Application.BaseInfos.QuestionManagement.CreateQuestion;
+using Testify.Application.BaseInfos.QuestionManagement.CreateQuestionOption;
 using Testify.Application.BaseInfos.Security;
 using Testify.Application.BaseInfos.UserManagement.CreateUser;
 using Testify.Application.BaseInfos.UserManagement.DeleteUser;
@@ -14,7 +17,9 @@ using Testify.Application.SystemManagement.LogManagement.CreateLog;
 using Testify.Application.SystemManagement.LogManagement.GetLogs;
 using Testify.Persistence.Contexts;
 using Testify.Persistence.DataAccess.SystemManagement.LogManagement;
+using Testify.Persistence.DataAccess.BaseInfos.ExamManagement;
 using Testify.Persistence.DataAccess.BaseInfos.PersonManagement;
+using Testify.Persistence.DataAccess.BaseInfos.QuestionManagement;
 using Testify.Persistence.DataAccess.BaseInfos.Security;
 using Testify.Persistence.DataAccess.BaseInfos.UserManagement;
 
@@ -55,6 +60,18 @@ public static class AutofacConfig
         builder.RegisterType<LogDataAccess>().As<ILogDataAccess>().InstancePerRequest();
 
         builder.RegisterType<GetLogs>().As<IGetLogs>().InstancePerRequest();
+
+        builder.RegisterType<ExamDataAcces>().As<IExamDataAccess>().InstancePerRequest();
+
+        builder.RegisterType<QuestionDataAccess>().As<IQuestionDataAccess>().InstancePerRequest();
+
+        builder.RegisterType<QuestionOptionDataAccess>().As<IQuestionOptionDataAccess>().InstancePerRequest();
+
+        builder.RegisterType<CreateExam>().As<ICreateExam>().InstancePerRequest();
+
+        builder.RegisterType<CreateQuestion>().As<ICreateQuestion>().InstancePerRequest();
+
+        builder.RegisterType<CreateQuestionOption>().As<ICreateQuestionOption>().InstancePerRequest();
 
         return builder.Build();
     }
