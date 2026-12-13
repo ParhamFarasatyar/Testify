@@ -283,17 +283,17 @@
     </None>
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\PracticeProject.Application\PracticeProject.Application.csproj">
+    <ProjectReference Include="..\Testify.Application\Testify.Application.csproj">
       <Project>{757a67b0-3b99-462d-a5f5-301647d1bf75}</Project>
-      <Name>PracticeProject.Application</Name>
+      <Name>Testify.Application</Name>
     </ProjectReference>
-    <ProjectReference Include="..\PracticeProject.Domain\PracticeProject.Domain.csproj">
+    <ProjectReference Include="..\Testify.Domain\Testify.Domain.csproj">
       <Project>{da845681-5e67-4349-9879-6bd6bcbbd6b8}</Project>
-      <Name>PracticeProject.Domain</Name>
+      <Name>Testify.Domain</Name>
     </ProjectReference>
-    <ProjectReference Include="..\PracticeProject.Persistence\PracticeProject.Persistence.csproj">
-      <Project>{EF77E83F-5E61-4F59-9FF8-244B4E15774E}</Project>
-      <Name>PracticeProject.Persistence</Name>
+    <ProjectReference Include="..\Testify.Persistence\Testify.Persistence.csproj">
+      <Project>{ef77e83f-5e61-4f59-9ff8-244b4e15774e}</Project>
+      <Name>Testify.Persistence</Name>
     </ProjectReference>
   </ItemGroup>
   <PropertyGroup>

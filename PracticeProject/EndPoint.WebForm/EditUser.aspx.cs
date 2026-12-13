@@ -1,10 +1,10 @@
 ﻿using System;
 using EndPoint.WebForm.Extensions;
 using EndPoint.WebForm.Helpers;
-using PracticeProject.Application.BaseInfos.UserManagement.GetUserById;
-using PracticeProject.Application.BaseInfos.UserManagement.UpdateUser;
-using PracticeProject.Domain.BaseInfo.Persons;
-using PracticeProject.Domain.BaseInfo.Users;
+using Testify.Application.BaseInfos.UserManagement.GetUserById;
+using Testify.Application.BaseInfos.UserManagement.UpdateUser;
+using Testify.Domain.BaseInfo.Persons;
+using Testify.Domain.BaseInfo.Users;
 
 namespace EndPoint.WebForm;
 

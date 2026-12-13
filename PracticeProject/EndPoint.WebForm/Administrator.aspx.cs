@@ -2,10 +2,10 @@
 using System.Linq;
 using System.Web.UI.WebControls;
 using EndPoint.WebForm.Helpers;
-using PracticeProject.Application.BaseInfos.PersonManagement.SearchPersons;
-using PracticeProject.Application.BaseInfos.UserManagement.DeleteUser;
-using PracticeProject.Application.Common.GetPage;
-using PracticeProject.Application.BaseInfos.UserManagement.SearchUsers;
+using Testify.Application.BaseInfos.PersonManagement.SearchPersons;
+using Testify.Application.BaseInfos.UserManagement.DeleteUser;
+using Testify.Application.Common.GetPage;
+using Testify.Application.BaseInfos.UserManagement.SearchUsers;
 
 namespace EndPoint.WebForm;
 

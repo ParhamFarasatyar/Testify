@@ -8,7 +8,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="stylesheet" href="./Assets/Styles/Theme.css" />
     <link rel="stylesheet" href="./Assets/Styles/AccessDeniedStyle.css" />
-    <title>PracticeProject - Access Denied</title>
+    <title>Testify - Access Denied</title>
 </head>
 
 <body>
@@ -43,7 +43,7 @@
                 </a>
 
                 <p class="footer-text">
-                    PracticeProject &copy; 2026
+                    Testify &copy; 2026
                
                 </p>
 

@@ -2,8 +2,8 @@ using System;
 using System.Linq;
 using System.Web.UI.WebControls;
 using EndPoint.WebForm.Helpers;
-using PracticeProject.Application.Common.GetPage;
-using PracticeProject.Application.SystemManagement.LogManagement.GetLogs;
+using Testify.Application.Common.GetPage;
+using Testify.Application.SystemManagement.LogManagement.GetLogs;
 
 namespace EndPoint.WebForm;
 

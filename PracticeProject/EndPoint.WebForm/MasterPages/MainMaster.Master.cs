@@ -2,7 +2,7 @@
 using System.IO;
 using System.Web.UI;
 using EndPoint.WebForm.Helpers;
-using PracticeProject.Domain.BaseInfo.Users;
+using Testify.Domain.BaseInfo.Users;
 
 namespace EndPoint.WebForm.MasterPages;
 

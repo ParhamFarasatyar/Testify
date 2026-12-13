@@ -7,7 +7,7 @@
 <asp:Content runat="server" ID="HomeContent" ContentPlaceHolderID="MainContent">
     <section class="hero">
         <div class="badge">
-            ✦ &nbsp; Welcome to PracticeProject
+            ✦ &nbsp; Welcome to Testify
         </div>
         <h1>A Project <span>For CRUD Operation</span></h1>
         <p>

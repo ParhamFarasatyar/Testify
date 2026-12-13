@@ -9,7 +9,7 @@
 </asp:Content>
 
 <asp:Content runat="server" ID="TitleSection" ContentPlaceHolderID="TitleContent">
-    PracticeProject - Register
+    Testify - Register
 </asp:Content>
 
 <asp:Content runat="server" ID="RegisterContent" ContentPlaceHolderID="MainContent">
@@ -19,7 +19,7 @@
                 <span class="register-label">CREATE YOUR ACCOUNT</span>
                 <h1 id="headerText">Registration</h1>
                 <p class="register-description">
-                    Join PracticeProject and create your account.
+                    Join Testify and create your account.
                 </p>
             </header>
 
