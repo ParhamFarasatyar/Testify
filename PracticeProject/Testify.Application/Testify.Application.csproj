@@ -53,6 +53,9 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="BaseInfos\Extensions\QueryableExtensions.cs" />
+    <Compile Include="BaseInfos\GetPage\GetPage.cs" />
+    <Compile Include="BaseInfos\GetPage\IGetPage.cs" />
+    <Compile Include="BaseInfos\IExamDataAccess.cs" />
     <Compile Include="BaseInfos\ILogDataAccess.cs" />
     <Compile Include="BaseInfos\IPersonDataAccess.cs" />
     <Compile Include="SystemManagement\LogManagement\CreateLog\CreateLog.cs" />
@@ -66,8 +69,6 @@
     <Compile Include="BaseInfos\UserManagement\DeleteUser\IDeleteUser.cs" />
     <Compile Include="BaseInfos\UserManagement\GetUserById\GetUserById.cs" />
     <Compile Include="BaseInfos\UserManagement\GetUserById\IGetUserById.cs" />
-    <Compile Include="Common\GetPage\GetPage.cs" />
-    <Compile Include="Common\GetPage\IGetPage.cs" />
     <Compile Include="BaseInfos\UserManagement\LoginUser\ILoginUser.cs" />
     <Compile Include="BaseInfos\UserManagement\LoginUser\LoginUser.cs" />
     <Compile Include="BaseInfos\UserManagement\SearchUsers\ISearchUsers.cs" />
