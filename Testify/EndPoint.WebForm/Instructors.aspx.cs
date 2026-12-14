@@ -43,7 +43,7 @@ public partial class Instructors : InstructorBasePage
 
     protected void btnAddExam_Click(object sender, EventArgs e)
     {
-        
+        RedirectTo("~/AddExam.aspx");
     }
     
     protected void btnPrevious_Click(object sender, EventArgs e)
