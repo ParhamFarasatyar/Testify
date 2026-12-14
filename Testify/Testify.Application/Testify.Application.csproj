@@ -54,6 +54,7 @@
   <ItemGroup>
     <Compile Include="BaseInfos\ExamManagement\CreateExam\CreateExam.cs" />
     <Compile Include="BaseInfos\ExamManagement\CreateExam\ICreateExam.cs" />
+    <Compile Include="BaseInfos\ExamManagement\SearchExams\ISearchExams.cs" />
     <Compile Include="BaseInfos\Extensions\QueryableExtensions.cs" />
     <Compile Include="BaseInfos\GetPage\GetPage.cs" />
     <Compile Include="BaseInfos\GetPage\IGetPage.cs" />

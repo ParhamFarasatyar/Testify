@@ -54,6 +54,7 @@
   <ItemGroup>
     <Compile Include="Contexts\DataBaseContext.cs" />
     <Compile Include="DataAccess\BaseInfos\ExamManagement\ExamDataAcces.cs" />
+    <Compile Include="DataAccess\BaseInfos\ExamManagement\SearchExams.cs" />
     <Compile Include="DataAccess\BaseInfos\QuestionManagement\QuestionDataAccess.cs" />
     <Compile Include="DataAccess\BaseInfos\QuestionManagement\QuestionOptionDataAccess.cs" />
     <Compile Include="DataAccess\SystemManagement\LogManagement\LogDataAccess.cs" />
