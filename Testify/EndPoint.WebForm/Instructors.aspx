@@ -1,4 +1,5 @@
 ﻿<%@ Page Language="C#" MasterPageFile="~/MasterPages/MainMaster.Master" AutoEventWireup="true" CodeBehind="Instructors.aspx.cs" Inherits="EndPoint.WebForm.Instructors" %>
+<%@ Register tagPrefix="string" tagName="StringTextBox" src="Controls/StringTextBox.ascx" %>
 
 <asp:Content runat="server" ID="HeadSection" ContentPlaceHolderID="HeadContent">
     <link href="./Assets/Styles/DashboardStyle.css" rel="stylesheet" />
@@ -54,7 +55,7 @@
 
             <div class="content-card">
                 <div id="searchBox">
-                    <asp:TextBox ID="txtSearchExam" runat="server" CssClass="form-control" Placeholder="Search exams by title" MaxLength="100" />
+                    <string:StringTextBox ID="tboxSearchExam" runat="server" CssClass="form-control" Placeholder="Search exams by title" MaxLength="100" />
                     <asp:LinkButton ID="btnSearch" runat="server" CssClass="search-button" OnClick="btnSearch_Click" ToolTip="Search">
                         <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
                     </asp:LinkButton>
@@ -65,9 +66,10 @@
                         <Columns>
                             <asp:TemplateField HeaderText="Title"><ItemTemplate><%# Eval("Title") %></ItemTemplate></asp:TemplateField>
                             <asp:TemplateField HeaderText="Difficulty"><ItemTemplate><%# Eval("Difficulty") %></ItemTemplate></asp:TemplateField>
-                            <asp:TemplateField HeaderText="Duration"><ItemTemplate><%# Eval("Duration") %> min</ItemTemplate></asp:TemplateField>
-                            <asp:TemplateField HeaderText="Questions"><ItemTemplate><%# Eval("QuestionCount") %></ItemTemplate></asp:TemplateField>
-                            <asp:TemplateField HeaderText="Created"><ItemTemplate><%# Eval("CreatedDate", "{0:yyyy-MM-dd}") %></ItemTemplate></asp:TemplateField>
+                            <asp:TemplateField HeaderText="Duration"><ItemTemplate><%# Eval("TimeLimit") %> min</ItemTemplate></asp:TemplateField>
+                            <asp:TemplateField HeaderText="State"><ItemTemplate><%# Eval("State") %> min</ItemTemplate></asp:TemplateField>
+                            <asp:TemplateField HeaderText="Created"><ItemTemplate><%# Eval("CreatedAt", "{0:yyyy-MM-dd}") %></ItemTemplate></asp:TemplateField>
+                            <asp:TemplateField HeaderText="Modified"><ItemTemplate><%# Eval("UpdatedAt", "{0:yyyy-MM-dd}") %></ItemTemplate></asp:TemplateField>
                             <asp:TemplateField HeaderText="Edit">
                                 <ItemTemplate>
                                     <asp:LinkButton ID="btnEdit" runat="server" CommandName="EditExam" CommandArgument='<%# Eval("Id") %>' CssClass="action-button edit-button" ToolTip="Edit Exam">

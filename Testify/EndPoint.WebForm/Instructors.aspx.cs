@@ -1,16 +1,66 @@
 ﻿using System;
+using System.Linq;
 using EndPoint.WebForm.Helpers;
+using Testify.Application.BaseInfos.ExamManagement.SearchExams;
+using Testify.Application.Common.GetPage;
 
 namespace EndPoint.WebForm;
 
 public partial class Instructors : InstructorBasePage
 {
+    public ISearchExams SearchExams { get; set; }
+    
+    public IGetPage GetPage { get; set; }
+    
+    private int CurrentPage
+    {
+        get => ViewState["CurrentPage"] is null ? 1 : (int)ViewState["CurrentPage"];
+        set => ViewState["CurrentPage"] = value;
+    }
+    
     protected void Page_Load(object sender, EventArgs e)
     {
-        if (!Page.IsPostBack)
+        if (Page.IsPostBack)
+            return;
+        
+        SessionToast.ShowSessionMessage(this);
+
+        CurrentPage = 1;
+        BindExams();
+    }
+
+    private void BindExams(string keyword = null)
+    {
+        var items = SearchExams.Respond(new ISearchExams.Request
         {
-            SessionToast.ShowSessionMessage(this);
+            InstructorId = AuthCookie.Get().UserId,
+            KeyWords = string.IsNullOrWhiteSpace(keyword) ? null : keyword.Split(' ')
+        });
+
+        var response = GetPage.Respond(items.OrderByDescending(e => e.CreatedAt), new IGetPage.Request
+        {
+            PageNumber = CurrentPage
+        });
+
+        if (response is null)
+        {
+            Toast.Error(this, "Request failed", 3000);
+            return;
         }
+
+        var resultList = response.Items.Select(e => new
+        {
+            e.Id,
+            e.State,
+            e.Title,
+            e.Difficulty,
+            e.TimeLimit,
+            e.CreatedAt,
+            e.UpdatedAt,
+        }).ToList();
+
+        gvExams.DataSource = resultList;
+        gvExams.DataBind();
     }
 
     protected void btnProfile_Click(object sender, EventArgs e)
@@ -38,7 +88,7 @@ public partial class Instructors : InstructorBasePage
 
     protected void btnSearch_Click(object sender, EventArgs e)
     {
-        
+        BindExams(tboxSearchExam.Value);
     }
 
     protected void btnAddExam_Click(object sender, EventArgs e)

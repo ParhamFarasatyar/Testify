@@ -114,13 +114,13 @@ namespace EndPoint.WebForm
         protected global::System.Web.UI.WebControls.LinkButton btnDeleteExam;
 
         /// <summary>
-        /// txtSearchExam control.
+        /// tboxSearchExam control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtSearchExam;
+        protected global::EndPoint.WebForm.Controls.StringTextBox tboxSearchExam;
 
         /// <summary>
         /// btnSearch control.
