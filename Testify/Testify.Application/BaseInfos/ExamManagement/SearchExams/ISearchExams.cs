@@ -11,6 +11,8 @@ public interface ISearchExams
     {
         public int? Id { get; set; }
         
+        public int? InstructorId { get; set; }
+        
         public string[] KeyWords { get; set; }
     }
 }

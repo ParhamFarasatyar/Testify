@@ -20,6 +20,9 @@ public class SearchExams(IDb db) : ISearchExams
         if (request.Id.HasValue)
             items = items.Where(e => e.Id == request.Id);
 
+        if (request.InstructorId.HasValue)
+            items = items.Where(e => e.InstructorId == request.InstructorId);
+
         if (request.KeyWords is not null)
             items = items.Where(e => 
                 request.KeyWords.Any(keyword => 
