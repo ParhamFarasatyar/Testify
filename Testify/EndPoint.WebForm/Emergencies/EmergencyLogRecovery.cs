@@ -16,13 +16,18 @@ public static class EmergencyLogRecovery
         if (_timer is not null)
             return;
 
-        _timer = new Timer(_ => Run(), null, TimeSpan.FromSeconds(15), TimeSpan.FromMinutes(2));
+        _timer = new Timer(_ => Run(), null, TimeSpan.FromSeconds(15), TimeSpan.FromMinutes(30));
     }
-
-    public static void Stop()
+    private static void Run()
     {
-        _timer?.Dispose();
-        _timer = null;
+        try
+        {
+            TryRecoverAll();
+        }
+        catch
+        {
+            
+        }
     }
     
     public static int TryRecoverAll()
@@ -103,7 +108,7 @@ public static class EmergencyLogRecovery
 
         return true;
     }
-
+    
     private static void MoveToInvalid(string filePath)
     {
         try
@@ -115,16 +120,10 @@ public static class EmergencyLogRecovery
             // Ignored
         }
     }
-
-    private static void Run()
+    
+    public static void Stop()
     {
-        try
-        {
-            TryRecoverAll();
-        }
-        catch
-        {
-            // A timer thread must not throw.
-        }
+        _timer?.Dispose();
+        _timer = null;
     }
 }
