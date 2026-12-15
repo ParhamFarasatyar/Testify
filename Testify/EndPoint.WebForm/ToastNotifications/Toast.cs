@@ -2,7 +2,7 @@
 using System.Web;
 using System.Web.UI;
 
-namespace EndPoint.WebForm.Helpers;
+namespace EndPoint.WebForm.ToastNotifications;
 
 public enum MessageTypes
 {

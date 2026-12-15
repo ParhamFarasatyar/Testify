@@ -221,9 +221,6 @@
     </Compile>
     <Compile Include="Extensions\LabelExtensions.cs" />
     <Compile Include="Extensions\QueryStringExtensions.cs" />
-    <Compile Include="Helpers\SessionToast.cs" />
-    <Compile Include="Helpers\Toast.cs" />
-    <Compile Include="Helpers\ToastContext.cs" />
     <Compile Include="HomePage.aspx.cs">
       <DependentUpon>HomePage.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -282,6 +279,9 @@
     <Compile Include="Students.aspx.designer.cs">
       <DependentUpon>Students.aspx</DependentUpon>
     </Compile>
+    <Compile Include="ToastNotifications\SessionToast.cs" />
+    <Compile Include="ToastNotifications\Toast.cs" />
+    <Compile Include="ToastNotifications\ToastContext.cs" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="MasterPages\MainMaster.Master" />

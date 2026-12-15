@@ -1,6 +1,6 @@
 ﻿using System;
 using EndPoint.WebForm.Cookies;
-using EndPoint.WebForm.Helpers;
+using EndPoint.WebForm.ToastNotifications;
 using Testify.Application.BaseInfos.UserManagement.LoginUser;
 using Testify.Domain.BaseInfo.Users;
 

@@ -1,4 +1,4 @@
-﻿namespace EndPoint.WebForm.Helpers;
+﻿namespace EndPoint.WebForm.ToastNotifications;
 
 public class ToastContext
 {

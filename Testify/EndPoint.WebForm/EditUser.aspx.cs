@@ -1,6 +1,6 @@
 ﻿using System;
 using EndPoint.WebForm.Extensions;
-using EndPoint.WebForm.Helpers;
+using EndPoint.WebForm.ToastNotifications;
 using Testify.Application.BaseInfos.UserManagement.GetUserById;
 using Testify.Application.BaseInfos.UserManagement.UpdateUser;
 using Testify.Domain.BaseInfo.Persons;
