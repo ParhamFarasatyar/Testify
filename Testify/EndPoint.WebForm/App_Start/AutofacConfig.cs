@@ -2,6 +2,7 @@
 using Testify.Application;
 using Testify.Application.BaseInfos;
 using Testify.Application.BaseInfos.ExamManagement.CreateExam;
+using Testify.Application.BaseInfos.ExamManagement.DeleteExam;
 using Testify.Application.BaseInfos.ExamManagement.SearchExams;
 using Testify.Application.BaseInfos.PersonManagement.SearchPersons;
 using Testify.Application.BaseInfos.QuestionManagement.CreateQuestion;
@@ -75,6 +76,8 @@ public static class AutofacConfig
         builder.RegisterType<CreateQuestionOption>().As<ICreateQuestionOption>().InstancePerRequest();
 
         builder.RegisterType<SearchExams>().As<ISearchExams>().InstancePerRequest();
+        
+        builder.RegisterType<DeleteExam>().As<IDeleteExam>().InstancePerRequest();
 
         return builder.Build();
     }
