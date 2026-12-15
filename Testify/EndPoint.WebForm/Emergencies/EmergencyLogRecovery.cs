@@ -30,14 +30,12 @@ public static class EmergencyLogRecovery
         }
     }
     
-    public static int TryRecoverAll()
+    public static void TryRecoverAll()
     {
         var directoryPath = EmergencyFileLogger.DirectoryPath;
 
         if (!Directory.Exists(directoryPath))
-            return 0;
-
-        var saved = 0;
+            return;
 
         foreach (var filePath in Directory.GetFiles(directoryPath, "*.log"))
         {
@@ -45,16 +43,12 @@ public static class EmergencyLogRecovery
             {
                 if (!RecoverFile(filePath))
                     break;
-
-                saved++;
             }
             catch
             {
                 break;
             }
         }
-
-        return saved;
     }
     
     private static bool RecoverFile(string filePath)
