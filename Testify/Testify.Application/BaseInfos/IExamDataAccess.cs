@@ -5,4 +5,8 @@ namespace Testify.Application.BaseInfos;
 public interface IExamDataAccess
 {
     void Create(Exam exam);
+
+    void DeleteById(int id);
+    
+    Exam GetById(int id);
 }
