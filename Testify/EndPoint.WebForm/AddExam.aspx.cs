@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Web.Script.Serialization;
 using System.Web.UI;
+using EndPoint.WebForm.Cookies;
 using EndPoint.WebForm.Helpers;
 using Testify.Application.BaseInfos.ExamManagement.CreateExam;
 using Testify.Domain.BaseInfo.Exams;

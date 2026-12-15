@@ -1,6 +1,7 @@
 ﻿using System;
 using System.IO;
 using System.Web.UI;
+using EndPoint.WebForm.Cookies;
 using EndPoint.WebForm.Helpers;
 using Testify.Domain.BaseInfo.Users;
 

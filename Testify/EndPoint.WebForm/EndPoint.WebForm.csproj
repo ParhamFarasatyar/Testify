@@ -200,6 +200,8 @@
     <Compile Include="AddExam.aspx.designer.cs">
       <DependentUpon>AddExam.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Cookies\AuthCookie.cs" />
+    <Compile Include="Cookies\CurrentUser.cs" />
     <Compile Include="EditUser.aspx.cs">
       <DependentUpon>EditUser.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -219,8 +221,6 @@
     </Compile>
     <Compile Include="Extensions\LabelExtensions.cs" />
     <Compile Include="Extensions\QueryStringExtensions.cs" />
-    <Compile Include="Helpers\AuthCookie.cs" />
-    <Compile Include="Helpers\CurrentUser.cs" />
     <Compile Include="Helpers\SessionToast.cs" />
     <Compile Include="Helpers\Toast.cs" />
     <Compile Include="Helpers\ToastContext.cs" />

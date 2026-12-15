@@ -1,4 +1,5 @@
 ﻿using System;
+using EndPoint.WebForm.Cookies;
 using EndPoint.WebForm.Helpers;
 using Testify.Application.BaseInfos.UserManagement.CreateUser;
 using Testify.Domain.BaseInfo.Persons;

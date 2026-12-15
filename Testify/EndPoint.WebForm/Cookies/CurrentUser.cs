@@ -1,6 +1,6 @@
 using Testify.Domain.BaseInfo.Users;
 
-namespace EndPoint.WebForm.Helpers;
+namespace EndPoint.WebForm.Cookies;
 
 public class CurrentUser
 {

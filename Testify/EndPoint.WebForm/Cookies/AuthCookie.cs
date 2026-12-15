@@ -3,9 +3,8 @@ using System.Text;
 using System.Web;
 using System.Web.Script.Serialization;
 using System.Web.Security;
-using Testify.Domain.BaseInfo.Users;
 
-namespace EndPoint.WebForm.Helpers;
+namespace EndPoint.WebForm.Cookies;
 
 public static class AuthCookie
 {

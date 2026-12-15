@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Linq;
 using System.Web.UI.WebControls;
+using EndPoint.WebForm.Cookies;
 using EndPoint.WebForm.Helpers;
 using Testify.Application.BaseInfos.PersonManagement.SearchPersons;
 using Testify.Application.BaseInfos.UserManagement.DeleteUser;

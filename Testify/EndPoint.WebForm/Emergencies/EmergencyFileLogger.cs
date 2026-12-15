@@ -3,6 +3,7 @@ using System.Globalization;
 using System.IO;
 using System.Text;
 using System.Web;
+using EndPoint.WebForm.Cookies;
 using EndPoint.WebForm.Helpers;
 
 namespace EndPoint.WebForm.Emergencies;
