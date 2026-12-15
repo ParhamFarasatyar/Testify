@@ -24,9 +24,33 @@ public static class EmergencyLogRecovery
         {
             TryRecoverAll();
         }
+        catch (Exception exception)
+        {
+            SaveExceptionLog(exception);
+        }
+    }
+
+    private static void SaveExceptionLog(Exception exception)
+    {
+        try
+        {
+            using var db = new DataBaseContext();
+            var createLog = new CreateLog(new LogDataAccess(db), db);
+
+            createLog.Execute(new ICreateLog.Request
+            {
+                Date = TimeZoneInfo.ConvertTimeBySystemTimeZoneId(DateTime.UtcNow, "Iran Standard Time"),
+                Location = nameof(EmergencyLogRecovery),
+                Description = string.IsNullOrWhiteSpace(exception.Message)
+                    ? exception.GetType().FullName
+                    : exception.Message,
+                ExceptionType = exception.GetType().FullName,
+                StackTrace = exception.ToString()
+            });
+        }
         catch
         {
-            
+            // Ignored. The timer callback must not throw, and the database may be down.
         }
     }
     
