@@ -1,14 +1,14 @@
 using System;
 using Testify.Domain.BaseInfo.Users;
 
-namespace EndPoint.WebForm;
+namespace EndPoint.WebForm.Commons;
 
-public class InstructorBasePage : BasePage
+public class AdminBasePage : BasePage
 {
     protected override void OnInit(EventArgs e)
     {
         base.OnInit(e);
 
-        RequireRole(Role.Instructor);
+        RequireRole(Role.Admin);
     }
 }

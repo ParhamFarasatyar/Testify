@@ -2,6 +2,7 @@
 using System.Web;
 using Autofac;
 using Autofac.Integration.Web;
+using EndPoint.WebForm.Commons;
 using EndPoint.WebForm.Cookies;
 using EndPoint.WebForm.Emergencies;
 using Testify.Application.SystemManagement.LogManagement.CreateLog;
