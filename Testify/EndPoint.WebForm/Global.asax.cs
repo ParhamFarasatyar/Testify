@@ -41,9 +41,9 @@ public class Global : HttpApplication, IContainerProviderAccessor
 
         if (context is null || exception is null)
             return;
-        
+
         int? userId = AuthCookie.Get()?.UserId;
-        
+
         ICreateLog.Request request = new ICreateLog.Request
         {
             Location = context.Request.Url?.AbsolutePath,
@@ -55,14 +55,8 @@ public class Global : HttpApplication, IContainerProviderAccessor
             UserId = userId,
             UserAgent = context.Request.UserAgent
         };
-        try
-        {
-            ExceptionLoggers.LogException(request, exception);
-        }
-        catch (Exception loggingException)
-        {
-            EmergencyFileLogger.Write(request, exception, loggingException);
-        }
+        
+        ExceptionLoggers.LogException(request, exception);
     }
 
     protected void Session_End(object sender, EventArgs e)
