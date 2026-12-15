@@ -36,11 +36,9 @@ public static class EmergencyLogParser
 
             while ((line = reader.ReadLine()) is not null)
             {
-                if (line == "EMERGENCY LOG")
-                    break;
-                
-                if (line == "----------------------------------------" ||
-                    line == "========================================")
+                if (line == "----------------------------------------" 
+                    || line == "========================================"
+                    || line == "EMERGENCY LOG")
                     continue;
 
                 int separatorIndex = line.IndexOf(':');
