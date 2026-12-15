@@ -116,7 +116,7 @@
                     CssClass="close-button"
                     OnClick="btnClose_Click"
                     CausesValidation="false">
-                    ×
+                    &times;
                 </asp:LinkButton>
             </div>
 
