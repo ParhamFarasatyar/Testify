@@ -8,7 +8,7 @@ namespace EndPoint.WebForm.Helpers;
 
 public static class ExceptionLoggers
 {
-    public static void LogException(Exception exception)
+    public static void LogException(ICreateLog.Request request, Exception exception)
     {
         var context = HttpContext.Current;
 
@@ -21,18 +21,6 @@ public static class ExceptionLoggers
             .RequestLifetime
             .Resolve<ICreateLog>();
 
-        int? userId = AuthCookie.Get()?.UserId;
-
-        createLog.Execute(new ICreateLog.Request
-        {
-            Location = context.Request.Url?.AbsolutePath,
-            Ip = context.Request.UserHostAddress,
-            Description = exception.Message,
-            ExceptionType = exception.GetType().FullName,
-            StackTrace = exception.ToString(),
-            RequestMethod = context.Request.HttpMethod,
-            UserId = userId,
-            UserAgent = context.Request.UserAgent
-        });
+        createLog.Execute(request);
     }
 }
