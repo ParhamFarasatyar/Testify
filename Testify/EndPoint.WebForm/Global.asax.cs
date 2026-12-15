@@ -35,12 +35,6 @@ public class Global : HttpApplication, IContainerProviderAccessor
 
     protected void Application_Error(object sender, EventArgs e)
     {
-        var exception = Server.GetLastError();
-
-        if (exception is null)
-            return;
-        
-        ExceptionLoggers.LogException(exception);
     }
 
     protected void Session_End(object sender, EventArgs e)
