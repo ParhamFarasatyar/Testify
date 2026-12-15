@@ -122,23 +122,6 @@
     justify-content: center;
 }
 
-.side-menu .menu {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin-top: 20px;
-    padding-top: 20px;
-    border-top: 1px solid var(--stroke-soft);
-}
-
-.side-menu .menu-link {
-    justify-content: flex-start;
-    width: 100%;
-    min-height: 44px;
-    padding: 10px 14px;
-    font-size: 13px;
-}
-
 /* -------------------- Main panel -------------------- */
 
 .main-panel {

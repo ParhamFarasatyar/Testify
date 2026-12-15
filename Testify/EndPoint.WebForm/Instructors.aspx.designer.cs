@@ -87,33 +87,6 @@ namespace EndPoint.WebForm
         protected global::System.Web.UI.WebControls.LinkButton btnCloseProfile;
 
         /// <summary>
-        /// btnCreateExam control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.LinkButton btnCreateExam;
-
-        /// <summary>
-        /// btnEditExam control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.LinkButton btnEditExam;
-
-        /// <summary>
-        /// btnDeleteExam control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.LinkButton btnDeleteExam;
-
-        /// <summary>
         /// tboxSearchExam control.
         /// </summary>
         /// <remarks>

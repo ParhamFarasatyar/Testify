@@ -63,6 +63,16 @@ public partial class Instructors : InstructorBasePage
 
         gvExams.DataSource = resultList;
         gvExams.DataBind();
+
+        CurrentPage = response.CurrentPage;
+
+        lblCurrentPage.Text = response.TotalPages == 0
+            ? "Page 0 of 0"
+            : $"Page {response.CurrentPage} of {response.TotalPages}";
+
+        btnPrevious.Enabled = response.CurrentPage > 1;
+
+        btnNext.Enabled = response.CurrentPage < response.TotalPages;
     }
 
     protected void btnProfile_Click(object sender, EventArgs e)
@@ -100,10 +110,19 @@ public partial class Instructors : InstructorBasePage
     
     protected void btnPrevious_Click(object sender, EventArgs e)
     {
+        if (CurrentPage > 1)
+        {
+            CurrentPage--;
+            BindExams();
+        }
     }
 
     protected void btnNext_Click(object sender, EventArgs e)
     {
-        
+        if (btnNext.Enabled)
+        {
+            CurrentPage++;
+            BindExams();
+        }
     }
 }
