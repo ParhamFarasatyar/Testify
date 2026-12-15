@@ -47,7 +47,7 @@
                     <asp:Button ID="btnAddExam" runat="server" Text="New Exam" CssClass="add-user-button" OnClick="btnAddExam_Click" />
                 </div>
                 <div class="table-wrapper">
-                    <asp:GridView ID="gvExams" runat="server" CssClass="data-grid" AutoGenerateColumns="false" EmptyDataText="No exams found">
+                    <asp:GridView OnRowCommand="gvExams_RowCommand" ID="gvExams" runat="server" CssClass="data-grid" AutoGenerateColumns="false" EmptyDataText="No exams found">
                         <Columns>
                             <asp:TemplateField HeaderText="Title"><ItemTemplate><%# Eval("Title") %></ItemTemplate></asp:TemplateField>
                             <asp:TemplateField HeaderText="Difficulty"><ItemTemplate><%# Eval("Difficulty") %></ItemTemplate></asp:TemplateField>

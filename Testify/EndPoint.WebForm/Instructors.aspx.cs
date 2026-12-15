@@ -1,8 +1,10 @@
 ﻿using System;
 using System.Linq;
+using System.Web.UI.WebControls;
 using EndPoint.WebForm.Commons;
 using EndPoint.WebForm.Cookies;
 using EndPoint.WebForm.ToastNotifications;
+using Testify.Application.BaseInfos.ExamManagement.DeleteExam;
 using Testify.Application.BaseInfos.ExamManagement.SearchExams;
 using Testify.Application.Common.GetPage;
 
@@ -13,6 +15,8 @@ public partial class Instructors : InstructorBasePage
     public ISearchExams SearchExams { get; set; }
     
     public IGetPage GetPage { get; set; }
+    
+    public IDeleteExam DeleteExam { get; set; }
     
     private int CurrentPage
     {
@@ -75,25 +79,32 @@ public partial class Instructors : InstructorBasePage
         btnNext.Enabled = response.CurrentPage < response.TotalPages;
     }
 
+    protected void gvExams_RowCommand(object sender, GridViewCommandEventArgs e)
+    {
+        TryCatchException(() =>
+        {
+            switch (e.CommandName)
+            {
+                case "EditExam":
+                    break;
+                
+                case "DeleteExam":
+                    int examId = Convert.ToInt32(e.CommandArgument);
+                    
+                    DeleteExam.Execute(examId);
+                    Toast.Success(this, "Exam deleted", 3000);
+                    BindExams();
+                    break;
+            }
+        }, this);
+    }
+
     protected void btnProfile_Click(object sender, EventArgs e)
     {
         
     }
 
     protected void btnCloseProfile_Click(object sender, EventArgs e)
-    {
-        
-    }
-    
-    protected void btnCreateExam_Click(object sender, EventArgs e)
-    {
-        RedirectTo("./AddExam.aspx");
-    }
-    protected void btnDeleteExam_Click(object sender, EventArgs e)
-    {
-    }
-
-    protected void btnEditExam_Click(object sender, EventArgs e)
     {
         
     }
