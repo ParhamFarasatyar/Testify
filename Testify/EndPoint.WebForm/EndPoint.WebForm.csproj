@@ -208,6 +208,8 @@
       <DependentUpon>EditUser.aspx</DependentUpon>
     </Compile>
     <Compile Include="Emergencies\EmergencyFileLogger.cs" />
+    <Compile Include="Emergencies\EmergencyLogParser.cs" />
+    <Compile Include="Emergencies\EmergencyLogRecovery.cs" />
     <Compile Include="Error.aspx.cs">
       <SubType>ASPXCodeBehind</SubType>
       <DependentUpon>Error.aspx</DependentUpon>
