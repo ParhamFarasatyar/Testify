@@ -1,4 +1,6 @@
-﻿namespace Testify.Application.SystemManagement.LogManagement.CreateLog;
+﻿using System;
+
+namespace Testify.Application.SystemManagement.LogManagement.CreateLog;
 
 public interface ICreateLog
 {
@@ -6,6 +8,7 @@ public interface ICreateLog
 
     public class Request
     {
+        public DateTime? Date { get; set; }
         public string Location { get; set; }
         public string Ip { get; set; }
         public string Description { get; set; }
