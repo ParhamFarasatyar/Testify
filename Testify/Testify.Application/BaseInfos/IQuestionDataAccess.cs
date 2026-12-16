@@ -1,8 +1,11 @@
-﻿using Testify.Domain.BaseInfo.Questions;
+﻿using System.Linq;
+using Testify.Domain.BaseInfo.Questions;
 
 namespace Testify.Application.BaseInfos;
 
 public interface IQuestionDataAccess
 {
     void Create(Question question);
+
+    IQueryable<Question> GetByExamId(int examId);
 }
