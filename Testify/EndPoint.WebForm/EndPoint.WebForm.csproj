@@ -105,6 +105,7 @@
     <Content Include="AddUser.aspx" />
     <Content Include="Administrator.aspx" />
     <Content Include="Assets\Scripts\CreateExamScript.js" />
+    <Content Include="Assets\Scripts\EditExamScript.js" />
     <Content Include="Assets\Scripts\FormScripts.js" />
     <Content Include="Assets\Scripts\PageLoaderScript.js" />
     <Content Include="Assets\Scripts\ToastScript.js" />
@@ -112,6 +113,7 @@
     <Content Include="Assets\Styles\AddUserStyle.css" />
     <Content Include="Assets\Styles\AdministratorStyle.css" />
     <Content Include="Assets\Styles\CreateExamStyle.css" />
+    <Content Include="Assets\Styles\EditExamStyle.css" />
     <Content Include="Assets\Styles\DashboardStyle.css" />
     <Content Include="Assets\Styles\EditUserStyle.css" />
     <Content Include="Assets\Styles\ErrorStyle.css" />
@@ -126,6 +128,7 @@
     <Content Include="Controls\PasswordTextBox.ascx" />
     <Content Include="Controls\StringTextBox.ascx" />
     <Content Include="AddExam.aspx" />
+    <Content Include="EditExam.aspx" />
     <Content Include="EditUser.aspx" />
     <Content Include="Error.aspx" />
     <Content Include="HomePage.aspx" />
@@ -206,6 +209,13 @@
     </Compile>
     <Compile Include="Cookies\AuthCookie.cs" />
     <Compile Include="Cookies\CurrentUser.cs" />
+    <Compile Include="EditExam.aspx.cs">
+      <SubType>ASPXCodeBehind</SubType>
+      <DependentUpon>EditExam.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="EditExam.aspx.designer.cs">
+      <DependentUpon>EditExam.aspx</DependentUpon>
+    </Compile>
     <Compile Include="EditUser.aspx.cs">
       <DependentUpon>EditUser.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
