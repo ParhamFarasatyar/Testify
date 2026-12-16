@@ -56,6 +56,8 @@
     <Compile Include="BaseInfos\ExamManagement\CreateExam\ICreateExam.cs" />
     <Compile Include="BaseInfos\ExamManagement\DeleteExam\DeleteExam.cs" />
     <Compile Include="BaseInfos\ExamManagement\DeleteExam\IDeleteExam.cs" />
+    <Compile Include="BaseInfos\ExamManagement\GetExamById\GetExamById.cs" />
+    <Compile Include="BaseInfos\ExamManagement\GetExamById\IGetExamById.cs" />
     <Compile Include="BaseInfos\ExamManagement\SearchExams\ISearchExams.cs" />
     <Compile Include="BaseInfos\Extensions\QueryableExtensions.cs" />
     <Compile Include="BaseInfos\GetPage\GetPage.cs" />
@@ -69,6 +71,8 @@
     <Compile Include="BaseInfos\QuestionManagement\CreateQuestionOption\ICreateQuestionOption.cs" />
     <Compile Include="BaseInfos\QuestionManagement\CreateQuestion\CreateQuestion.cs" />
     <Compile Include="BaseInfos\QuestionManagement\CreateQuestion\ICreateQuestion.cs" />
+    <Compile Include="BaseInfos\QuestionManagement\SearchQuestionOptions\ISearchQuestionOptions.cs" />
+    <Compile Include="BaseInfos\QuestionManagement\SearchQuestions\ISearchQuestions.cs" />
     <Compile Include="SystemManagement\LogManagement\CreateLog\CreateLog.cs" />
     <Compile Include="SystemManagement\LogManagement\CreateLog\ICreateLog.cs" />
     <Compile Include="SystemManagement\LogManagement\GetLogs\GetLogs.cs" />
