@@ -57,6 +57,8 @@
     <Compile Include="DataAccess\BaseInfos\ExamManagement\SearchExams.cs" />
     <Compile Include="DataAccess\BaseInfos\QuestionManagement\QuestionDataAccess.cs" />
     <Compile Include="DataAccess\BaseInfos\QuestionManagement\QuestionOptionDataAccess.cs" />
+    <Compile Include="DataAccess\BaseInfos\QuestionManagement\SearchQuestionOptions.cs" />
+    <Compile Include="DataAccess\BaseInfos\QuestionManagement\SearchQuestions.cs" />
     <Compile Include="DataAccess\SystemManagement\LogManagement\LogDataAccess.cs" />
     <Compile Include="DataAccess\BaseInfos\PersonManagement\PersonDataAccess.cs" />
     <Compile Include="DataAccess\BaseInfos\PersonManagement\SearchPersons.cs" />
