@@ -7,9 +7,9 @@ public static class QueryStringExtensions
 {
     public static int GetId(this NameValueCollection request)
     {
-        if (!int.TryParse(request["id"], out var userId))
-            throw new InvalidDataException("Invalid user id");
+        if (!int.TryParse(request["id"], out var id))
+            throw new InvalidDataException("Invalid id");
 
-        return userId;
+        return id;
     }
 }
