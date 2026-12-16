@@ -45,10 +45,8 @@ public partial class EditExam : InstructorBasePage
                             option.Id,
                             option.Content,
                             option.IsCorrect
-                        })
-                        .ToList()
-                })
-                .ToList();
+                        }).ToList()
+                }).ToList();
 
             hdnQuestions.Value = new JavaScriptSerializer().Serialize(questions);
         }, this);
