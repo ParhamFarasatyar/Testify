@@ -6,12 +6,15 @@ using EndPoint.WebForm.Cookies;
 using EndPoint.WebForm.ToastNotifications;
 using Testify.Application.BaseInfos.ExamManagement.DeleteExam;
 using Testify.Application.BaseInfos.ExamManagement.SearchExams;
+using Testify.Application.BaseInfos.UserManagement.GetUserById;
 using Testify.Application.Common.GetPage;
 
 namespace EndPoint.WebForm;
 
 public partial class Instructors : InstructorBasePage
 {
+    public IGetUserById GetUserById { get; set; }
+    
     public ISearchExams SearchExams { get; set; }
     
     public IGetPage GetPage { get; set; }
@@ -28,6 +31,14 @@ public partial class Instructors : InstructorBasePage
     {
         if (Page.IsPostBack)
             return;
+
+        var user = GetUserById.Execute(AuthCookie.Get().UserId);
+
+        lblProfileEmail.Text = user.Email;
+        lblProfileFullName.Text = user.Person.FirstName + ' ' + user.Person.LastName;
+        lblProfileName.Text = user.Person.FirstName;
+        lblProfileRating.Text = user.Rate.ToString();
+        lblProfileRole.Text = user.Role.ToString();
         
         SessionToast.ShowSessionMessage(this);
 
@@ -101,12 +112,12 @@ public partial class Instructors : InstructorBasePage
 
     protected void btnProfile_Click(object sender, EventArgs e)
     {
-        
+        pnlProfile.Visible = true;
     }
 
     protected void btnCloseProfile_Click(object sender, EventArgs e)
     {
-        
+        pnlProfile.Visible = false;
     }
 
     protected void btnSearch_Click(object sender, EventArgs e)
