@@ -94,14 +94,14 @@ public partial class Instructors : InstructorBasePage
     {
         TryCatchException(() =>
         {
+            int examId = Convert.ToInt32(e.CommandArgument);
             switch (e.CommandName)
             {
                 case "EditExam":
+                    RedirectTo($"~/EditExam.aspx?id={examId}");
                     break;
                 
                 case "DeleteExam":
-                    int examId = Convert.ToInt32(e.CommandArgument);
-                    
                     DeleteExam.Execute(examId);
                     Toast.Success(this, "Exam deleted", 3000);
                     BindExams();
