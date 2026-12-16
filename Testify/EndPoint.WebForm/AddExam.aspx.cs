@@ -30,7 +30,7 @@ public partial class AddExam : InstructorBasePage
                 InstructorId = AuthCookie.Get().UserId,
                 State = (ExamState)Convert.ToInt32(ddlState.SelectedValue),
                 Title = tboxTitle.Value,
-                Description = string.IsNullOrWhiteSpace(tboxTitle.Value) ? null : tboxTitle.Value,
+                Description = string.IsNullOrWhiteSpace(tboxDescription.Text) ? null : tboxDescription.Text,
                 Difficulty = (SkillLevel)Convert.ToInt32(ddlDifficulty.SelectedValue),
                 Questions = questions,
                 TimeLimit = tboxTimeLimit.Value,
