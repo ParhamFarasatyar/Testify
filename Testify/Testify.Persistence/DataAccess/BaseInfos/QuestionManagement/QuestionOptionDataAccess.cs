@@ -20,4 +20,23 @@ public class QuestionOptionDataAccess(IDb db, ISearchQuestionOptions searchQuest
             QuestionId = questionId
         });
     }
+
+    public IQueryable<QuestionOption> GetAll()
+    {
+        return searchQuestionOptions.Respond(null);
+    }
+
+    public QuestionOption GetById(int id)
+    {
+        return searchQuestionOptions.Respond(new ISearchQuestionOptions.Request
+        {
+            Id = id
+        }).SingleOrDefault(o => o.Id == id);
+    }
+
+    public void DeleteById(int id)
+    {
+        QuestionOption questionOption = GetById(id);
+        db.Remove(questionOption);
+    }
 }
