@@ -8,4 +8,8 @@ public interface IQuestionDataAccess
     void Create(Question question);
 
     IQueryable<Question> GetByExamId(int examId);
+
+    Question GetById(int id);
+
+    void DeleteById(int id);
 }
