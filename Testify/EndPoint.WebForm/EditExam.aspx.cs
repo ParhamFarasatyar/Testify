@@ -1,14 +1,22 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Web.Script.Serialization;
 using EndPoint.WebForm.Commons;
 using EndPoint.WebForm.Extensions;
+using EndPoint.WebForm.ToastNotifications;
 using Testify.Application.BaseInfos.ExamManagement.GetExamById;
+using Testify.Application.BaseInfos.ExamManagement.UpdateExam;
+using Testify.Domain.BaseInfo.Exams;
+using Testify.Domain.BaseInfo.Questions;
+using Testify.Domain.BaseInfo.Users;
 
 namespace EndPoint.WebForm;
 
 public partial class EditExam : InstructorBasePage
 {
+    public IUpdateExam UpdateExam { get; set; }
+    
     public IGetExamById GetExamById { get; set; }
     
     private int ExamId => Request.QueryString.GetId();
@@ -54,6 +62,25 @@ public partial class EditExam : InstructorBasePage
 
     protected void btnSaveExam_Click(object sender, EventArgs e)
     {
-        
+        TryCatchException(() =>
+        {
+            IUpdateExam.Request request = new IUpdateExam.Request
+            {
+                Id = ExamId,
+                Title = string.IsNullOrWhiteSpace(tboxTitle.Value) ? null : tboxTitle.Value,
+                Description = string.IsNullOrWhiteSpace(tboxDescription.Text) ? null : tboxDescription.Text,
+                Difficulty = (SkillLevel)Convert.ToInt32(ddlDifficulty.SelectedValue),
+                State = (ExamState)Convert.ToInt32(ddlState.SelectedValue),
+                HasNegativePoint = chkHasNegativePoint.Checked,
+                TimeLimit = tboxTimeLimit.Value,
+                IncorrectAnswerPerNegativePoint = tboxNegativePoint.Value,
+                Questions = new JavaScriptSerializer().Deserialize<List<Question>>(hdnQuestions.Value)
+            };
+            
+            UpdateExam.Execute(request);
+            
+            SessionToast.SetSessionMessage("Exam Updated", MessageTypes.Success);
+            RedirectTo("~/Instructors.aspx");
+        }, this);
     }
 }
