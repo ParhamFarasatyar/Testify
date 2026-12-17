@@ -9,4 +9,6 @@ public interface IExamDataAccess
     void DeleteById(int id);
     
     Exam GetById(int id);
+
+    void Update(Exam exam);
 }
