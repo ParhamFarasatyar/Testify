@@ -30,4 +30,9 @@ public class ExamDataAcces(IDb db, ISearchExams searchExams) : IExamDataAccess
             Id = id
         }).SingleOrDefault(e => e.Id == id);
     }
+
+    public void Update(Exam exam)
+    {
+        db.Update(exam);
+    }
 }
