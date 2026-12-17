@@ -20,4 +20,19 @@ public class QuestionDataAccess(IDb db, ISearchQuestions searchQuestions) : IQue
             ExamId = examId
         });
     }
+
+    public Question GetById(int id)
+    {
+        return searchQuestions.Respond(new ISearchQuestions.Request
+        {
+            Id = id
+        }).SingleOrDefault(q => q.Id == id);
+    }
+
+    public void DeleteById(int id)
+    {
+        Question question = GetById(id);
+        
+        db.Remove(question);
+    }
 }
