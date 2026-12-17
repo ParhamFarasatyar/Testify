@@ -59,6 +59,8 @@
     <Compile Include="BaseInfos\ExamManagement\GetExamById\GetExamById.cs" />
     <Compile Include="BaseInfos\ExamManagement\GetExamById\IGetExamById.cs" />
     <Compile Include="BaseInfos\ExamManagement\SearchExams\ISearchExams.cs" />
+    <Compile Include="BaseInfos\ExamManagement\UpdateExam\IUpdateExam.cs" />
+    <Compile Include="BaseInfos\ExamManagement\UpdateExam\UpdateExam.cs" />
     <Compile Include="BaseInfos\Extensions\QueryableExtensions.cs" />
     <Compile Include="BaseInfos\GetPage\GetPage.cs" />
     <Compile Include="BaseInfos\GetPage\IGetPage.cs" />
