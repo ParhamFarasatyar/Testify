@@ -40,7 +40,7 @@ public partial class AddExam : InstructorBasePage
 
             var exam = CreateExamApp.Respond(request);
         
-            SessionToast.SetSessionMessage($"New exam created", MessageTypes.Success);
+            SessionToast.SetSessionMessage($"New exam \"{exam.Title}\" created", MessageTypes.Success);
             
             RedirectTo("~/Instructors.aspx");
         }, this);
