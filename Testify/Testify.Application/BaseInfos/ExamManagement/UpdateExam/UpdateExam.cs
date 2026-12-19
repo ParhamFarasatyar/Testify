@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Testify.Domain.BaseInfo.Exams;
@@ -7,21 +7,30 @@ using Testify.Domain.Exceptions;
 
 namespace Testify.Application.BaseInfos.ExamManagement.UpdateExam;
 
-public class UpdateExam(
-    IExamDataAccess examDataAccess, 
-    IDb db, 
-    IQuestionDataAccess questionDataAccess, 
-    IQuestionOptionDataAccess questionOptionDataAccess) : IUpdateExam
+public class UpdateExam(IDb db) : IUpdateExam
 {
     public void Execute(IUpdateExam.Request request)
     {
         ValidateRequest(request);
 
-        Exam exam = examDataAccess.GetById(request.Id);
+        Exam exam = db.Set<Exam>().SingleOrDefault(e => e.Id == request.Id);
 
         if (exam is null)
             throw new AppException("Exam not found");
 
+        UpdateExamFields(exam, request);
+
+        foreach (Question oldQuestion in LoadOldQuestions(exam.Id))
+            UpdateQuestion(oldQuestion, request.Questions);
+
+        foreach (Question newQuestion in request.Questions.Where(q => q.Id == 0))
+            AddNewQuestion(exam.Id, newQuestion);
+
+        db.SaveChanges();
+    }
+
+    private void UpdateExamFields(Exam exam, IUpdateExam.Request request)
+    {
         exam.Title = request.Title;
         exam.Description = request.Description;
         exam.Difficulty = request.Difficulty;
@@ -30,56 +39,88 @@ public class UpdateExam(
         exam.UpdatedAt = DateTime.UtcNow;
         exam.HasNegativePoint = request.HasNegativePoint;
         exam.IncorrectAnswersPerNegativePoint = request.IncorrectAnswerPerNegativePoint;
+    }
 
-        List<Question> oldQuestions = questionDataAccess.GetByExamId(exam.Id).ToList();
-        List<int> oldQuestionIds = oldQuestions.Select(q => q.Id).ToList();
-        List<QuestionOption> oldOptions = questionOptionDataAccess.GetAll()
-            .Where(o => oldQuestionIds.Contains(o.QuestionId)).ToList();
+    private List<Question> LoadOldQuestions(int examId)
+    {
+        return db.Set<Question>().Where(q => q.ExamId == examId).ToList();
+    }
 
-        foreach (Question oldQuestion in oldQuestions)
+    private void UpdateQuestion(Question oldQuestion, List<Question> incomingQuestions)
+    {
+        Question incoming = incomingQuestions.SingleOrDefault(q => q.Id == oldQuestion.Id);
+
+        if (incoming is null)
         {
-            Question incoming = request.Questions.SingleOrDefault(q => q.Id == oldQuestion.Id);
+            DeleteQuestion(oldQuestion);
+            return;
+        }
 
-            if (incoming is null)
+        oldQuestion.Title = incoming.Title;
+        oldQuestion.Content = incoming.Content;
+        oldQuestion.Grade = incoming.Grade;
+
+        UpdateOptions(oldQuestion.Id, incoming.Options ?? new List<QuestionOption>());
+    }
+
+    private void UpdateOptions(int questionId, List<QuestionOption> incomingOptions)
+    {
+        List<QuestionOption> oldOptions = db.Set<QuestionOption>()
+            .Where(o => o.QuestionId == questionId)
+            .ToList();
+
+        foreach (QuestionOption oldOption in oldOptions)
+        {
+            QuestionOption incomingOption = incomingOptions.SingleOrDefault(o => o.Id == oldOption.Id);
+
+            if (incomingOption is null)
             {
-                questionDataAccess.DeleteById(oldQuestion.Id);
+                db.Remove(oldOption);
                 continue;
             }
 
-            oldQuestion.Title = incoming!.Title;
-            oldQuestion.Content = incoming!.Content;
-            oldQuestion.Grade = incoming!.Grade;
-
-            foreach (QuestionOption oldOption in oldOptions.Where(o => o.QuestionId == oldQuestion.Id))
-            {
-                QuestionOption incomingOption = incoming.Options.SingleOrDefault(o => o.Id == oldOption.Id);
-
-                if (incomingOption is null)
-                {
-                    questionOptionDataAccess.DeleteById(oldOption.Id);
-                    continue;
-                }
-
-                oldOption.Content = incomingOption!.Content;
-                oldOption.IsCorrect = incomingOption.IsCorrect;
-            }
-            foreach (QuestionOption newOption in incoming.Options.Where(o => o.Id == 0))
-            {
-                oldQuestion.Options.Add(new QuestionOption
-                {
-                    Content = newOption.Content,
-                    IsCorrect = newOption.IsCorrect
-                });
-            }
+            oldOption.Content = incomingOption.Content;
+            oldOption.IsCorrect = incomingOption.IsCorrect;
         }
 
-        foreach (Question newQuestion in request.Questions.Where(q => q.Id == 0))
+        foreach (QuestionOption newOption in incomingOptions.Where(o => o.Id == 0))
         {
-            exam.Questions.Add(newQuestion);
+            db.Add(new QuestionOption
+            {
+                QuestionId = questionId,
+                Content = newOption.Content,
+                IsCorrect = newOption.IsCorrect
+            });
         }
-        
-        examDataAccess.Update(exam);
-        db.SaveChanges();
+    }
+
+    private void DeleteQuestion(Question question)
+    {
+        List<QuestionOption> options = db.Set<QuestionOption>()
+            .Where(o => o.QuestionId == question.Id)
+            .ToList();
+
+        foreach (QuestionOption option in options)
+            db.Remove(option);
+
+        db.Remove(question);
+    }
+
+    private void AddNewQuestion(int examId, Question newQuestion)
+    {
+        db.Add(new Question
+        {
+            ExamId = examId,
+            Title = newQuestion.Title,
+            Content = newQuestion.Content,
+            Grade = newQuestion.Grade,
+            Options = (newQuestion.Options ?? new List<QuestionOption>())
+                .Select(o => new QuestionOption
+                {
+                    Content = o.Content,
+                    IsCorrect = o.IsCorrect
+                }).ToList()
+        });
     }
 
     private void ValidateRequest(IUpdateExam.Request request)
@@ -89,9 +130,9 @@ public class UpdateExam(
 
         if (request.Id <= 0)
             throw new ArgumentOutOfRangeException("Invalid ID for exam");
-        
-        if ((request.Title is not null && request.Title?.Length > 50) ||
-            (request.Description is not null && request.Description?.Length > 150))
+
+        if ((request.Title is not null && request.Title.Length > 50) ||
+            (request.Description is not null && request.Description.Length > 150))
             throw new AppException("Title or description field exceed the maximum allowed length");
 
         if (request.TimeLimit < 1 || request.TimeLimit > 180)
@@ -101,7 +142,7 @@ public class UpdateExam(
             (request.IncorrectAnswerPerNegativePoint is null || request.IncorrectAnswerPerNegativePoint <= 0))
             throw new AppException("Incorrect answer per negative point must be greater than zero");
 
-        if (request.Questions.Count < 1)
+        if (request.Questions is null || request.Questions.Count < 1)
             throw new AppException("Exams must have one or more questions");
     }
 }
