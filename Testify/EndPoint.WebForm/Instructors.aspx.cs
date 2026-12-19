@@ -2,7 +2,9 @@
 using System.Linq;
 using System.Web.UI.WebControls;
 using EndPoint.WebForm.Commons;
+using static EndPoint.WebForm.Commons.Glossary;
 using EndPoint.WebForm.Cookies;
+using EndPoint.WebForm.Extensions;
 using EndPoint.WebForm.ToastNotifications;
 using Testify.Application.BaseInfos.ExamManagement.DeleteExam;
 using Testify.Application.BaseInfos.ExamManagement.SearchExams;
@@ -98,7 +100,7 @@ public partial class Instructors : InstructorBasePage
             switch (e.CommandName)
             {
                 case "EditExam":
-                    RedirectTo($"~/EditExam.aspx?id={examId}");
+                    RedirectTo(EditExam().Url.Format(examId));
                     break;
                 
                 case "DeleteExam":
@@ -127,7 +129,7 @@ public partial class Instructors : InstructorBasePage
 
     protected void btnAddExam_Click(object sender, EventArgs e)
     {
-        RedirectTo("~/AddExam.aspx");
+        RedirectTo(AddExam().Url);
     }
     
     protected void btnPrevious_Click(object sender, EventArgs e)

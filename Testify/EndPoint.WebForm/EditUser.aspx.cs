@@ -1,5 +1,6 @@
 ﻿using System;
 using EndPoint.WebForm.Commons;
+using static EndPoint.WebForm.Commons.Glossary;
 using EndPoint.WebForm.Extensions;
 using EndPoint.WebForm.ToastNotifications;
 using Testify.Application.BaseInfos.UserManagement.GetUserById;
@@ -64,7 +65,7 @@ public partial class EditUser : AdminBasePage
             {
                 SessionToast.SetSessionMessage("Nothing modified");
                 
-                RedirectTo("./Administrator.aspx");
+                RedirectTo(Admin().Url);
                 return;
             }
             
@@ -72,7 +73,7 @@ public partial class EditUser : AdminBasePage
 
             SessionToast.SetSessionMessage("User modified", MessageTypes.Success);
             
-            RedirectTo("./Administrator.aspx");
+            RedirectTo(Admin().Url);
         }, this);
     }
 }

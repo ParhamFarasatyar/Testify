@@ -1,5 +1,6 @@
 ﻿using System;
 using EndPoint.WebForm.Commons;
+using static EndPoint.WebForm.Commons.Glossary;
 using EndPoint.WebForm.Cookies;
 using EndPoint.WebForm.ToastNotifications;
 using Testify.Application.BaseInfos.UserManagement.LoginUser;
@@ -44,11 +45,11 @@ public partial class Login : BasePage
             SessionToast.SetSessionMessage($"Welcome back {user.Person.FirstName}");
 
             if (user.Role == Role.Admin)
-                RedirectTo("./Administrator.aspx");
+                RedirectTo(Admin().Url);
             else if (user.Role == Role.Student)
-                RedirectTo("./Students.aspx");
+                RedirectTo(Students().Url);
             else
-                RedirectTo("./Instructors.aspx");
+                RedirectTo(Instructors().Url);
         }, this);
     }
 }

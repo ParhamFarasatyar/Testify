@@ -1,5 +1,6 @@
 ﻿using System;
 using EndPoint.WebForm.Commons;
+using static EndPoint.WebForm.Commons.Glossary;
 using EndPoint.WebForm.Cookies;
 using EndPoint.WebForm.ToastNotifications;
 using Testify.Application.BaseInfos.UserManagement.CreateUser;
@@ -48,11 +49,11 @@ public partial class Register : BasePage
                 MessageTypes.Success);
 
             if (createdUser.Role == Role.Instructor)
-                RedirectTo("./Instructors.aspx");
+                RedirectTo(Instructors().Url);
             else if(createdUser.Role == Role.Student)
-                RedirectTo("./Students.aspx");
+                RedirectTo(Students().Url);
             else
-                RedirectTo("./Administrator.aspx");
+                RedirectTo(Admin().Url);
         }, this);
     }
 }

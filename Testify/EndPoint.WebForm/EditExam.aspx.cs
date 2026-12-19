@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web.Script.Serialization;
 using EndPoint.WebForm.Commons;
+using static EndPoint.WebForm.Commons.Glossary;
 using EndPoint.WebForm.Extensions;
 using EndPoint.WebForm.ToastNotifications;
 using Testify.Application.BaseInfos.ExamManagement.GetExamById;
@@ -80,7 +81,7 @@ public partial class EditExam : InstructorBasePage
             UpdateExam.Execute(request);
             
             SessionToast.SetSessionMessage("Exam Updated", MessageTypes.Success);
-            RedirectTo("~/Instructors.aspx");
+            RedirectTo(Instructors().Url);
         }, this);
     }
 }
