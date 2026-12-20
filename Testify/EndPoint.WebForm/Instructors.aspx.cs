@@ -76,7 +76,8 @@ public partial class Instructors : InstructorBasePage
             e.Difficulty,
             e.TimeLimit,
             e.CreatedAt,
-            e.UpdatedAt
+            e.UpdatedAt,
+            e.TotalScore
         }).ToList();
 
         gvExams.DataSource = resultList;

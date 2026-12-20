@@ -49,28 +49,29 @@
                 <div class="table-wrapper">
                     <asp:GridView OnRowCommand="gvExams_RowCommand" ID="gvExams" runat="server" CssClass="data-grid" AutoGenerateColumns="false" EmptyDataText="No exams found">
                         <Columns>
-                            <asp:TemplateField HeaderText="Title"><ItemTemplate><%# Eval("Title") %></ItemTemplate></asp:TemplateField>
+                            <asp:TemplateField HeaderText="Title" ItemStyle-CssClass="exam-title-cell"><ItemTemplate><%# Eval("Title") %></ItemTemplate></asp:TemplateField>
                             <asp:TemplateField HeaderText="Difficulty"><ItemTemplate><%# Eval("Difficulty") %></ItemTemplate></asp:TemplateField>
                             <asp:TemplateField HeaderText="Duration"><ItemTemplate><%# Eval("TimeLimit") %> min</ItemTemplate></asp:TemplateField>
                             <asp:TemplateField HeaderText="State"><ItemTemplate><%# Eval("State") %></ItemTemplate></asp:TemplateField>
                             <asp:TemplateField HeaderText="Token">
                                 <ItemTemplate>
                                     <div class="token-cell">
-                                        <code class="token-value"><%# Eval("Token") %></code>
+                                        <code class="token-value" title='<%# Eval("Token") %>'><%# Eval("Token") %></code>
                                         <button type="button" class="copy-token-button" data-copy-token='<%# Eval("Token") %>' title="Copy token">Copy</button>
                                     </div>
                                 </ItemTemplate>
                             </asp:TemplateField>
                             <asp:TemplateField HeaderText="Created"><ItemTemplate><%# Eval("CreatedAt", "{0:yyyy-MM-dd}") %></ItemTemplate></asp:TemplateField>
                             <asp:TemplateField HeaderText="Modified"><ItemTemplate><%# Eval("UpdatedAt", "{0:yyyy-MM-dd}") %></ItemTemplate></asp:TemplateField>
-                            <asp:TemplateField HeaderText="Edit">
+                            <asp:TemplateField HeaderText="TotalGrade"><ItemTemplate><%# Eval("TotalScore") %></ItemTemplate></asp:TemplateField>
+                            <asp:TemplateField HeaderText="Edit" HeaderStyle-CssClass="action-column" ItemStyle-CssClass="action-column">
                                 <ItemTemplate>
                                     <asp:LinkButton ID="btnEdit" runat="server" CommandName="EditExam" CommandArgument='<%# Eval("Id") %>' CssClass="action-button edit-button" ToolTip="Edit Exam">
                                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9" /><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z" /></svg>
                                     </asp:LinkButton>
                                 </ItemTemplate>
                             </asp:TemplateField>
-                            <asp:TemplateField HeaderText="Delete">
+                            <asp:TemplateField HeaderText="Delete" HeaderStyle-CssClass="action-column" ItemStyle-CssClass="action-column">
                                 <ItemTemplate>
                                     <asp:LinkButton ID="btnDelete" runat="server" CommandName="DeleteExam" CommandArgument='<%# Eval("Id") %>' CssClass="action-button delete-button" ToolTip="Delete Exam" OnClientClick="return confirm('Are you sure you want to delete this exam?');">
                                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6" /><path d="M19 6l-1 14H6L5 6" /><path d="M10 11v6" /><path d="M14 11v6" /><path d="M9 6V4h6v2" /></svg>

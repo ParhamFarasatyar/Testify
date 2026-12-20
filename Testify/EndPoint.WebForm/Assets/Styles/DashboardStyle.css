@@ -122,6 +122,24 @@
     justify-content: center;
 }
 
+/* -------------------- Side menu actions -------------------- */
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    margin-top: 18px;
+    padding-top: 18px;
+    border-top: 1px solid var(--stroke-soft);
+}
+
+.menu .menu-link {
+    justify-content: center;
+    width: 100%;
+}
+
 /* -------------------- Main panel -------------------- */
 
 .main-panel {
