@@ -26,6 +26,8 @@ public class UpdateExam(IDb db) : IUpdateExam
         foreach (var newQuestion in request.Questions.Where(q => q.Id == 0))
             AddNewQuestion(exam.Id, newQuestion);
 
+        exam.TotalScore = exam.Questions.Sum(q => q.Grade);
+
         db.SaveChanges();
     }
 
