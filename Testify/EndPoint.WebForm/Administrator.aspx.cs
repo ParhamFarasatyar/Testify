@@ -2,9 +2,9 @@
 using System.Linq;
 using System.Web.UI.WebControls;
 using EndPoint.WebForm.Commons;
-using static EndPoint.WebForm.Commons.Glossary;
 using EndPoint.WebForm.Cookies;
 using EndPoint.WebForm.Extensions;
+using EndPoint.WebForm.PageInfos;
 using EndPoint.WebForm.ToastNotifications;
 using Testify.Application.BaseInfos.PersonManagement.SearchPersons;
 using Testify.Application.BaseInfos.UserManagement.DeleteUser;
@@ -100,7 +100,7 @@ public partial class Administrator : AdminBasePage
                 case "EditUser":
                     var userId = Convert.ToInt32(e.CommandArgument);
 
-                    RedirectTo(EditUser().Url.Format(userId));
+                    RedirectTo(PageInfo.EditUser.Url.Format(userId));
                     return;
 
                 case "DeleteUser":
@@ -117,7 +117,7 @@ public partial class Administrator : AdminBasePage
                     if (CurrentUser?.UserId == userId)
                     {
                         AuthCookie.Clear();
-                        RedirectTo(Login().Url);
+                        RedirectTo(PageInfo.Login.Url);
                     }
 
                     BindUsers();
@@ -129,7 +129,7 @@ public partial class Administrator : AdminBasePage
 
     protected void btnAddUser_Click(object sender, EventArgs e)
     {
-        RedirectTo(AddUser().Url);
+        RedirectTo(PageInfo.AddUser.Url);
     }
 
     protected void btnPrevious_Click(object sender, EventArgs e)

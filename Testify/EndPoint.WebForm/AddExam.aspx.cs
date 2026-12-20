@@ -2,8 +2,8 @@
 using System.Collections.Generic;
 using System.Web.Script.Serialization;
 using EndPoint.WebForm.Commons;
-using static EndPoint.WebForm.Commons.Glossary;
 using EndPoint.WebForm.Cookies;
+using EndPoint.WebForm.PageInfos;
 using EndPoint.WebForm.ToastNotifications;
 using Testify.Application.BaseInfos.ExamManagement.CreateExam;
 using Testify.Domain.BaseInfo.Exams;
@@ -43,7 +43,7 @@ public partial class AddExam : InstructorBasePage
         
             SessionToast.SetSessionMessage($"New exam \"{exam.Title}\" created", MessageTypes.Success);
 
-            RedirectTo(Instructors().Url);
+            RedirectTo(PageInfo.Instructors.Url);
         }, this);
     }
 }

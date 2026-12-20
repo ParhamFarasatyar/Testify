@@ -1,7 +1,7 @@
 using System;
 using System.Web.UI;
-using static EndPoint.WebForm.Commons.Glossary;
 using EndPoint.WebForm.Cookies;
+using EndPoint.WebForm.PageInfos;
 using EndPoint.WebForm.ToastNotifications;
 using Testify.Domain.BaseInfo.Users;
 using Testify.Domain.Exceptions;
@@ -29,13 +29,13 @@ public class BasePage : Page
 
         if (user is null)
         {
-            RedirectTo(Login().Url);
+            RedirectTo(PageInfo.Login.Url);
             return false;
         }
 
         if (role.HasValue && user.Role != role.Value)
         {
-            RedirectTo(AccessDenied().Url);
+            RedirectTo(PageInfo.AccessDenied.Url);
             return false;
         }
 

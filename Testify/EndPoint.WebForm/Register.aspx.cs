@@ -1,7 +1,7 @@
 ﻿using System;
 using EndPoint.WebForm.Commons;
-using static EndPoint.WebForm.Commons.Glossary;
 using EndPoint.WebForm.Cookies;
+using EndPoint.WebForm.PageInfos;
 using EndPoint.WebForm.ToastNotifications;
 using Testify.Application.BaseInfos.UserManagement.CreateUser;
 using Testify.Domain.BaseInfo.Persons;
@@ -49,11 +49,11 @@ public partial class Register : BasePage
                 MessageTypes.Success);
 
             if (createdUser.Role == Role.Instructor)
-                RedirectTo(Instructors().Url);
+                RedirectTo(PageInfo.Instructors.Url);
             else if(createdUser.Role == Role.Student)
-                RedirectTo(Students().Url);
+                RedirectTo(PageInfo.Students.Url);
             else
-                RedirectTo(Admin().Url);
+                RedirectTo(PageInfo.Admin.Url);
         }, this);
     }
 }

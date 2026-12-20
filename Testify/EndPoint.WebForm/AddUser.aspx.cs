@@ -1,6 +1,6 @@
 ﻿using System;
 using EndPoint.WebForm.Commons;
-using static EndPoint.WebForm.Commons.Glossary;
+using EndPoint.WebForm.PageInfos;
 using EndPoint.WebForm.ToastNotifications;
 using Testify.Application.BaseInfos.UserManagement.CreateUser;
 using Testify.Domain.BaseInfo.Persons;
@@ -40,7 +40,7 @@ public partial class AddUser : AdminBasePage
                     $"User {request.FirstName} Created",
                     MessageTypes.Success);
 
-                RedirectTo(Admin().Url);
+                RedirectTo(PageInfo.Admin.Url);
             },
             this);
     }
