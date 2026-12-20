@@ -42,6 +42,6 @@ public class ExamAttemptConfiguration : EntityTypeConfiguration<ExamAttempt>
 
         HasMany(x => x.Answers).WithRequired(a => a.ExamAttempt).HasForeignKey(a => a.ExamAttemptId);
 
-        Property(x => x.TotalScore).IsRequired();
+        Property(x => x.EarnedScore).IsRequired();
     }
 }
