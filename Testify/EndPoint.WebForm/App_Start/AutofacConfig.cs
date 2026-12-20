@@ -1,6 +1,7 @@
 ﻿using Autofac;
 using Testify.Application;
 using Testify.Application.BaseInfos;
+using Testify.Application.BaseInfos.ExamAttemptsManagement.GetAllExamAttempts;
 using Testify.Application.BaseInfos.ExamManagement.CreateExam;
 using Testify.Application.BaseInfos.ExamManagement.DeleteExam;
 using Testify.Application.BaseInfos.ExamManagement.GetExamById;
@@ -22,6 +23,7 @@ using Testify.Application.Common.GetPage;
 using Testify.Application.SystemManagement.LogManagement.CreateLog;
 using Testify.Application.SystemManagement.LogManagement.GetLogs;
 using Testify.Persistence.Contexts;
+using Testify.Persistence.DataAccess.BaseInfos.ExamAttemptManagement;
 using Testify.Persistence.DataAccess.BaseInfos.ExamManagement;
 using Testify.Persistence.DataAccess.BaseInfos.PersonManagement;
 using Testify.Persistence.DataAccess.BaseInfos.QuestionManagement;
@@ -90,6 +92,10 @@ public static class AutofacConfig
         builder.RegisterType<SearchQuestionOptions>().As<ISearchQuestionOptions>().InstancePerRequest();
 
         builder.RegisterType<UpdateExam>().As<IUpdateExam>().InstancePerRequest();
+
+        builder.RegisterType<GetAllExamAttempts>().As<IGetAllExamAttempts>().InstancePerRequest();
+
+        builder.RegisterType<ExamAttemptDataAccess>().As<IExamAttemptDataAccess>().InstancePerRequest();
 
         return builder.Build();
     }
