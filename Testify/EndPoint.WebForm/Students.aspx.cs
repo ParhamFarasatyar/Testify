@@ -1,7 +1,11 @@
 ﻿using System;
+using System.Linq;
 using EndPoint.WebForm.Commons;
 using EndPoint.WebForm.Cookies;
+using EndPoint.WebForm.ToastNotifications;
+using Testify.Application.BaseInfos.ExamAttemptsManagement.GetAllExamAttempts;
 using Testify.Application.BaseInfos.UserManagement.GetUserById;
+using Testify.Application.Common.GetPage;
 
 namespace EndPoint.WebForm;
 
@@ -14,16 +18,52 @@ public partial class Students : StudentBasePage
     }
     
     public IGetUserById GetUserById { get; set; }
+    
+    public IGetAllExamAttempts GetAllExamAttempts { get; set; }
+    
+    public IGetPage GetPage { get; set; }
 
     protected void Page_Load(object sender, EventArgs e)
     {
         if (!IsPostBack)
             CurrentPage = 1;
+        
+        BindExamAttempts();
+    }
 
-        // The students table is not loaded from the database yet.
-        lblCurrentPage.Text = "Page 0 of 0";
-        btnPrevious.Enabled = false;
-        btnNext.Enabled = false;
+    private void BindExamAttempts()
+    {
+        var examAttempts = GetAllExamAttempts.Execute();
+
+        var response = GetPage.Respond(examAttempts.OrderByDescending(e => e.Date), new IGetPage.Request
+        {
+            PageNumber = CurrentPage
+        });
+        
+        if (response is null)
+        {
+            Toast.Error(this, "Request failed.", 3000);
+            return;
+        }
+
+        var resultList = response.Items.Select(i => new
+        {
+            i.Id,
+            i.Exam.Title,
+            i.Exam.Instructor.Person.FirstName,
+            i.Date,
+            i.EarnedScore,
+            i.Exam.TotalScore,
+            i.Exam.Rate
+        }).ToList();
+
+        gvAnswers.DataSource = resultList;
+        gvAnswers.DataBind();
+
+        CurrentPage = response.CurrentPage;
+        lblCurrentPage.Text = response.TotalPages == 0 ? "Page 0 of 0" : $"Page {CurrentPage} of {response.TotalPages}";
+        btnNext.Enabled = response.CurrentPage < response.TotalPages;
+        btnPrevious.Enabled = response.CurrentPage > 1;
     }
 
     protected void btnProfile_Click(object sender, EventArgs e)
@@ -46,10 +86,6 @@ public partial class Students : StudentBasePage
     }
 
     protected void btnJoinExam_Click(object sender, EventArgs e)
-    {
-    }
-
-    protected void btnSearch_Click(object sender, EventArgs e)
     {
     }
 

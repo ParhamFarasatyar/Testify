@@ -45,24 +45,17 @@
             </header>
 
             <div class="content-card">
-                <div id="searchBox">
-                    <asp:TextBox ID="txtSearchExam" runat="server" CssClass="form-control" Placeholder="Search exams by title" MaxLength="100" />
-                    <asp:LinkButton ID="btnSearch" runat="server" CssClass="search-button" OnClick="btnSearch_Click" ToolTip="Search">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-                    </asp:LinkButton>
-                </div>
                 <div class="table-wrapper">
                     <asp:GridView ID="gvAnswers" runat="server" CssClass="data-grid" AutoGenerateColumns="false" EmptyDataText="No answered exams found">
                         <Columns>
-                            <asp:TemplateField HeaderText="Exam"><ItemTemplate><%# Eval("ExamTitle") %></ItemTemplate></asp:TemplateField>
-                            <asp:TemplateField HeaderText="Instructor"><ItemTemplate><%# Eval("InstructorName") %></ItemTemplate></asp:TemplateField>
-                            <asp:TemplateField HeaderText="Date"><ItemTemplate><%# Eval("AttemptDate", "{0:yyyy-MM-dd}") %></ItemTemplate></asp:TemplateField>
-                            <asp:TemplateField HeaderText="Score"><ItemTemplate><%# Eval("Score") %> / <%# Eval("TotalScore") %></ItemTemplate></asp:TemplateField>
-                            <asp:TemplateField HeaderText="XP"><ItemTemplate><%# Eval("EarnedXp") %></ItemTemplate></asp:TemplateField>
-                            <asp:TemplateField HeaderText="Rating"><ItemTemplate><%# Eval("Rating") %></ItemTemplate></asp:TemplateField>
+                            <asp:TemplateField HeaderText="Exam"><ItemTemplate><%# Eval("Title") %></ItemTemplate></asp:TemplateField>
+                            <asp:TemplateField HeaderText="Instructor"><ItemTemplate><%# Eval("FirstName") %></ItemTemplate></asp:TemplateField>
+                            <asp:TemplateField HeaderText="Date"><ItemTemplate><%# Eval("Date", "{0:yyyy-MM-dd}") %></ItemTemplate></asp:TemplateField>
+                            <asp:TemplateField HeaderText="Score"><ItemTemplate><%# Eval("EarnedScore") %> / <%# Eval("TotalScore") %></ItemTemplate></asp:TemplateField>
+                            <asp:TemplateField HeaderText="Rating"><ItemTemplate><%# Eval("Rate") %></ItemTemplate></asp:TemplateField>
                             <asp:TemplateField HeaderText="Detail">
                                 <ItemTemplate>
-                                    <asp:LinkButton ID="btnDetail" runat="server" CommandName="ViewDetail" CommandArgument='<%# Eval("AttemptId") %>' CssClass="action-button detail-button" ToolTip="View Result">
+                                    <asp:LinkButton ID="btnDetail" runat="server" CommandName="ViewDetail" CommandArgument='<%# Eval("Id") %>' CssClass="action-button detail-button" ToolTip="View Result">
                                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" /><circle cx="12" cy="12" r="3" /></svg>
                                     </asp:LinkButton>
                                 </ItemTemplate>
