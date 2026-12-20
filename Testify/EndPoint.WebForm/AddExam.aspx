@@ -240,5 +240,24 @@
 
     </div>
 
+    <asp:HiddenField ID="hdnExamToken" runat="server" ClientIDMode="Static" />
+
+    <div id="examTokenModal" class="modal-overlay" data-redirect-url="<%= ResolveUrl("~/Instructors.aspx") %>">
+        <div class="modal token-modal" role="dialog" aria-modal="true" aria-labelledby="examTokenTitle">
+            <div class="modal-header">
+                <h2 id="examTokenTitle">Exam Created</h2>
+            </div>
+            <p class="token-hint">Share this token with your students so they can join the exam.</p>
+            <div class="token-box">
+                <code id="examTokenValue" class="token-value"></code>
+                <button type="button" id="btnCopyExamToken" class="copy-token-button" data-copy-token="">Copy</button>
+            </div>
+            <div class="token-modal-footer">
+                <button type="button" id="btnCloseExamTokenModal" class="submit-button">Go to Dashboard</button>
+            </div>
+        </div>
+    </div>
+
     <script src="./Assets/Scripts/CreateExamScript.js"></script>
+    <script src="./Assets/Scripts/ExamTokenScript.js"></script>
 </asp:Content>

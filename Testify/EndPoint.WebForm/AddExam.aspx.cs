@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Web.Script.Serialization;
 using EndPoint.WebForm.Commons;
 using EndPoint.WebForm.Cookies;
-using EndPoint.WebForm.PageInfos;
 using EndPoint.WebForm.ToastNotifications;
 using Testify.Application.BaseInfos.ExamManagement.CreateExam;
 using Testify.Domain.BaseInfo.Exams;
@@ -41,9 +40,9 @@ public partial class AddExam : InstructorBasePage
 
             var exam = CreateExamApp.Respond(request);
 
-            SessionToast.SetSessionMessage($"New exam \"{exam.Title}\" created", MessageTypes.Success);
+            hdnExamToken.Value = exam.Token;
 
-            RedirectTo(PageInfo.Instructors.Url);
+            SessionToast.SetSessionMessage($"New exam \"{exam.Title}\" created", MessageTypes.Success);
         }, this);
     }
 }

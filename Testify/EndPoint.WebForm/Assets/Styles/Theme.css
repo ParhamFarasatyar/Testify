@@ -859,6 +859,78 @@ select.form-control option {
     transform: scale(1.1);
 }
 
+.token-modal {
+    width: min(100%, 460px);
+}
+
+.token-hint {
+    margin-bottom: 18px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.token-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    background: rgba(6, 11, 22, .7);
+    border: 1px solid rgba(148, 163, 184, .14);
+    border-radius: var(--radius-sm);
+}
+
+.token-value {
+    flex: 1 1 auto;
+    min-width: 0;
+    color: var(--text);
+    font-family: Consolas, monospace;
+    font-size: 13px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.token-cell {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.token-cell .token-value {
+    max-width: 230px;
+    text-align: left;
+}
+
+.copy-token-button {
+    flex: 0 0 auto;
+    padding: 7px 12px;
+    color: var(--accent);
+    background: rgba(59, 130, 246, .10);
+    border: 1px solid rgba(59, 130, 246, .38);
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: all .2s var(--ease);
+}
+
+.copy-token-button:hover {
+    color: #fff;
+    background: var(--accent-strong);
+    border-color: var(--accent-strong);
+}
+
+.copy-token-button.copied {
+    color: #fff;
+    background: #16a34a;
+    border-color: #16a34a;
+}
+
+.token-modal-footer {
+    margin-top: 22px;
+}
+
 .detail-item {
     margin-bottom: 18px;
 }

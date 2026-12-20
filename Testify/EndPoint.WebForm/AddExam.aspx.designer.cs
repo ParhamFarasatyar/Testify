@@ -114,6 +114,15 @@ namespace EndPoint.WebForm
         protected global::System.Web.UI.WebControls.HiddenField hdnQuestions;
 
         /// <summary>
+        /// hdnExamToken control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.HiddenField hdnExamToken;
+
+        /// <summary>
         /// btnCreateExam control.
         /// </summary>
         /// <remarks>
