@@ -1,5 +1,7 @@
 ﻿using System;
 using EndPoint.WebForm.Commons;
+using EndPoint.WebForm.Cookies;
+using Testify.Application.BaseInfos.UserManagement.GetUserById;
 
 namespace EndPoint.WebForm;
 
@@ -10,6 +12,8 @@ public partial class Students : StudentBasePage
         get => ViewState["CurrentPage"] is null ? 1 : (int)ViewState["CurrentPage"];
         set => ViewState["CurrentPage"] = value;
     }
+    
+    public IGetUserById GetUserById { get; set; }
 
     protected void Page_Load(object sender, EventArgs e)
     {
@@ -24,10 +28,18 @@ public partial class Students : StudentBasePage
 
     protected void btnProfile_Click(object sender, EventArgs e)
     {
+        var user = GetUserById.Execute(AuthCookie.Get().UserId);
+
+        pnlProfile.Visible = true;
+        lblProfileFullName.Text = AuthCookie.Get().FullName;
+        lblProfileEmail.Text = user.Email;
+        lblProfileLevel.Text = user.SkillLevel.ToString();
+        lblProfileXp.Text = user.TotalXp.ToString();
     }
 
     protected void btnCloseProfile_Click(object sender, EventArgs e)
     {
+        pnlProfile.Visible = false;
     }
 
     protected void btnJoinExam_Click(object sender, EventArgs e)
