@@ -25,8 +25,10 @@ public class CreateExam(IExamDataAccess examDataAccess, IDb db) : ICreateExam
             CreatedAt = DateTime.UtcNow,
             UpdatedAt = DateTime.UtcNow,
             HasNegativePoint = request.HasNegativePoint,
-            IncorrectAnswersPerNegativePoint = request.IncorrectAnswersPerNegativePoint
+            IncorrectAnswersPerNegativePoint = request.IncorrectAnswersPerNegativePoint,
+            Rate = 0
         };
+        exam.TotalScore = exam.Questions.Sum(q => q.Grade);
 
         examDataAccess.Create(exam);
         db.SaveChanges();
