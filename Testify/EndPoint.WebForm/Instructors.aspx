@@ -53,6 +53,14 @@
                             <asp:TemplateField HeaderText="Difficulty"><ItemTemplate><%# Eval("Difficulty") %></ItemTemplate></asp:TemplateField>
                             <asp:TemplateField HeaderText="Duration"><ItemTemplate><%# Eval("TimeLimit") %> min</ItemTemplate></asp:TemplateField>
                             <asp:TemplateField HeaderText="State"><ItemTemplate><%# Eval("State") %></ItemTemplate></asp:TemplateField>
+                            <asp:TemplateField HeaderText="Token">
+                                <ItemTemplate>
+                                    <div class="token-cell">
+                                        <code class="token-value"><%# Eval("Token") %></code>
+                                        <button type="button" class="copy-token-button" data-copy-token='<%# Eval("Token") %>' title="Copy token">Copy</button>
+                                    </div>
+                                </ItemTemplate>
+                            </asp:TemplateField>
                             <asp:TemplateField HeaderText="Created"><ItemTemplate><%# Eval("CreatedAt", "{0:yyyy-MM-dd}") %></ItemTemplate></asp:TemplateField>
                             <asp:TemplateField HeaderText="Modified"><ItemTemplate><%# Eval("UpdatedAt", "{0:yyyy-MM-dd}") %></ItemTemplate></asp:TemplateField>
                             <asp:TemplateField HeaderText="Edit">
@@ -81,4 +89,6 @@
             </div>
         </section>
     </div>
+
+    <script src="./Assets/Scripts/ExamTokenScript.js"></script>
 </asp:Content>

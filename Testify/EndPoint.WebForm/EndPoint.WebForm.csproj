@@ -106,6 +106,7 @@
         <Content Include="Administrator.aspx"/>
         <Content Include="Assets\Scripts\CreateExamScript.js"/>
         <Content Include="Assets\Scripts\EditExamScript.js"/>
+        <Content Include="Assets\Scripts\ExamTokenScript.js"/>
         <Content Include="Assets\Scripts\FormScripts.js"/>
         <Content Include="Assets\Scripts\PageLoaderScript.js"/>
         <Content Include="Assets\Scripts\ToastScript.js"/>

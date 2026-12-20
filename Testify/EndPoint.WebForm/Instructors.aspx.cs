@@ -72,6 +72,7 @@ public partial class Instructors : InstructorBasePage
             e.Id,
             e.State,
             e.Title,
+            e.Token,
             e.Difficulty,
             e.TimeLimit,
             e.CreatedAt,
