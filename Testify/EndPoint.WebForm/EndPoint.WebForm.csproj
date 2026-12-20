@@ -108,6 +108,7 @@
         <Content Include="Assets\Scripts\EditExamScript.js"/>
         <Content Include="Assets\Scripts\ExamTokenScript.js"/>
         <Content Include="Assets\Scripts\FormScripts.js"/>
+        <Content Include="Assets\Scripts\JoinExamScript.js"/>
         <Content Include="Assets\Scripts\PageLoaderScript.js"/>
         <Content Include="Assets\Scripts\ToastScript.js"/>
         <Content Include="Assets\Styles\AccessDeniedStyle.css"/>

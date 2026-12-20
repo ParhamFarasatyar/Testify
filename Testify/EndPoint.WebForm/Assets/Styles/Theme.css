@@ -598,39 +598,48 @@ select.form-control option {
 .table-wrapper {
     width: 100%;
     overflow-x: auto;
+    border-radius: var(--radius);
+    -webkit-overflow-scrolling: touch;
 }
 
 .data-grid {
     width: 100%;
     overflow: hidden;
     color: #e2e8f0;
-    text-align: center;
+    text-align: left;
     vertical-align: middle;
     border: 1px solid var(--stroke);
     border-radius: var(--radius);
     border-collapse: separate;
     border-spacing: 0;
-    box-shadow: var(--shadow-soft);
+    font-variant-numeric: tabular-nums;
 }
 
 .data-grid th {
-    padding: 15px 14px;
-    color: #cbd5e1;
-    background: rgba(12, 20, 35, .82);
+    padding: 14px 18px;
+    color: var(--muted);
+    background: rgba(10, 17, 30, .9);
     border-bottom: 1px solid var(--stroke);
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 700;
-    letter-spacing: .7px;
+    letter-spacing: .8px;
+    text-align: left;
     text-transform: uppercase;
     white-space: nowrap;
 }
 
 .data-grid td {
-    padding: 14px;
+    padding: 15px 18px;
     color: #cbd5e1;
     background: rgba(30, 41, 59, .35);
     border-bottom: 1px solid var(--stroke-soft);
     font-size: 13px;
+    line-height: 1.5;
+    white-space: nowrap;
+}
+
+.data-grid tr:nth-child(even) td {
+    background: rgba(30, 41, 59, .22);
 }
 
 .data-grid tr:last-child td {
@@ -642,9 +651,24 @@ select.form-control option {
     background: rgba(59, 130, 246, .12);
 }
 
+.data-grid td.exam-title-cell {
+    min-width: 150px;
+    color: var(--text);
+    font-weight: 650;
+    white-space: normal;
+}
+
+.data-grid th.action-column,
+.data-grid td.action-column {
+    width: 1%;
+    text-align: center;
+    white-space: nowrap;
+}
+
 .data-grid td[colspan] {
-    padding: 26px;
+    padding: 30px;
     color: var(--muted);
+    text-align: center;
 }
 
 /* -------------------- Action buttons -------------------- */
@@ -848,10 +872,24 @@ select.form-control option {
 }
 
 .close-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
     color: var(--danger);
+    background: transparent;
+    border: none;
+    border-radius: 9px;
     font-size: 26px;
     line-height: 1;
+    cursor: pointer;
     transition: .2s var(--ease);
+}
+
+.close-button:hover {
+    background: rgba(248, 113, 113, .12);
 }
 
 .close-button:hover {
@@ -893,13 +931,18 @@ select.form-control option {
 .token-cell {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
     gap: 8px;
 }
 
 .token-cell .token-value {
-    max-width: 230px;
+    max-width: 150px;
+    overflow: hidden;
+    color: #cbd5e1;
+    font-size: 12px;
     text-align: left;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    cursor: copy;
 }
 
 .copy-token-button {
@@ -929,6 +972,91 @@ select.form-control option {
 
 .token-modal-footer {
     margin-top: 22px;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.modal-actions .modal-submit,
+.modal-actions .secondary-button {
+    width: auto;
+    min-width: 118px;
+}
+
+.secondary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 13px 22px;
+    color: #cbd5e1;
+    background: rgba(148, 163, 184, .10);
+    border: 1px solid rgba(148, 163, 184, .28);
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: all .25s var(--ease);
+}
+
+.secondary-button:hover {
+    color: var(--text);
+    background: rgba(148, 163, 184, .2);
+    border-color: rgba(148, 163, 184, .45);
+}
+
+.exam-preview-modal {
+    width: min(100%, 520px);
+}
+
+.exam-preview-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.exam-preview-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 12px 14px;
+    background: rgba(6, 11, 22, .55);
+    border: 1px solid rgba(148, 163, 184, .14);
+    border-radius: var(--radius-sm);
+}
+
+.exam-preview-item span,
+.exam-preview-description > span {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .6px;
+    text-transform: uppercase;
+}
+
+.exam-preview-item strong {
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 650;
+}
+
+.exam-preview-description {
+    margin-top: 12px;
+    padding: 12px 14px;
+    background: rgba(6, 11, 22, .55);
+    border: 1px solid rgba(148, 163, 184, .14);
+    border-radius: var(--radius-sm);
+}
+
+.exam-preview-description p {
+    margin-top: 6px;
+    color: #cbd5e1;
+    font-size: 13px;
+    line-height: 1.7;
 }
 
 .detail-item {
@@ -1119,6 +1247,19 @@ select.form-control option {
 
     .data-grid {
         white-space: nowrap;
+    }
+
+    .exam-preview-list {
+        grid-template-columns: 1fr;
+    }
+
+    .modal-actions {
+        flex-direction: column-reverse;
+    }
+
+    .modal-actions .modal-submit,
+    .modal-actions .secondary-button {
+        width: 100%;
     }
 }
 

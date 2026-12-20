@@ -28,7 +28,7 @@
             </asp:Panel>
 
             <div class="menu">
-                <asp:LinkButton ID="btnJoinExam" runat="server" CssClass="menu-link add-user-button" OnClick="btnJoinExam_Click">
+                <asp:LinkButton ID="btnJoinExam" runat="server" CssClass="menu-link add-user-button" OnClick="btnJoinExam_Click" OnClientClick="openJoinExamModal(); return false;">
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" /><polyline points="10 17 15 12 10 7" /><line x1="15" y1="12" x2="3" y2="12" /></svg>
                     Join Exam
                 </asp:LinkButton>
@@ -72,4 +72,50 @@
             </div>
         </section>
     </div>
+
+    <div id="joinExamModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="joinExamTitle">
+        <div class="modal token-modal">
+            <div class="modal-header">
+                <h2 id="joinExamTitle">Join Exam</h2>
+                <button type="button" class="close-button" data-close-modal="joinExamModal" aria-label="Close">&times;</button>
+            </div>
+            <p class="token-hint">Enter the exam token from your instructor.</p>
+            <div class="form-group">
+                <label for="joinExamToken">Exam Token</label>
+                <input type="text" id="joinExamToken" class="form-control" placeholder="exam_..." maxlength="100" autocomplete="off" />
+                <span id="joinExamError" class="validation-message" role="alert"></span>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="secondary-button" data-close-modal="joinExamModal">Cancel</button>
+                <button type="button" id="btnSubmitJoinExam" class="submit-button modal-submit">Continue</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="examPreviewModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="examPreviewHeading">
+        <div class="modal token-modal exam-preview-modal">
+            <div class="modal-header">
+                <h2 id="examPreviewHeading">Exam Details</h2>
+                <button type="button" class="close-button" data-close-modal="examPreviewModal" aria-label="Close">&times;</button>
+            </div>
+            <p class="token-hint">Check the exam details before you start.</p>
+            <div class="exam-preview-list">
+                <div class="exam-preview-item"><span>Title</span><strong id="examPreviewTitle">-</strong></div>
+                <div class="exam-preview-item"><span>Instructor</span><strong id="examPreviewInstructor">-</strong></div>
+                <div class="exam-preview-item"><span>Difficulty</span><strong id="examPreviewDifficulty">-</strong></div>
+                <div class="exam-preview-item"><span>Duration</span><strong id="examPreviewDuration">-</strong></div>
+                <div class="exam-preview-item"><span>Total Score</span><strong id="examPreviewTotalScore">-</strong></div>
+            </div>
+            <div class="exam-preview-description">
+                <span>Description</span>
+                <p id="examPreviewDescription">-</p>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="secondary-button" data-close-modal="examPreviewModal">Cancel</button>
+                <button type="button" id="btnStartExam" class="submit-button modal-submit">Start Exam</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="./Assets/Scripts/JoinExamScript.js"></script>
 </asp:Content>
