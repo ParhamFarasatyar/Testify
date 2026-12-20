@@ -1,30 +1,30 @@
-﻿using EndPoint.WebForm.PageInfo;
+﻿using EndPoint.WebForm.PageInfos;
 
 namespace EndPoint.WebForm.Commons;
 
 public static class Glossary
 {
-    public static PageInfoModel AccessDenied() => new ("Access Denied Page", "./AccessDenied.aspx");
+    public const string AccessDenied = "Access Denied Page";
     
-    public static PageInfoModel AddExam() => new ("Add Exam Page", "./AddExam.aspx");
+    public const string AddExam = "Add Exam Page";
     
-    public static PageInfoModel AddUser() => new ("Add User Page", "./AddUser.aspx");
+    public const string AddUser = "Add User Page";
     
-    public static PageInfoModel Admin() => new ("Admin Page", "./Administrator.aspx");
+    public const string Admin = "Admin Page";
     
-    public static PageInfoModel EditExam() => new ("Edit Exam Page", "./EditExam.aspx?id={0}");
+    public const string EditExam = "Edit Exam Page";
     
-    public static PageInfoModel EditUser() => new ("Edit User Page", "./EditUser.aspx?id={0}");
+    public const string EditUser = "Edit User Page";
     
-    public static PageInfoModel Home() => new ("Home Page", "./HomePage.aspx");
+    public const string Home = "Home Page";
     
-    public static PageInfoModel Instructors() => new ("Instructors Page", "./Instructors.aspx");
+    public const string Instructors = "Instructors Page";
     
-    public static PageInfoModel Login() => new ("Login Page", "./Login.aspx");
+    public const string Login = "Login Page";
     
-    public static PageInfoModel Logs() => new ("Logs Page", "./Logs.aspx");
+    public const string Logs = "Logs Page";
     
-    public static PageInfoModel Register() => new ("Register Page", "./Register.aspx");
+    public const string Register = "Register Page";
     
-    public static PageInfoModel Students() => new ("Students Page", "./Students.aspx");
+    public const string Students = "Students Page";
 }
