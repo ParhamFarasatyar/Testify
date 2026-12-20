@@ -1,6 +1,6 @@
 ﻿using EndPoint.WebForm.Extensions;
 
-namespace EndPoint.WebForm.PageInfo;
+namespace EndPoint.WebForm.PageInfos;
 
 public class PageInfoModel
 {
