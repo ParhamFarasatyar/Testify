@@ -53,72 +53,77 @@
     </ItemGroup>
     <ItemGroup>
         <Compile Include="Contexts\DataBaseContext.cs"/>
-        <Compile Include="DataAccess\BaseInfos\ExamManagement\ExamDataAcces.cs"/>
-        <Compile Include="DataAccess\BaseInfos\ExamManagement\SearchExams.cs"/>
-        <Compile Include="DataAccess\BaseInfos\QuestionManagement\QuestionDataAccess.cs"/>
-        <Compile Include="DataAccess\BaseInfos\QuestionManagement\QuestionOptionDataAccess.cs"/>
-        <Compile Include="DataAccess\BaseInfos\QuestionManagement\SearchQuestionOptions.cs"/>
-        <Compile Include="DataAccess\BaseInfos\QuestionManagement\SearchQuestions.cs"/>
-        <Compile Include="DataAccess\SystemManagement\LogManagement\LogDataAccess.cs"/>
-        <Compile Include="DataAccess\BaseInfos\PersonManagement\PersonDataAccess.cs"/>
-        <Compile Include="DataAccess\BaseInfos\PersonManagement\SearchPersons.cs"/>
-        <Compile Include="DataAccess\BaseInfos\Security\Pbkdf2PasswordHasher.cs"/>
-        <Compile Include="DataAccess\BaseInfos\UserManagement\SearchUsers.cs"/>
-        <Compile Include="DataAccess\BaseInfos\UserManagement\UserDataAccess.cs"/>
-        <Compile Include="EntityConfigurations\Answers\AnswerConfiguration.cs"/>
-        <Compile Include="EntityConfigurations\ExamAttempts\ExamAttemptConfiguration.cs"/>
-        <Compile Include="EntityConfigurations\Exams\ExamConfiguration.cs"/>
-        <Compile Include="EntityConfigurations\Logs\LogConfiguration.cs"/>
-        <Compile Include="EntityConfigurations\Persons\PersonConfiguration.cs"/>
-        <Compile Include="EntityConfigurations\Questions\QuestionConfiguration.cs"/>
-        <Compile Include="EntityConfigurations\Questions\QuestionOptionConfiguration.cs"/>
-        <Compile Include="EntityConfigurations\Users\UserConfiguration.cs"/>
-        <Compile Include="Migrations\202610310659388_Init.cs"/>
+        <Compile Include="DataAccess\BaseInfos\ExamAttemptManagement\ExamAttemptDataAccess.cs" />
+        <Compile Include="DataAccess\BaseInfos\ExamManagement\ExamDataAcces.cs" />
+        <Compile Include="DataAccess\BaseInfos\ExamManagement\SearchExams.cs" />
+        <Compile Include="DataAccess\BaseInfos\QuestionManagement\QuestionDataAccess.cs" />
+        <Compile Include="DataAccess\BaseInfos\QuestionManagement\QuestionOptionDataAccess.cs" />
+        <Compile Include="DataAccess\BaseInfos\QuestionManagement\SearchQuestionOptions.cs" />
+        <Compile Include="DataAccess\BaseInfos\QuestionManagement\SearchQuestions.cs" />
+        <Compile Include="DataAccess\SystemManagement\LogManagement\LogDataAccess.cs" />
+        <Compile Include="DataAccess\BaseInfos\PersonManagement\PersonDataAccess.cs" />
+        <Compile Include="DataAccess\BaseInfos\PersonManagement\SearchPersons.cs" />
+        <Compile Include="DataAccess\BaseInfos\Security\Pbkdf2PasswordHasher.cs" />
+        <Compile Include="DataAccess\BaseInfos\UserManagement\SearchUsers.cs" />
+        <Compile Include="DataAccess\BaseInfos\UserManagement\UserDataAccess.cs" />
+        <Compile Include="EntityConfigurations\Answers\AnswerConfiguration.cs" />
+        <Compile Include="EntityConfigurations\ExamAttempts\ExamAttemptConfiguration.cs" />
+        <Compile Include="EntityConfigurations\Exams\ExamConfiguration.cs" />
+        <Compile Include="EntityConfigurations\Logs\LogConfiguration.cs" />
+        <Compile Include="EntityConfigurations\Persons\PersonConfiguration.cs" />
+        <Compile Include="EntityConfigurations\Questions\QuestionConfiguration.cs" />
+        <Compile Include="EntityConfigurations\Questions\QuestionOptionConfiguration.cs" />
+        <Compile Include="EntityConfigurations\Users\UserConfiguration.cs" />
+        <Compile Include="Migrations\202610310659388_Init.cs" />
         <Compile Include="Migrations\202610310659388_Init.Designer.cs">
             <DependentUpon>202610310659388_Init.cs</DependentUpon>
         </Compile>
-        <Compile Include="Migrations\202610310720202_ConfigureUserEmailAndPasswordAndFirstName.cs"/>
+        <Compile Include="Migrations\202610310720202_ConfigureUserEmailAndPasswordAndFirstName.cs" />
         <Compile Include="Migrations\202610310720202_ConfigureUserEmailAndPasswordAndFirstName.Designer.cs">
             <DependentUpon>202610310720202_ConfigureUserEmailAndPasswordAndFirstName.cs</DependentUpon>
         </Compile>
-        <Compile Include="Migrations\202611020925144_ConfigureLastNameLength.cs"/>
+        <Compile Include="Migrations\202611020925144_ConfigureLastNameLength.cs" />
         <Compile Include="Migrations\202611020925144_ConfigureLastNameLength.Designer.cs">
             <DependentUpon>202611020925144_ConfigureLastNameLength.cs</DependentUpon>
         </Compile>
-        <Compile Include="Migrations\202611070613226_AddUniqueIndexToUserPersonId.cs"/>
+        <Compile Include="Migrations\202611070613226_AddUniqueIndexToUserPersonId.cs" />
         <Compile Include="Migrations\202611070613226_AddUniqueIndexToUserPersonId.Designer.cs">
             <DependentUpon>202611070613226_AddUniqueIndexToUserPersonId.cs</DependentUpon>
         </Compile>
-        <Compile Include="Migrations\202611070626155_ConfigureFieldsLengthAndNullable.cs"/>
+        <Compile Include="Migrations\202611070626155_ConfigureFieldsLengthAndNullable.cs" />
         <Compile Include="Migrations\202611070626155_ConfigureFieldsLengthAndNullable.Designer.cs">
             <DependentUpon>202611070626155_ConfigureFieldsLengthAndNullable.cs</DependentUpon>
         </Compile>
-        <Compile Include="Migrations\202611150612184_ConfigurePasswordLength.cs"/>
+        <Compile Include="Migrations\202611150612184_ConfigurePasswordLength.cs" />
         <Compile Include="Migrations\202611150612184_ConfigurePasswordLength.Designer.cs">
             <DependentUpon>202611150612184_ConfigurePasswordLength.cs</DependentUpon>
         </Compile>
-        <Compile Include="Migrations\202611220443062_RenamePeopleToPersons.cs"/>
+        <Compile Include="Migrations\202611220443062_RenamePeopleToPersons.cs" />
         <Compile Include="Migrations\202611220443062_RenamePeopleToPersons.Designer.cs">
             <DependentUpon>202611220443062_RenamePeopleToPersons.cs</DependentUpon>
         </Compile>
-        <Compile Include="Migrations\202611300848524_CreateLogTable.cs"/>
+        <Compile Include="Migrations\202611300848524_CreateLogTable.cs" />
         <Compile Include="Migrations\202611300848524_CreateLogTable.Designer.cs">
             <DependentUpon>202611300848524_CreateLogTable.cs</DependentUpon>
         </Compile>
-        <Compile Include="Migrations\202612130549412_NewEntitiesAdded.cs"/>
+        <Compile Include="Migrations\202612130549412_NewEntitiesAdded.cs" />
         <Compile Include="Migrations\202612130549412_NewEntitiesAdded.Designer.cs">
             <DependentUpon>202612130549412_NewEntitiesAdded.cs</DependentUpon>
         </Compile>
-        <Compile Include="Migrations\202612130907168_ConfigureExamProperty.cs"/>
+        <Compile Include="Migrations\202612130907168_ConfigureExamProperty.cs" />
         <Compile Include="Migrations\202612130907168_ConfigureExamProperty.Designer.cs">
             <DependentUpon>202612130907168_ConfigureExamProperty.cs</DependentUpon>
         </Compile>
-        <Compile Include="Migrations\Configuration.cs"/>
-        <Compile Include="Properties\AssemblyInfo.cs"/>
+        <Compile Include="Migrations\202612200816021_ConfigureExamAttemptAndExamProperty.cs" />
+        <Compile Include="Migrations\202612200816021_ConfigureExamAttemptAndExamProperty.Designer.cs">
+          <DependentUpon>202612200816021_ConfigureExamAttemptAndExamProperty.cs</DependentUpon>
+        </Compile>
+        <Compile Include="Migrations\Configuration.cs" />
+        <Compile Include="Properties\AssemblyInfo.cs" />
     </ItemGroup>
     <ItemGroup>
-        <None Include="App.config"/>
-        <None Include="packages.config"/>
+        <None Include="App.config" />
+        <None Include="packages.config" />
     </ItemGroup>
     <ItemGroup>
         <ProjectReference Include="..\Testify.Application\Testify.Application.csproj">
@@ -160,6 +165,9 @@
         </EmbeddedResource>
         <EmbeddedResource Include="Migrations\202612130907168_ConfigureExamProperty.resx">
             <DependentUpon>202612130907168_ConfigureExamProperty.cs</DependentUpon>
+        </EmbeddedResource>
+        <EmbeddedResource Include="Migrations\202612200816021_ConfigureExamAttemptAndExamProperty.resx">
+          <DependentUpon>202612200816021_ConfigureExamAttemptAndExamProperty.cs</DependentUpon>
         </EmbeddedResource>
     </ItemGroup>
     <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets"/>
