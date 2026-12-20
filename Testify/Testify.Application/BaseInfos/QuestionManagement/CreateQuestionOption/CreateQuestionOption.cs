@@ -10,13 +10,13 @@ public class CreateQuestionOption(IQuestionOptionDataAccess questionOptionDataAc
     {
         ValidateRequest(request);
 
-        QuestionOption option = new QuestionOption
+        var option = new QuestionOption
         {
             QuestionId = request.QuestionId,
             Content = request.Content,
             IsCorrect = request.IsCorrect
         };
-        
+
         questionOptionDataAccess.Create(option);
         db.SaveChanges();
 

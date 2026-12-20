@@ -16,19 +16,19 @@ namespace EndPoint.WebForm;
 public partial class Instructors : InstructorBasePage
 {
     public IGetUserById GetUserById { get; set; }
-    
+
     public ISearchExams SearchExams { get; set; }
-    
+
     public IGetPage GetPage { get; set; }
-    
+
     public IDeleteExam DeleteExam { get; set; }
-    
+
     private int CurrentPage
     {
         get => ViewState["CurrentPage"] is null ? 1 : (int)ViewState["CurrentPage"];
         set => ViewState["CurrentPage"] = value;
     }
-    
+
     protected void Page_Load(object sender, EventArgs e)
     {
         if (Page.IsPostBack)
@@ -41,7 +41,7 @@ public partial class Instructors : InstructorBasePage
         lblProfileName.Text = user.Person.FirstName;
         lblProfileRating.Text = user.Rate.ToString();
         lblProfileRole.Text = user.Role.ToString();
-        
+
         SessionToast.ShowSessionMessage(this);
 
         CurrentPage = 1;
@@ -75,7 +75,7 @@ public partial class Instructors : InstructorBasePage
             e.Difficulty,
             e.TimeLimit,
             e.CreatedAt,
-            e.UpdatedAt,
+            e.UpdatedAt
         }).ToList();
 
         gvExams.DataSource = resultList;
@@ -96,13 +96,13 @@ public partial class Instructors : InstructorBasePage
     {
         TryCatchException(() =>
         {
-            int examId = Convert.ToInt32(e.CommandArgument);
+            var examId = Convert.ToInt32(e.CommandArgument);
             switch (e.CommandName)
             {
                 case "EditExam":
                     RedirectTo(PageInfo.EditExam.Url.Format(examId));
                     break;
-                
+
                 case "DeleteExam":
                     DeleteExam.Execute(examId);
                     Toast.Success(this, "Exam deleted", 3000);
@@ -131,7 +131,7 @@ public partial class Instructors : InstructorBasePage
     {
         RedirectTo(PageInfo.AddExam.Url);
     }
-    
+
     protected void btnPrevious_Click(object sender, EventArgs e)
     {
         if (CurrentPage > 1)

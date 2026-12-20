@@ -1,5 +1,4 @@
-﻿
-(function (window, document) {
+﻿(function (window, document) {
     const container = document.getElementById("toast-container");
 
     const toastTypes = {
@@ -118,7 +117,7 @@
 
             toast.addEventListener("animationend", function () {
                 toast.remove();
-            }, { once: true });
+            }, {once: true});
         }
 
         closeButton.addEventListener("click", removeToast);

@@ -10,17 +10,17 @@ public partial class RangeTextBox : UserControl
     {
         get
         {
-            if (int.TryParse(tboxInput.Text.Trim(), out int value))
+            if (int.TryParse(tboxInput.Text.Trim(), out var value))
                 return value;
             return 0;
         }
         set => tboxInput.Text = value.ToString();
     }
-    
+
     public string Placeholder { get; set; }
-    
+
     public string CssClass { get; set; }
-    
+
     public int MaxLength { get; set; }
 
     public bool IsRequired
@@ -28,7 +28,7 @@ public partial class RangeTextBox : UserControl
         get => (bool?)ViewState[nameof(IsRequired)] ?? false;
         set => ViewState[nameof(IsRequired)] = value;
     }
-    
+
     public string RequiredErrorMessage { get; set; }
 
     public bool UseRange
@@ -36,13 +36,13 @@ public partial class RangeTextBox : UserControl
         get => (bool?)ViewState[nameof(UseRange)] ?? false;
         set => ViewState[nameof(UseRange)] = value;
     }
-    
+
     public string RangeErrorMessage { get; set; }
-    
+
     public string RangeMinValue { get; set; }
-    
+
     public string RangeMaxValue { get; set; }
-    
+
     public string ValidatorsCssClass { get; set; }
 
     protected override void OnLoad(EventArgs e)

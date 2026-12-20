@@ -1,6 +1,6 @@
 ﻿using System.Linq;
-using Testify.Domain.SystemManagement.Logs;
 using Testify.Application.BaseInfos;
+using Testify.Domain.SystemManagement.Logs;
 
 namespace Testify.Application.SystemManagement.LogManagement.GetLogs;
 

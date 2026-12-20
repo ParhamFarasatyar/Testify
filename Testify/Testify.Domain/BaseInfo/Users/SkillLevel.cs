@@ -4,5 +4,5 @@ public enum SkillLevel
 {
     Beginner,
     MidLevel,
-    Advanced,
+    Advanced
 }

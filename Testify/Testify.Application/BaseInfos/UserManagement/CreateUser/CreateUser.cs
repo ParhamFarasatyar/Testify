@@ -1,8 +1,8 @@
 ﻿using System.Data;
+using Testify.Application.BaseInfos.Security;
 using Testify.Domain.BaseInfo.Persons;
 using Testify.Domain.BaseInfo.Users;
 using Testify.Domain.Exceptions;
-using Testify.Application.BaseInfos.Security;
 
 namespace Testify.Application.BaseInfos.UserManagement.CreateUser;
 

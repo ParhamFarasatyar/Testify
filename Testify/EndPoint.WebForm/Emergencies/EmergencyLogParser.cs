@@ -20,7 +20,7 @@ public static class EmergencyLogParser
         "UserID",
         "UserAgent"
     };
-    
+
     public static ICreateLog.Request ParseLog(string content)
     {
         if (string.IsNullOrWhiteSpace(content))
@@ -36,23 +36,23 @@ public static class EmergencyLogParser
 
             while ((line = reader.ReadLine()) is not null)
             {
-                if (line == "----------------------------------------" 
+                if (line == "----------------------------------------"
                     || line == "========================================"
                     || line == "EMERGENCY LOG")
                     continue;
 
-                int separatorIndex = line.IndexOf(':');
+                var separatorIndex = line.IndexOf(':');
 
-                string key = separatorIndex > 0 ? line.Substring(0, separatorIndex) : null;
+                var key = separatorIndex > 0 ? line.Substring(0, separatorIndex) : null;
 
-                bool isField = key is not null 
-                               && Array.Exists(FieldNames,
-                                   field => field.Equals(key, StringComparison.OrdinalIgnoreCase));
+                var isField = key is not null
+                              && Array.Exists(FieldNames,
+                                  field => field.Equals(key, StringComparison.OrdinalIgnoreCase));
 
                 if (isField)
                 {
                     currentKey = key;
-                    
+
                     values[currentKey] = line.Substring(separatorIndex + 1).Trim();
                 }
                 else if (currentKey is not null)
@@ -64,7 +64,7 @@ public static class EmergencyLogParser
 
         string GetValue(string key)
         {
-            if (!values.TryGetValue(key, out string value) || string.IsNullOrWhiteSpace(value))
+            if (!values.TryGetValue(key, out var value) || string.IsNullOrWhiteSpace(value))
                 return null;
 
             return value.Trim();
@@ -76,7 +76,9 @@ public static class EmergencyLogParser
                 GetValue("Date"),
                 CultureInfo.InvariantCulture,
                 DateTimeStyles.None,
-                out DateTime date) ? date : null,
+                out var date)
+                ? date
+                : null,
             Location = Cut(GetValue("Location"), 2000),
             Ip = Cut(GetValue("IP"), 45),
             Description = GetValue("Description"),
@@ -87,7 +89,9 @@ public static class EmergencyLogParser
                 GetValue("UserID"),
                 NumberStyles.Integer,
                 CultureInfo.InvariantCulture,
-                out int userId) ? userId : null,
+                out var userId)
+                ? userId
+                : null,
             UserAgent = Cut(GetValue("UserAgent"), 1000)
         };
     }

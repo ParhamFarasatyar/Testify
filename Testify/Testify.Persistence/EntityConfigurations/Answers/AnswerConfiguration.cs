@@ -12,7 +12,7 @@ public class AnswerConfiguration : EntityTypeConfiguration<Answer>
         ToTable("Answers");
 
         HasKey(a => a.Id);
-        
+
         HasRequired(a => a.Question)
             .WithMany(q => q.Answers)
             .HasForeignKey(a => a.QuestionId)

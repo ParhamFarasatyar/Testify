@@ -13,7 +13,7 @@ public class CreateExam(IExamDataAccess examDataAccess, IDb db) : ICreateExam
     {
         ValidateRequest(request);
 
-        Exam exam = new Exam
+        var exam = new Exam
         {
             InstructorId = request.InstructorId,
             State = request.State,
@@ -27,7 +27,7 @@ public class CreateExam(IExamDataAccess examDataAccess, IDb db) : ICreateExam
             HasNegativePoint = request.HasNegativePoint,
             IncorrectAnswersPerNegativePoint = request.IncorrectAnswersPerNegativePoint
         };
-        
+
         examDataAccess.Create(exam);
         db.SaveChanges();
 
@@ -42,7 +42,7 @@ public class CreateExam(IExamDataAccess examDataAccess, IDb db) : ICreateExam
         if (request.InstructorId <= 0)
             throw new ArgumentOutOfRangeException("Incorrect ID for instructor");
 
-        if (request.State.GetType() != typeof(ExamState) 
+        if (request.State.GetType() != typeof(ExamState)
             || request.Difficulty.GetType() != typeof(SkillLevel))
             throw new InvalidDataException("Invalid type for exam's state or difficulty");
 
@@ -56,8 +56,9 @@ public class CreateExam(IExamDataAccess examDataAccess, IDb db) : ICreateExam
         if (request.Questions is null || !request.Questions.Any())
             throw new AppException("At least one question for exam is required");
 
-        if (request.TimeLimit <= 0 
-            || request.HasNegativePoint && request.IncorrectAnswersPerNegativePoint <= 0)
-            throw new AppException("Time limit or incorrect answer per negative point must be a number greater than zero");
+        if (request.TimeLimit <= 0
+            || (request.HasNegativePoint && request.IncorrectAnswersPerNegativePoint <= 0))
+            throw new AppException(
+                "Time limit or incorrect answer per negative point must be a number greater than zero");
     }
 }

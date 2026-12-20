@@ -17,16 +17,16 @@ namespace EndPoint.WebForm;
 public partial class EditExam : InstructorBasePage
 {
     public IUpdateExam UpdateExam { get; set; }
-    
+
     public IGetExamById GetExamById { get; set; }
-    
+
     private int ExamId => Request.QueryString.GetId();
-    
+
     protected void Page_Load(object sender, EventArgs e)
     {
         if (Page.IsPostBack)
             return;
-        
+
         TryCatchException(() =>
         {
             var exam = GetExamById.Execute(ExamId);
@@ -65,7 +65,7 @@ public partial class EditExam : InstructorBasePage
     {
         TryCatchException(() =>
         {
-            IUpdateExam.Request request = new IUpdateExam.Request
+            var request = new IUpdateExam.Request
             {
                 Id = ExamId,
                 Title = string.IsNullOrWhiteSpace(tboxTitle.Value) ? null : tboxTitle.Value,
@@ -77,9 +77,9 @@ public partial class EditExam : InstructorBasePage
                 IncorrectAnswerPerNegativePoint = tboxNegativePoint.Value,
                 Questions = new JavaScriptSerializer().Deserialize<List<Question>>(hdnQuestions.Value)
             };
-            
+
             UpdateExam.Execute(request);
-            
+
             SessionToast.SetSessionMessage("Exam Updated", MessageTypes.Success);
             RedirectTo(PageInfo.Instructors.Url);
         }, this);

@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Data;
-using Testify.Domain.SystemManagement.Logs;
 using Testify.Application.BaseInfos;
+using Testify.Domain.SystemManagement.Logs;
 
 namespace Testify.Application.SystemManagement.LogManagement.CreateLog;
 

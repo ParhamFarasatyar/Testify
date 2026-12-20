@@ -7,6 +7,7 @@ using Testify.Domain.BaseInfo.Users;
 using Testify.Domain.Exceptions;
 
 namespace EndPoint.WebForm.Commons;
+
 public class BasePage : Page
 {
     protected CurrentUser CurrentUser { get; private set; }

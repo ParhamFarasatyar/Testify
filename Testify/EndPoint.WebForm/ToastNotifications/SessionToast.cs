@@ -11,7 +11,7 @@ public static class SessionToast
         var context = HttpContext.Current;
         if (context is null)
             throw new InvalidOperationException("There is no HTTP context to write the cookie to.");
-        
+
         context.Session["ToastContext"] = new ToastContext
         {
             Message = message,
@@ -25,19 +25,19 @@ public static class SessionToast
         {
             switch (toastContext.Type)
             {
-                case (MessageTypes.Success):
+                case MessageTypes.Success:
                     Toast.Success(page, toastContext.Message, 3000);
                     break;
-                
-                case (MessageTypes.Error):
+
+                case MessageTypes.Error:
                     Toast.Error(page, toastContext.Message, 3000);
                     break;
-                
-                case (MessageTypes.Info):
+
+                case MessageTypes.Info:
                     Toast.Info(page, toastContext.Message, 3000);
                     break;
             }
-            
+
             page.Session.Clear();
         }
     }

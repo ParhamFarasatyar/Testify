@@ -31,8 +31,8 @@ public class QuestionDataAccess(IDb db, ISearchQuestions searchQuestions) : IQue
 
     public void DeleteById(int id)
     {
-        Question question = GetById(id);
-        
+        var question = GetById(id);
+
         db.Remove(question);
     }
 }

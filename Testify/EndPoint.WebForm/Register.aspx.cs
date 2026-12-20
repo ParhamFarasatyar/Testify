@@ -50,7 +50,7 @@ public partial class Register : BasePage
 
             if (createdUser.Role == Role.Instructor)
                 RedirectTo(PageInfo.Instructors.Url);
-            else if(createdUser.Role == Role.Student)
+            else if (createdUser.Role == Role.Student)
                 RedirectTo(PageInfo.Students.Url);
             else
                 RedirectTo(PageInfo.Admin.Url);

@@ -1,6 +1,6 @@
 ﻿using System.Linq;
-using Testify.Domain.BaseInfo.Users;
 using Testify.Application.BaseInfos.PersonManagement.SearchPersons;
+using Testify.Domain.BaseInfo.Users;
 
 namespace Testify.Application.BaseInfos.UserManagement.SearchUsers;
 

@@ -15,11 +15,11 @@ public class ExamDataAcces(IDb db, ISearchExams searchExams) : IExamDataAccess
 
     public void DeleteById(int id)
     {
-        Exam exam = GetById(id);
+        var exam = GetById(id);
 
         if (exam is null)
             return;
-        
+
         db.Remove(exam);
     }
 

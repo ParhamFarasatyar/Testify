@@ -15,19 +15,19 @@ using Testify.Application.BaseInfos.Security;
 using Testify.Application.BaseInfos.UserManagement.CreateUser;
 using Testify.Application.BaseInfos.UserManagement.DeleteUser;
 using Testify.Application.BaseInfos.UserManagement.GetUserById;
-using Testify.Application.Common.GetPage;
 using Testify.Application.BaseInfos.UserManagement.LoginUser;
 using Testify.Application.BaseInfos.UserManagement.SearchUsers;
 using Testify.Application.BaseInfos.UserManagement.UpdateUser;
+using Testify.Application.Common.GetPage;
 using Testify.Application.SystemManagement.LogManagement.CreateLog;
 using Testify.Application.SystemManagement.LogManagement.GetLogs;
 using Testify.Persistence.Contexts;
-using Testify.Persistence.DataAccess.SystemManagement.LogManagement;
 using Testify.Persistence.DataAccess.BaseInfos.ExamManagement;
 using Testify.Persistence.DataAccess.BaseInfos.PersonManagement;
 using Testify.Persistence.DataAccess.BaseInfos.QuestionManagement;
 using Testify.Persistence.DataAccess.BaseInfos.Security;
 using Testify.Persistence.DataAccess.BaseInfos.UserManagement;
+using Testify.Persistence.DataAccess.SystemManagement.LogManagement;
 
 namespace EndPoint.WebForm;
 
@@ -80,7 +80,7 @@ public static class AutofacConfig
         builder.RegisterType<CreateQuestionOption>().As<ICreateQuestionOption>().InstancePerRequest();
 
         builder.RegisterType<SearchExams>().As<ISearchExams>().InstancePerRequest();
-        
+
         builder.RegisterType<DeleteExam>().As<IDeleteExam>().InstancePerRequest();
 
         builder.RegisterType<GetExamById>().As<IGetExamById>().InstancePerRequest();

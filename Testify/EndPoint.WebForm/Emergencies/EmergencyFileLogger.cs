@@ -18,10 +18,10 @@ public static class EmergencyFileLogger
 
         if (!Directory.Exists(directoryPath))
             Directory.CreateDirectory(directoryPath);
-        
+
         var fileName = $"Exception-{DateTime.UtcNow:yyyy-MM-dd_HH-mm-ss-fff}.log";
         var filePath = Path.Combine(directoryPath, fileName);
-        
+
         File.WriteAllText(filePath, BuildContent(context, exception));
     }
 

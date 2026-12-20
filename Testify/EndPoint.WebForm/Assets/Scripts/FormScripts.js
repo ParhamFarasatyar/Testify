@@ -3,10 +3,14 @@
 
     window.togglePassword = function (button) {
         var wrapper = button.closest(".password-field");
-        if (!wrapper) { return; }
+        if (!wrapper) {
+            return;
+        }
 
         var input = wrapper.querySelector("input");
-        if (!input) { return; }
+        if (!input) {
+            return;
+        }
 
         var isPassword = input.type === "password";
 

@@ -14,10 +14,7 @@ public partial class Login : BasePage
 
     protected void Page_Load(object sender, EventArgs e)
     {
-        if (!Page.IsPostBack)
-        {
-            SessionToast.ShowSessionMessage(this);
-        }
+        if (!Page.IsPostBack) SessionToast.ShowSessionMessage(this);
     }
 
     protected void btnSubmit_Click(object sender, EventArgs e)

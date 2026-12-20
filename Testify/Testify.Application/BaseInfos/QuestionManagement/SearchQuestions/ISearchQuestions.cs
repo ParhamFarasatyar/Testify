@@ -10,7 +10,7 @@ public interface ISearchQuestions
     public class Request
     {
         public int? Id { get; set; }
-        
+
         public int? ExamId { get; set; }
     }
 }

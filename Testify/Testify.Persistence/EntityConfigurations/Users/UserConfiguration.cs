@@ -28,7 +28,7 @@ public class UserConfiguration : EntityTypeConfiguration<User>
         Property(u => u.TotalXp).IsOptional();
 
         Property(u => u.Rate).IsRequired().HasPrecision(3, 2);
-        
+
         Property(u => u.Email)
             .IsRequired()
             .HasMaxLength(250)

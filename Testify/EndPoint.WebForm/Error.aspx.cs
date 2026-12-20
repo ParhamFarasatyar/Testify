@@ -15,13 +15,13 @@ public partial class Error : BasePage
     {
         var exception = Server.GetLastError();
         var context = HttpContext.Current;
-        
+
         if (context is null || exception is null)
             return;
-        
+
         try
         {
-            ICreateLog.Request request = new ICreateLog.Request
+            var request = new ICreateLog.Request
             {
                 Location = context.Request.Url?.AbsolutePath,
                 Ip = context.Request.UserHostAddress,

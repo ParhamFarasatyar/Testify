@@ -15,9 +15,9 @@ namespace EndPoint.WebForm;
 public partial class AddExam : InstructorBasePage
 {
     public ICreateExam CreateExamApp { get; set; }
+
     protected void Page_Load(object sender, EventArgs e)
     {
-
     }
 
     protected void btnCreateExam_Click(object sender, EventArgs e)
@@ -25,7 +25,7 @@ public partial class AddExam : InstructorBasePage
         TryCatchException(() =>
         {
             var questions = new JavaScriptSerializer().Deserialize<List<Question>>(hdnQuestions.Value);
-        
+
             var request = new ICreateExam.Request
             {
                 InstructorId = AuthCookie.Get().UserId,
@@ -40,7 +40,7 @@ public partial class AddExam : InstructorBasePage
             };
 
             var exam = CreateExamApp.Respond(request);
-        
+
             SessionToast.SetSessionMessage($"New exam \"{exam.Title}\" created", MessageTypes.Success);
 
             RedirectTo(PageInfo.Instructors.Url);

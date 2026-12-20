@@ -9,12 +9,12 @@ namespace EndPoint.WebForm.Cookies;
 public static class AuthCookie
 {
     private const string CookieName = "__Auth";
-    
+
     private const int DefaultHours = 5;
 
     private const string Purpose = "EndPoint.WebForm.AuthCookie";
 
-    private static readonly JavaScriptSerializer Serializer = new JavaScriptSerializer();
+    private static readonly JavaScriptSerializer Serializer = new();
 
     public static void Set(CurrentUser user, int hours = DefaultHours)
     {
@@ -73,11 +73,14 @@ public static class AuthCookie
         context.Response.Cookies.Add(cookie);
     }
 
-    private static HttpCookie CreateCookie(string value) => new(CookieName, value)
+    private static HttpCookie CreateCookie(string value)
     {
-        Path = "/",
-        HttpOnly = true,
-        Secure = HttpContext.Current?.Request?.IsSecureConnection ?? false,
-        SameSite = SameSiteMode.Lax
-    };
+        return new HttpCookie(CookieName, value)
+        {
+            Path = "/",
+            HttpOnly = true,
+            Secure = HttpContext.Current?.Request?.IsSecureConnection ?? false,
+            SameSite = SameSiteMode.Lax
+        };
+    }
 }

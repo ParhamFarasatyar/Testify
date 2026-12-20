@@ -110,19 +110,19 @@
         var grade = parseInt(gradeInput.value, 10);
 
         if (!title) {
-            return { error: "Title is required." };
+            return {error: "Title is required."};
         }
 
         if (!content) {
-            return { error: "Content is required." };
+            return {error: "Content is required."};
         }
 
         if (!grade || grade < 1) {
-            return { error: "Grade must be 1 or more." };
+            return {error: "Grade must be 1 or more."};
         }
 
         if (optionInputs.length !== 4) {
-            return { error: "Exactly four options are required." };
+            return {error: "Exactly four options are required."};
         }
 
         var options = [];
@@ -132,7 +132,7 @@
             var optionText = optionInputs[i].value.trim();
 
             if (!optionText) {
-                return { error: "All four options are required." };
+                return {error: "All four options are required."};
             }
 
             var isCorrect = optionInputs[i].parentNode.querySelector('input[type="radio"]').checked;
@@ -141,11 +141,11 @@
                 correctCount++;
             }
 
-            options.push({ Content: optionText, IsCorrect: isCorrect });
+            options.push({Content: optionText, IsCorrect: isCorrect});
         }
 
         if (correctCount !== 1) {
-            return { error: "Mark exactly one correct option." };
+            return {error: "Mark exactly one correct option."};
         }
 
         return {

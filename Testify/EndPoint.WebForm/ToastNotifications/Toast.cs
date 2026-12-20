@@ -36,9 +36,9 @@ public static class Toast
         if (duration < 0)
             throw new ArgumentOutOfRangeException(nameof(duration));
 
-        string encodedMessage = HttpUtility.JavaScriptStringEncode(message ?? string.Empty);
-        string script = $"Toast.{type.ToString().ToLowerInvariant()}(\"{message}\", {duration});";
-        string key = "Toast_" + Guid.NewGuid().ToString("N");
+        var encodedMessage = HttpUtility.JavaScriptStringEncode(message ?? string.Empty);
+        var script = $"Toast.{type.ToString().ToLowerInvariant()}(\"{message}\", {duration});";
+        var key = "Toast_" + Guid.NewGuid().ToString("N");
 
         if (ScriptManager.GetCurrent(page) is not null)
             ScriptManager.RegisterStartupScript(page, page.GetType(), key, script, true);

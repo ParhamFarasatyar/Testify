@@ -13,17 +13,17 @@ public class UpdateExam(IDb db) : IUpdateExam
     {
         ValidateRequest(request);
 
-        Exam exam = db.Set<Exam>().SingleOrDefault(e => e.Id == request.Id);
+        var exam = db.Set<Exam>().SingleOrDefault(e => e.Id == request.Id);
 
         if (exam is null)
             throw new AppException("Exam not found");
 
         UpdateExamFields(exam, request);
 
-        foreach (Question oldQuestion in LoadOldQuestions(exam.Id))
+        foreach (var oldQuestion in LoadOldQuestions(exam.Id))
             UpdateQuestion(oldQuestion, request.Questions);
 
-        foreach (Question newQuestion in request.Questions.Where(q => q.Id == 0))
+        foreach (var newQuestion in request.Questions.Where(q => q.Id == 0))
             AddNewQuestion(exam.Id, newQuestion);
 
         db.SaveChanges();
@@ -48,7 +48,7 @@ public class UpdateExam(IDb db) : IUpdateExam
 
     private void UpdateQuestion(Question oldQuestion, List<Question> incomingQuestions)
     {
-        Question incoming = incomingQuestions.SingleOrDefault(q => q.Id == oldQuestion.Id);
+        var incoming = incomingQuestions.SingleOrDefault(q => q.Id == oldQuestion.Id);
 
         if (incoming is null)
         {
@@ -65,13 +65,13 @@ public class UpdateExam(IDb db) : IUpdateExam
 
     private void UpdateOptions(int questionId, List<QuestionOption> incomingOptions)
     {
-        List<QuestionOption> oldOptions = db.Set<QuestionOption>()
+        var oldOptions = db.Set<QuestionOption>()
             .Where(o => o.QuestionId == questionId)
             .ToList();
 
-        foreach (QuestionOption oldOption in oldOptions)
+        foreach (var oldOption in oldOptions)
         {
-            QuestionOption incomingOption = incomingOptions.SingleOrDefault(o => o.Id == oldOption.Id);
+            var incomingOption = incomingOptions.SingleOrDefault(o => o.Id == oldOption.Id);
 
             if (incomingOption is null)
             {
@@ -83,24 +83,22 @@ public class UpdateExam(IDb db) : IUpdateExam
             oldOption.IsCorrect = incomingOption.IsCorrect;
         }
 
-        foreach (QuestionOption newOption in incomingOptions.Where(o => o.Id == 0))
-        {
+        foreach (var newOption in incomingOptions.Where(o => o.Id == 0))
             db.Add(new QuestionOption
             {
                 QuestionId = questionId,
                 Content = newOption.Content,
                 IsCorrect = newOption.IsCorrect
             });
-        }
     }
 
     private void DeleteQuestion(Question question)
     {
-        List<QuestionOption> options = db.Set<QuestionOption>()
+        var options = db.Set<QuestionOption>()
             .Where(o => o.QuestionId == question.Id)
             .ToList();
 
-        foreach (QuestionOption option in options)
+        foreach (var option in options)
             db.Remove(option);
 
         db.Remove(question);

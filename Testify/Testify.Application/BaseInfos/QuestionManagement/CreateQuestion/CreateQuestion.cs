@@ -11,7 +11,7 @@ public class CreateQuestion(IQuestionDataAccess questionDataAccess, IDb db) : IC
     {
         ValidateRequest(request);
 
-        Question question = new Question
+        var question = new Question
         {
             ExamId = request.ExamId,
             Title = request.Title,
@@ -19,7 +19,7 @@ public class CreateQuestion(IQuestionDataAccess questionDataAccess, IDb db) : IC
             Grade = request.Grade,
             Options = request.Options
         };
-        
+
         questionDataAccess.Create(question);
         db.SaveChanges();
 

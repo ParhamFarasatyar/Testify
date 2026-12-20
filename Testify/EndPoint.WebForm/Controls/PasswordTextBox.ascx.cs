@@ -11,19 +11,19 @@ public partial class PasswordTextBox : UserControl
         get => tboxInput.Text.Trim();
         set => tboxInput.Text = value;
     }
-    
+
     public string Placeholder { get; set; }
-    
+
     public string CssClass { get; set; }
-    
+
     public int MaxLength { get; set; }
-    
+
     public bool IsRequired
     {
         get => (bool?)ViewState[nameof(IsRequired)] ?? false;
         set => ViewState[nameof(IsRequired)] = value;
     }
-    
+
     public string RequiredErrorMessage { get; set; }
 
     public bool UseRegex
@@ -31,9 +31,9 @@ public partial class PasswordTextBox : UserControl
         get => (bool?)ViewState[nameof(UseRegex)] ?? false;
         set => ViewState[nameof(UseRegex)] = value;
     }
-    
+
     public string RegexErrorMessage { get; set; }
-    
+
     public string ValidatorsCssClass { get; set; }
 
     protected override void OnLoad(EventArgs e)

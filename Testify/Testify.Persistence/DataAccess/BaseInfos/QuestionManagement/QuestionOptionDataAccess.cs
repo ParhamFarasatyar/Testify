@@ -36,7 +36,7 @@ public class QuestionOptionDataAccess(IDb db, ISearchQuestionOptions searchQuest
 
     public void DeleteById(int id)
     {
-        QuestionOption questionOption = GetById(id);
+        var questionOption = GetById(id);
         db.Remove(questionOption);
     }
 }

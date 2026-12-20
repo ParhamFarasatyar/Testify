@@ -11,7 +11,7 @@ namespace EndPoint.WebForm;
 public partial class AddUser : AdminBasePage
 {
     public ICreateUser CreateUser { get; set; }
-    
+
     protected void Page_Load(object sender, EventArgs e)
     {
     }
@@ -20,7 +20,7 @@ public partial class AddUser : AdminBasePage
     {
         if (!Page.IsValid)
             return;
-        
+
         TryCatchException(() =>
             {
                 var request = new ICreateUser.Request

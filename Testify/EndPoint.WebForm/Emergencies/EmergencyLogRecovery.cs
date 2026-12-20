@@ -18,6 +18,7 @@ public static class EmergencyLogRecovery
 
         _timer = new Timer(_ => Run(), null, TimeSpan.FromSeconds(15), TimeSpan.FromMinutes(30));
     }
+
     private static void Run()
     {
         try
@@ -53,7 +54,7 @@ public static class EmergencyLogRecovery
             // Ignored. The timer callback must not throw, and the database may be down.
         }
     }
-    
+
     public static void TryRecoverAll()
     {
         var directoryPath = EmergencyFileLogger.DirectoryPath;
@@ -62,7 +63,6 @@ public static class EmergencyLogRecovery
             return;
 
         foreach (var filePath in Directory.GetFiles(directoryPath, "*.log"))
-        {
             try
             {
                 if (!RecoverFile(filePath))
@@ -72,9 +72,8 @@ public static class EmergencyLogRecovery
             {
                 break;
             }
-        }
     }
-    
+
     private static bool RecoverFile(string filePath)
     {
         string content;
@@ -96,7 +95,7 @@ public static class EmergencyLogRecovery
         }
 
         var request = EmergencyLogParser.ParseLog(content);
-        
+
         if (request is null || string.IsNullOrWhiteSpace(request.Description))
         {
             MoveToInvalid(filePath);
@@ -126,7 +125,7 @@ public static class EmergencyLogRecovery
 
         return true;
     }
-    
+
     private static void MoveToInvalid(string filePath)
     {
         try
@@ -138,7 +137,7 @@ public static class EmergencyLogRecovery
             // Ignored
         }
     }
-    
+
     public static void Stop()
     {
         _timer?.Dispose();

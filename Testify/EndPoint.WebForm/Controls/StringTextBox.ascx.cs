@@ -11,11 +11,11 @@ public partial class StringTextBox : UserControl
         get => tboxInput.Text.Trim();
         set => tboxInput.Text = value ?? string.Empty;
     }
-    
+
     public string CssClass { get; set; }
-    
+
     public string Placeholder { get; set; }
-    
+
     public int MaxLength { get; set; }
 
     public bool IsRequired
@@ -25,7 +25,7 @@ public partial class StringTextBox : UserControl
     }
 
     public string RequiredErrorMessage { get; set; }
-    
+
     public string ValidatorsCssClass { get; set; }
 
     protected override void OnLoad(EventArgs e)

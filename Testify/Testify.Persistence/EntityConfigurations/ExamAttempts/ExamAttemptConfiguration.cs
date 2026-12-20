@@ -10,9 +10,9 @@ public class ExamAttemptConfiguration : EntityTypeConfiguration<ExamAttempt>
     public ExamAttemptConfiguration()
     {
         ToTable("ExamAttempts");
-        
+
         HasKey(x => x.Id);
-        
+
         HasRequired(x => x.Student).WithMany().HasForeignKey(x => x.StudentId);
         Property(x => x.StudentId).HasColumnAnnotation(
             IndexAnnotation.AnnotationName,
@@ -24,7 +24,7 @@ public class ExamAttemptConfiguration : EntityTypeConfiguration<ExamAttempt>
                 }
             )
         );
-        
+
         HasRequired(x => x.Exam)
             .WithMany(e => e.Attempts)
             .HasForeignKey(x => x.ExamId)

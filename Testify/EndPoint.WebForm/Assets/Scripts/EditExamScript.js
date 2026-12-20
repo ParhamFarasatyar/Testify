@@ -170,19 +170,19 @@
         var grade = parseInt(gradeInput.value, 10);
 
         if (!title) {
-            return { error: "Title is required." };
+            return {error: "Title is required."};
         }
 
         if (!content) {
-            return { error: "Content is required." };
+            return {error: "Content is required."};
         }
 
         if (!grade || grade < 1) {
-            return { error: "Grade must be 1 or more." };
+            return {error: "Grade must be 1 or more."};
         }
 
         if (optionInputs.length !== 4) {
-            return { error: "Exactly four options are required." };
+            return {error: "Exactly four options are required."};
         }
 
         var options = [];
@@ -192,7 +192,7 @@
             var optionText = optionInputs[i].value.trim();
 
             if (!optionText) {
-                return { error: "All four options are required." };
+                return {error: "All four options are required."};
             }
 
             var row = optionInputs[i].closest(".option-row");
@@ -202,7 +202,7 @@
                 correctCount++;
             }
 
-            var option = { Content: optionText, IsCorrect: isCorrect };
+            var option = {Content: optionText, IsCorrect: isCorrect};
             var optionId = row.getAttribute("data-option-id");
 
             if (optionId) {
@@ -213,7 +213,7 @@
         }
 
         if (correctCount !== 1) {
-            return { error: "Mark exactly one correct option." };
+            return {error: "Mark exactly one correct option."};
         }
 
         var question = {
@@ -229,7 +229,7 @@
             question.Id = parseInt(questionId, 10);
         }
 
-        return { question: question };
+        return {question: question};
     }
 
     window.validateExamJson = function () {

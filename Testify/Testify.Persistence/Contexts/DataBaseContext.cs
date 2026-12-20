@@ -22,16 +22,16 @@ public class DataBaseContext() : DbContext("name=Testifydb"), IDb
     public DbSet<User> Users { get; set; }
 
     public DbSet<Person> Persons { get; set; }
-    
+
     public DbSet<Exam> Exams { get; set; }
-    
-    public DbSet<Question>  Questions { get; set; }
-    
-    public DbSet<QuestionOption>  QuestionOptions { get; set; }
-    
-    public DbSet<ExamAttempt>  ExamAttempts { get; set; }
-    
-    public DbSet<Answer>  Answers { get; set; }
+
+    public DbSet<Question> Questions { get; set; }
+
+    public DbSet<QuestionOption> QuestionOptions { get; set; }
+
+    public DbSet<ExamAttempt> ExamAttempts { get; set; }
+
+    public DbSet<Answer> Answers { get; set; }
 
     IQueryable<TEntity> IDb.Query<TEntity>()
     {

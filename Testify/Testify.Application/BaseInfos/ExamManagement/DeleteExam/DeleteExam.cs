@@ -8,7 +8,7 @@ public class DeleteExam(IExamDataAccess examDataAccess, IDb db) : IDeleteExam
     {
         if (examId <= 0)
             throw new ArgumentOutOfRangeException("Invalid Exam ID");
-        
+
         examDataAccess.DeleteById(examId);
         db.SaveChanges();
     }

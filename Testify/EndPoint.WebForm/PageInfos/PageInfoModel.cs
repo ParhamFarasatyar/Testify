@@ -4,10 +4,6 @@ namespace EndPoint.WebForm.PageInfos;
 
 public class PageInfoModel
 {
-    public string Title { get; set; }
-    
-    public string Url { get; set; }
-
     public PageInfoModel()
     {
     }
@@ -22,7 +18,17 @@ public class PageInfoModel
         Url = url;
     }
 
-    public PageInfoModel Format(params object[] args) => new (Title, Url.Format(args));
+    public string Title { get; set; }
 
-    public override string ToString() => Url;
+    public string Url { get; set; }
+
+    public PageInfoModel Format(params object[] args)
+    {
+        return new PageInfoModel(Title, Url.Format(args));
+    }
+
+    public override string ToString()
+    {
+        return Url;
+    }
 }

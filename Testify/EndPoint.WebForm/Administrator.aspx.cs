@@ -8,8 +8,8 @@ using EndPoint.WebForm.PageInfos;
 using EndPoint.WebForm.ToastNotifications;
 using Testify.Application.BaseInfos.PersonManagement.SearchPersons;
 using Testify.Application.BaseInfos.UserManagement.DeleteUser;
-using Testify.Application.Common.GetPage;
 using Testify.Application.BaseInfos.UserManagement.SearchUsers;
+using Testify.Application.Common.GetPage;
 
 namespace EndPoint.WebForm;
 
@@ -30,7 +30,7 @@ public partial class Administrator : AdminBasePage
         if (!IsPostBack)
         {
             SessionToast.ShowSessionMessage(this);
-            
+
             CurrentPage = 1;
             BindUsers();
         }

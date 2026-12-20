@@ -22,10 +22,10 @@ public class SearchPersons(IDb db) : ISearchPersons
             items = items.FilterById(request.Id);
 
         if (request.Keywords is not null)
-            items = items.Where(i => 
-            request.Keywords.Any(keyword =>
-            i.FirstName.Contains(keyword) ||
-            i.LastName.Contains(keyword)));
+            items = items.Where(i =>
+                request.Keywords.Any(keyword =>
+                    i.FirstName.Contains(keyword) ||
+                    i.LastName.Contains(keyword)));
 
         return items;
     }

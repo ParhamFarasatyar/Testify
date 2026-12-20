@@ -1,6 +1,5 @@
 ﻿using System;
 using EndPoint.WebForm.Commons;
-using static EndPoint.WebForm.Commons.Glossary;
 using EndPoint.WebForm.Extensions;
 using EndPoint.WebForm.PageInfos;
 using EndPoint.WebForm.ToastNotifications;
@@ -21,7 +20,7 @@ public partial class EditUser : AdminBasePage
     {
         if (IsPostBack)
             return;
-        
+
         TryCatchException(() =>
         {
             var user = GetUserById.Execute(UserId);
@@ -65,15 +64,15 @@ public partial class EditUser : AdminBasePage
                 })
             {
                 SessionToast.SetSessionMessage("Nothing modified");
-                
+
                 RedirectTo(PageInfo.Admin.Url);
                 return;
             }
-            
+
             UpdateUser.Execute(request);
 
             SessionToast.SetSessionMessage("User modified", MessageTypes.Success);
-            
+
             RedirectTo(PageInfo.Admin.Url);
         }, this);
     }

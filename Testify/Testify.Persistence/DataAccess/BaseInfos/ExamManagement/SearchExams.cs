@@ -24,7 +24,7 @@ public class SearchExams(IDb db) : ISearchExams
             items = items.Where(e => e.InstructorId == request.InstructorId);
 
         if (request.KeyWords is not null)
-            items = items.Where(e => 
+            items = items.Where(e =>
                 request.KeyWords.Any(keyword => e.Title.Contains(keyword)));
 
         return items;
