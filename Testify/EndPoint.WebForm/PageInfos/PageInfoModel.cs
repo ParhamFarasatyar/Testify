@@ -27,6 +27,8 @@ public class PageInfoModel
         return new PageInfoModel(Title, Url.Format(args));
     }
 
+    public static implicit operator string(PageInfoModel page) => page?.Url ?? "";
+
     public override string ToString()
     {
         return Url;
