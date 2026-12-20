@@ -2,10 +2,11 @@
 
 .dashboard-layout {
     display: grid;
-    grid-template-columns: 260px minmax(0, 1fr);
+    /* Right empty column balances the side menu, so the grid sits in the page center */
+    grid-template-columns: 260px minmax(0, 1fr) 260px;
     gap: 24px;
     align-items: start;
-    width: min(94%, 1240px);
+    width: min(96%, 1500px);
     margin: 0 auto;
     padding: 36px 0 60px;
 }
@@ -174,6 +175,13 @@
 }
 
 /* -------------------- Responsive -------------------- */
+
+@media (max-width: 1250px) {
+    .dashboard-layout {
+        grid-template-columns: 260px minmax(0, 1fr);
+        width: min(94%, 1240px);
+    }
+}
 
 @media (max-width: 1000px) {
     .dashboard-layout {
