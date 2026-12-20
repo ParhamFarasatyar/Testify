@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using Testify.Domain.BaseInfo.Answers;
 using Testify.Domain.BaseInfo.Exams;
 using Testify.Domain.BaseInfo.Users;
@@ -24,5 +25,7 @@ public class ExamAttempt : IEntity
     
     public List<Answer> Answers { get; set; }
     
-    public int TotalScore { get; set; }
+    public int EarnedScore { get; set; }
+    
+    public DateTime Date { get; set; }
 }

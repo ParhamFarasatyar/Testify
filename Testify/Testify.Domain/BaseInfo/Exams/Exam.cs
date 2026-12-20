@@ -48,4 +48,8 @@ public class Exam : IEntity
     public int? IncorrectAnswersPerNegativePoint { get; set; }
     
     public string Token { get; set; }
+    
+    public int TotalScore { get; set; }
+    
+    public int Rate { get; set; }
 }
