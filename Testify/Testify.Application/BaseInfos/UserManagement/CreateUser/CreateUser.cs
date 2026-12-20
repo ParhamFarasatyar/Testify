@@ -57,6 +57,12 @@ public class CreateUser(IUserDataAccess userDataAccess, IDb db, IPasswordHasher 
             person
         );
 
+        if (user.Role == Role.Student)
+        {
+            user.TotalXp = 0;
+            user.SkillLevel = SkillLevel.Beginner;
+        }
+
         return user;
     }
 }
