@@ -28,13 +28,16 @@ public partial class Students : StudentBasePage
 
     protected void btnProfile_Click(object sender, EventArgs e)
     {
-        var user = GetUserById.Execute(AuthCookie.Get().UserId);
+        TryCatchException(() =>
+        {
+            var user = GetUserById.Execute(AuthCookie.Get().UserId);
 
-        pnlProfile.Visible = true;
-        lblProfileFullName.Text = AuthCookie.Get().FullName;
-        lblProfileEmail.Text = user.Email;
-        lblProfileLevel.Text = user.SkillLevel.ToString();
-        lblProfileXp.Text = user.TotalXp.ToString();
+            pnlProfile.Visible = true;
+            lblProfileFullName.Text = AuthCookie.Get().FullName;
+            lblProfileEmail.Text = user.Email;
+            lblProfileLevel.Text = user.SkillLevel.ToString();
+            lblProfileXp.Text = user.TotalXp.ToString();
+        }, this);
     }
 
     protected void btnCloseProfile_Click(object sender, EventArgs e)
