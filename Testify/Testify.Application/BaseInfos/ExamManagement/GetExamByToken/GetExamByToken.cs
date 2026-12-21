@@ -25,6 +25,7 @@ public class GetExamByToken(
 
         return new IGetExamByToken.Response
         {
+            Id = exam.Id,
             Title = exam.Title,
             Description = exam.Description,
             InstructorFullName = instructor.FirstName + " " + instructor.LastName,
