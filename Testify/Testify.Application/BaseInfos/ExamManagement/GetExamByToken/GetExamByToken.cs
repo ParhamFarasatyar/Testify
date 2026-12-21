@@ -21,6 +21,9 @@ public class GetExamByToken(
         if (exam is null)
             throw new AppException("Exam not found");
 
+        if (exam.State == ExamState.Closed)
+            throw new AppException("This exam is closed.");
+
         var instructor = personDataAccess.GetById(userDataAccess.GetById(exam.InstructorId).PersonId);
 
         return new IGetExamByToken.Response

@@ -11,6 +11,7 @@ using Testify.Application.BaseInfos.ExamAttemptsManagement.CheckStudentExamAttem
 using Testify.Application.BaseInfos.ExamAttemptsManagement.SubmitExamAttempt;
 using Testify.Application.BaseInfos.ExamManagement.GetExamById;
 using Testify.Application.BaseInfos.ExamManagement.RateExam;
+using Testify.Domain.BaseInfo.Exams;
 using Testify.Domain.Exceptions;
 
 namespace EndPoint.WebForm;
@@ -48,6 +49,13 @@ public partial class AttemptExam : StudentBasePage
             }
 
             var exam = GetExamById.Execute(ExamId);
+
+            if (exam.State == ExamState.Closed)
+            {
+                SessionToast.SetSessionMessage("This exam is closed.", MessageTypes.Error);
+                RedirectTo(PageInfo.Students.Url);
+                return;
+            }
 
             litExamTitle.Text = exam.Title;
             lblExamTimer.Text = FormatTime(exam.TimeLimit);
