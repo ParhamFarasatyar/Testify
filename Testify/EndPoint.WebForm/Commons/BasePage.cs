@@ -1,8 +1,10 @@
 using System;
 using System.Web.UI;
+using System.Web.UI.WebControls;
 using EndPoint.WebForm.Cookies;
 using EndPoint.WebForm.PageInfos;
 using EndPoint.WebForm.ToastNotifications;
+using Testify.Application.Common.GetPage;
 using Testify.Domain.BaseInfo.Users;
 using Testify.Domain.Exceptions;
 
@@ -48,5 +50,30 @@ public class BasePage : Page
     {
         Response.Redirect(url, false);
         Context.ApplicationInstance.CompleteRequest();
+    }
+
+    protected static string GetDashboardUrl(Role role)
+    {
+        return role switch
+        {
+            Role.Admin => PageInfo.Admin.Url,
+            Role.Instructor => PageInfo.Instructors.Url,
+            Role.Student => PageInfo.Students.Url,
+            _ => PageInfo.Home.Url
+        };
+    }
+
+    protected static void BindPagination<T>(
+        IGetPage.Response<T> response,
+        Label pageLabel,
+        LinkButton previousButton,
+        LinkButton nextButton)
+    {
+        pageLabel.Text = response.TotalPages == 0
+            ? "Page 0 of 0"
+            : $"Page {response.CurrentPage} of {response.TotalPages}";
+
+        previousButton.Enabled = response.CurrentPage > 1;
+        nextButton.Enabled = response.CurrentPage < response.TotalPages;
     }
 }

@@ -16,7 +16,7 @@
         </p>
     </section>
 
-    <section class="auth-container">
+    <asp:Panel ID="pnlGuest" runat="server" CssClass="auth-container">
         <div class="auth-card">
             <div class="card-icon icon-primary">
                 ↗
@@ -42,5 +42,18 @@
             <a href="Register.aspx" class="cta-button cta-secondary">Register New Account
             </a>
         </div>
-    </section>
+    </asp:Panel>
+
+    <asp:Panel ID="pnlLoggedIn" runat="server" CssClass="auth-container single" Visible="false">
+        <div class="auth-card">
+            <div class="card-icon icon-primary">
+                ↗
+            </div>
+            <h2>Hello, <asp:Literal ID="litUserName" runat="server" Mode="Encode" /></h2>
+            <p>
+                You are logged in as <asp:Literal ID="litUserRole" runat="server" Mode="Encode" />. Go to your dashboard to continue.
+            </p>
+            <asp:HyperLink ID="hlDashboard" runat="server" CssClass="cta-button cta-primary" Text="Go to Dashboard" />
+        </div>
+    </asp:Panel>
 </asp:Content>

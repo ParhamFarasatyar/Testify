@@ -82,9 +82,7 @@ public partial class Students : StudentBasePage
         gvAnswers.DataBind();
 
         CurrentPage = response.CurrentPage;
-        lblCurrentPage.Text = response.TotalPages == 0 ? "Page 0 of 0" : $"Page {CurrentPage} of {response.TotalPages}";
-        btnNext.Enabled = response.CurrentPage < response.TotalPages;
-        btnPrevious.Enabled = response.CurrentPage > 1;
+        BindPagination(response, lblCurrentPage, btnPrevious, btnNext);
     }
 
     protected void btnProfile_Click(object sender, EventArgs e)
@@ -127,10 +125,15 @@ public partial class Students : StudentBasePage
 
     protected void btnCloseExamPreview_Click(object sender, EventArgs e)
     {
-        pnlExamPreview.CssClass = pnlExamPreview.CssClass.Replace("active", "").Trim();
+        CloseExamPreview();
     }
 
     protected void btnCancelExamPreview_Click(object sender, EventArgs e)
+    {
+        CloseExamPreview();
+    }
+
+    private void CloseExamPreview()
     {
         pnlExamPreview.CssClass = pnlExamPreview.CssClass.Replace("active", "").Trim();
     }
@@ -148,7 +151,7 @@ public partial class Students : StudentBasePage
             if (check.HasAttempted)
             {
                 Toast.Error(this, "You have already attempted this exam.", 3000);
-                pnlExamPreview.CssClass = pnlExamPreview.CssClass.Replace("active", "").Trim();
+                CloseExamPreview();
                 return;
             }
 

@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using Testify.Application.BaseInfos.ExamAttemptsManagement.CheckStudentExamAttempt;
 using Testify.Application.BaseInfos.ExamManagement;
 using Testify.Application.BaseInfos.ExamManagement.GetExamById;
 using Testify.Domain.BaseInfo.Answers;
@@ -13,6 +14,7 @@ namespace Testify.Application.BaseInfos.ExamAttemptsManagement.SubmitExamAttempt
 public class SubmitExamAttempt(
     IGetExamById getExamById,
     IExamAttemptDataAccess examAttemptDataAccess,
+    ICheckStudentExamAttempt checkStudentExamAttempt,
     IDb db) : ISubmitExamAttempt
 {
     private const int MidLevelXp = 100;
@@ -24,8 +26,13 @@ public class SubmitExamAttempt(
 
         var exam = getExamById.Execute(request.ExamId);
 
-        if (examAttemptDataAccess.GetAll()
-            .Any(attempt => attempt.StudentId == request.StudentId && attempt.ExamId == exam.Id))
+        var check = checkStudentExamAttempt.Execute(new ICheckStudentExamAttempt.Request
+        {
+            ExamId = exam.Id,
+            StudentId = request.StudentId
+        });
+
+        if (check.HasAttempted)
             throw new AppException("You have already attempted this exam.");
 
         var submittedAnswers = request.Answers ?? new List<ISubmitExamAttempt.AnswerItem>();

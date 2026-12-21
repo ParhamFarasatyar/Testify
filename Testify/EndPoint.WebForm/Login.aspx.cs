@@ -32,21 +32,11 @@ public partial class Login : BasePage
 
             var user = LoginUser.Execute(request);
 
-            AuthCookie.Set(new CurrentUser
-            {
-                UserId = user.Id,
-                Role = user.Role,
-                FullName = user.Person.FirstName + " " + user.Person.LastName
-            });
+            AuthCookie.Set(CurrentUser.From(user));
 
             SessionToast.SetSessionMessage($"Welcome back {user.Person.FirstName}");
 
-            if (user.Role == Role.Admin)
-                RedirectTo(PageInfo.Admin.Url);
-            else if (user.Role == Role.Student)
-                RedirectTo(PageInfo.Students.Url);
-            else
-                RedirectTo(PageInfo.Instructors.Url);
+            RedirectTo(GetDashboardUrl(user.Role));
         }, this);
     }
 }

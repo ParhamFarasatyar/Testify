@@ -75,14 +75,7 @@ public partial class Administrator : AdminBasePage
         gvUsers.DataBind();
 
         CurrentPage = response.CurrentPage;
-
-        lblCurrentPage.Text = response.TotalPages == 0
-            ? "Page 0 of 0"
-            : $"Page {response.CurrentPage} of {response.TotalPages}";
-
-        btnPrevious.Enabled = response.CurrentPage > 1;
-
-        btnNext.Enabled = response.CurrentPage < response.TotalPages;
+        BindPagination(response, lblCurrentPage, btnPrevious, btnNext);
     }
 
     protected void btnSearch_Click(object sender, EventArgs e)

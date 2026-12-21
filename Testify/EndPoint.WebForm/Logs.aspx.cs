@@ -47,13 +47,7 @@ public partial class Logs : AdminBasePage
 
         lblLogsCount.Text = response.TotalCount.ToString();
 
-        lblCurrentPage.Text = response.TotalPages == 0
-            ? "Page 0 of 0"
-            : $"Page {response.CurrentPage} of {response.TotalPages}";
-
-        btnPrevious.Enabled = response.CurrentPage > 1;
-
-        btnNext.Enabled = response.CurrentPage < response.TotalPages;
+        BindPagination(response, lblCurrentPage, btnPrevious, btnNext);
     }
 
     protected void gvLogs_RowCommand(object sender, GridViewCommandEventArgs e)

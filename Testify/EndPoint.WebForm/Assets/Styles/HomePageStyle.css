@@ -53,6 +53,11 @@
     animation: fadeUp 1s var(--ease);
 }
 
+.auth-container.single {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 460px;
+}
+
 .auth-card {
     overflow: hidden;
     padding: 34px;

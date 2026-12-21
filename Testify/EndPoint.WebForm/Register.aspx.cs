@@ -13,10 +13,6 @@ public partial class Register : BasePage
 {
     public ICreateUser CreateUserUseCase { get; set; }
 
-    protected void Page_Load(object sender, EventArgs e)
-    {
-    }
-
     protected void btnSubmit_Click(object sender, EventArgs e)
     {
         if (!Page.IsValid)
@@ -37,23 +33,13 @@ public partial class Register : BasePage
 
             var createdUser = CreateUserUseCase.Execute(request);
 
-            AuthCookie.Set(new CurrentUser
-            {
-                UserId = createdUser.Id,
-                Role = createdUser.Role,
-                FullName = createdUser.Person.FirstName + " " + createdUser.Person.LastName
-            });
+            AuthCookie.Set(CurrentUser.From(createdUser));
 
             SessionToast.SetSessionMessage(
                 $"Hi! Welcome to Testify {createdUser.Person.FirstName}",
                 MessageTypes.Success);
 
-            if (createdUser.Role == Role.Instructor)
-                RedirectTo(PageInfo.Instructors.Url);
-            else if (createdUser.Role == Role.Student)
-                RedirectTo(PageInfo.Students.Url);
-            else
-                RedirectTo(PageInfo.Admin.Url);
+            RedirectTo(GetDashboardUrl(createdUser.Role));
         }, this);
     }
 }
