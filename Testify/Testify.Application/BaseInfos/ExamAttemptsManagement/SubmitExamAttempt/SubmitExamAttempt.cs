@@ -17,8 +17,8 @@ public class SubmitExamAttempt(
     ICheckStudentExamAttempt checkStudentExamAttempt,
     IDb db) : ISubmitExamAttempt
 {
-    private const int MidLevelXp = 100;
-    private const int AdvancedXp = 300;
+    private const int MidLevelXp = 10;
+    private const int AdvancedXp = 20;
 
     public ISubmitExamAttempt.Response Execute(ISubmitExamAttempt.Request request)
     {
