@@ -20,10 +20,10 @@ public class DeleteExam(IDb db) : IDeleteExam
         if (exam is null)
             return;
 
-        foreach (var attempt in exam.Attempts)
+        foreach (var attempt in exam.Attempts.ToList())
             db.Remove(attempt);
 
-        foreach (var question in exam.Questions)
+        foreach (var question in exam.Questions.ToList())
             db.Remove(question);
 
         db.Remove(exam);
