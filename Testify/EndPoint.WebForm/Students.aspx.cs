@@ -4,6 +4,7 @@ using EndPoint.WebForm.Commons;
 using EndPoint.WebForm.Cookies;
 using EndPoint.WebForm.ToastNotifications;
 using Testify.Application.BaseInfos.ExamAttemptsManagement.GetAllExamAttempts;
+using Testify.Application.BaseInfos.ExamManagement.GetExamByToken;
 using Testify.Application.BaseInfos.UserManagement.GetUserById;
 using Testify.Application.Common.GetPage;
 
@@ -22,6 +23,8 @@ public partial class Students : StudentBasePage
     public IGetAllExamAttempts GetAllExamAttempts { get; set; }
     
     public IGetPage GetPage { get; set; }
+    
+    public IGetExamByToken GetExamByToken { get; set; }
 
     protected void Page_Load(object sender, EventArgs e)
     {
@@ -85,7 +88,35 @@ public partial class Students : StudentBasePage
         pnlProfile.Visible = false;
     }
 
-    protected void btnJoinExam_Click(object sender, EventArgs e)
+    protected void btnContinueJoinExam_Click(object sender, EventArgs e)
+    {
+        TryCatchException(() =>
+        {
+            string token = tboxJoinExamToken.Text.Trim();
+
+            var response = GetExamByToken.Execute(token);
+
+            pnlExamPreview.CssClass += " active";
+            litExamPreviewTitle.Text = response.Title;
+            litExamPreviewDescription.Text = response.Description;
+            litExamPreviewInstructor.Text = response.InstructorFullName;
+            litExamPreviewDifficulty.Text = response.Difficulty.ToString();
+            litExamPreviewDuration.Text = response.Duration.ToString();
+            litExamPreviewTotalScore.Text = response.TotalScore.ToString();
+        }, this);
+    }
+
+    protected void btnCloseExamPreview_Click(object sender, EventArgs e)
+    {
+        pnlExamPreview.CssClass = pnlExamPreview.CssClass.Replace("active", "").Trim();
+    }
+
+    protected void btnCancelExamPreview_Click(object sender, EventArgs e)
+    {
+        pnlExamPreview.CssClass = pnlExamPreview.CssClass.Replace("active", "").Trim();
+    }
+
+    protected void btnStartExam_Click(object sender, EventArgs e)
     {
     }
 
