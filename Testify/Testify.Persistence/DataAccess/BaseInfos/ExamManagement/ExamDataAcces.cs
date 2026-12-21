@@ -35,4 +35,9 @@ public class ExamDataAcces(IDb db, ISearchExams searchExams) : IExamDataAccess
     {
         db.Update(exam);
     }
+
+    public Exam GetExamByToken(string token)
+    {
+        return searchExams.Respond(null).SingleOrDefault(e => e.Token == token);
+    }
 }
