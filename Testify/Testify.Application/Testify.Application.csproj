@@ -60,6 +60,8 @@
         <Compile Include="BaseInfos\ExamManagement\DeleteExam\IDeleteExam.cs" />
         <Compile Include="BaseInfos\ExamManagement\GetExamById\GetExamById.cs" />
         <Compile Include="BaseInfos\ExamManagement\GetExamById\IGetExamById.cs" />
+        <Compile Include="BaseInfos\ExamManagement\GetExamByToken\GetExamByToken.cs" />
+        <Compile Include="BaseInfos\ExamManagement\GetExamByToken\IGetExamByToken.cs" />
         <Compile Include="BaseInfos\ExamManagement\SearchExams\ISearchExams.cs" />
         <Compile Include="BaseInfos\ExamManagement\UpdateExam\IUpdateExam.cs" />
         <Compile Include="BaseInfos\ExamManagement\UpdateExam\UpdateExam.cs" />
