@@ -12,6 +12,7 @@ using Testify.Application.BaseInfos.ExamAttemptsManagement.GetExamAttemptById;
 using Testify.Application.BaseInfos.ExamManagement.GetExamByToken;
 using Testify.Application.BaseInfos.UserManagement.GetUserById;
 using Testify.Application.Common.GetPage;
+using Testify.Domain.BaseInfo.Users;
 
 namespace EndPoint.WebForm;
 
@@ -111,6 +112,14 @@ public partial class Students : StudentBasePage
             string token = tboxJoinExamToken.Text.Trim();
 
             var response = GetExamByToken.Execute(token);
+            var user = GetUserById.Execute(AuthCookie.Get().UserId);
+            var studentLevel = user.SkillLevel ?? SkillLevel.Beginner;
+
+            if (response.Difficulty > studentLevel)
+            {
+                Toast.Error(this, $"You cannot attempt this exam. It needs {response.Difficulty} level or higher.", 3000);
+                return;
+            }
 
             pnlExamPreview.CssClass += " active";
             ViewState["ExamId"] = response.Id;

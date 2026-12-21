@@ -36,6 +36,16 @@ public class SubmitExamAttempt(
         if (check.HasAttempted)
             throw new AppException("You have already attempted this exam.");
 
+        var student = db.Set<User>().SingleOrDefault(user => user.Id == request.StudentId);
+
+        if (student is null)
+            throw new AppException("Student not found.");
+
+        var studentLevel = student.SkillLevel ?? SkillLevel.Beginner;
+
+        if (exam.Difficulty > studentLevel)
+            throw new AppException($"You cannot attempt this exam. It needs {exam.Difficulty} level or higher.");
+
         var submittedAnswers = request.Answers ?? new List<ISubmitExamAttempt.AnswerItem>();
         var answers = new List<Answer>();
         var earnedScore = 0;

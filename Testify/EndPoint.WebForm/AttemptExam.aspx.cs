@@ -11,7 +11,9 @@ using Testify.Application.BaseInfos.ExamAttemptsManagement.CheckStudentExamAttem
 using Testify.Application.BaseInfos.ExamAttemptsManagement.SubmitExamAttempt;
 using Testify.Application.BaseInfos.ExamManagement.GetExamById;
 using Testify.Application.BaseInfos.ExamManagement.RateExam;
+using Testify.Application.BaseInfos.UserManagement.GetUserById;
 using Testify.Domain.BaseInfo.Exams;
+using Testify.Domain.BaseInfo.Users;
 using Testify.Domain.Exceptions;
 
 namespace EndPoint.WebForm;
@@ -25,6 +27,8 @@ public partial class AttemptExam : StudentBasePage
     public ISubmitExamAttempt SubmitExamAttempt { get; set; }
 
     public IRateExam RateExam { get; set; }
+
+    public IGetUserById GetUserById { get; set; }
 
     private int ExamId => Request.QueryString.GetId();
 
@@ -53,6 +57,16 @@ public partial class AttemptExam : StudentBasePage
             if (exam.State == ExamState.Closed)
             {
                 SessionToast.SetSessionMessage("This exam is closed.", MessageTypes.Error);
+                RedirectTo(PageInfo.Students.Url);
+                return;
+            }
+
+            var user = GetUserById.Execute(AuthCookie.Get().UserId);
+            var studentLevel = user.SkillLevel ?? SkillLevel.Beginner;
+
+            if (exam.Difficulty > studentLevel)
+            {
+                SessionToast.SetSessionMessage($"You cannot attempt this exam. It needs {exam.Difficulty} level or higher.", MessageTypes.Error);
                 RedirectTo(PageInfo.Students.Url);
                 return;
             }
