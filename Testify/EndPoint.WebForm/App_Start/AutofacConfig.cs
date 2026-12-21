@@ -5,6 +5,7 @@ using Testify.Application.BaseInfos.ExamAttemptsManagement.GetAllExamAttempts;
 using Testify.Application.BaseInfos.ExamManagement.CreateExam;
 using Testify.Application.BaseInfos.ExamManagement.DeleteExam;
 using Testify.Application.BaseInfos.ExamManagement.GetExamById;
+using Testify.Application.BaseInfos.ExamManagement.GetExamByToken;
 using Testify.Application.BaseInfos.ExamManagement.SearchExams;
 using Testify.Application.BaseInfos.ExamManagement.UpdateExam;
 using Testify.Application.BaseInfos.PersonManagement.SearchPersons;
@@ -96,6 +97,8 @@ public static class AutofacConfig
         builder.RegisterType<GetAllExamAttempts>().As<IGetAllExamAttempts>().InstancePerRequest();
 
         builder.RegisterType<ExamAttemptDataAccess>().As<IExamAttemptDataAccess>().InstancePerRequest();
+
+        builder.RegisterType<GetExamByToken>().As<IGetExamByToken>().InstancePerRequest();
 
         return builder.Build();
     }
