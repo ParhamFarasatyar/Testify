@@ -74,6 +74,21 @@ public class DataBaseContext() : DbContext("name=Testifydb"), IDb
         Entry(entity).State = EntityState.Modified;
     }
 
+    public override int SaveChanges()
+    {
+        try
+        {
+            return base.SaveChanges();
+        }
+        catch
+        {
+            foreach (var entry in ChangeTracker.Entries().ToList())
+                entry.State = EntityState.Detached;
+
+            throw;
+        }
+    }
+
     protected override void OnModelCreating(DbModelBuilder modelBuilder)
     {
         modelBuilder.Configurations.Add(new UserConfiguration());

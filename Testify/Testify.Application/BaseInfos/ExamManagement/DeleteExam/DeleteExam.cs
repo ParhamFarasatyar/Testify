@@ -1,15 +1,32 @@
 ﻿using System;
+using System.Data.Entity;
+using System.Linq;
+using Testify.Domain.BaseInfo.Exams;
 
 namespace Testify.Application.BaseInfos.ExamManagement.DeleteExam;
 
-public class DeleteExam(IExamDataAccess examDataAccess, IDb db) : IDeleteExam
+public class DeleteExam(IDb db) : IDeleteExam
 {
     public void Execute(int examId)
     {
         if (examId <= 0)
             throw new ArgumentOutOfRangeException("Invalid Exam ID");
 
-        examDataAccess.DeleteById(examId);
+        var exam = db.Set<Exam>()
+            .Include(e => e.Attempts.Select(a => a.Answers))
+            .Include(e => e.Questions.Select(q => q.Options))
+            .SingleOrDefault(e => e.Id == examId);
+
+        if (exam is null)
+            return;
+
+        foreach (var attempt in exam.Attempts)
+            db.Remove(attempt);
+
+        foreach (var question in exam.Questions)
+            db.Remove(question);
+
+        db.Remove(exam);
         db.SaveChanges();
     }
 }

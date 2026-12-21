@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Testify.Domain.BaseInfo.Answers;
 using Testify.Domain.BaseInfo.Exams;
 using Testify.Domain.BaseInfo.Questions;
 using Testify.Domain.Exceptions;
@@ -77,6 +78,9 @@ public class UpdateExam(IDb db) : IUpdateExam
 
             if (incomingOption is null)
             {
+                if (db.Set<Answer>().Any(a => a.QuestionOptionId == oldOption.Id))
+                    throw new AppException("Cannot remove an option that has student answers.");
+
                 db.Remove(oldOption);
                 continue;
             }
@@ -96,6 +100,9 @@ public class UpdateExam(IDb db) : IUpdateExam
 
     private void DeleteQuestion(Question question)
     {
+        if (db.Set<Answer>().Any(a => a.QuestionId == question.Id))
+            throw new AppException("Cannot remove a question that has student answers.");
+
         var options = db.Set<QuestionOption>()
             .Where(o => o.QuestionId == question.Id)
             .ToList();
