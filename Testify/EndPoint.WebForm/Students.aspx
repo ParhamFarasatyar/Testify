@@ -28,7 +28,7 @@
             </asp:Panel>
 
             <div class="menu">
-                <asp:LinkButton ID="btnJoinExam" runat="server" CssClass="menu-link add-user-button" OnClick="btnJoinExam_Click" OnClientClick="openJoinExamModal(); return false;">
+                <asp:LinkButton ID="btnJoinExam" runat="server" CssClass="menu-link add-user-button" OnClientClick="openJoinExamModal(); return false;">
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" /><polyline points="10 17 15 12 10 7" /><line x1="15" y1="12" x2="3" y2="12" /></svg>
                     Join Exam
                 </asp:LinkButton>
@@ -73,49 +73,49 @@
         </section>
     </div>
 
-    <div id="joinExamModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="joinExamTitle">
+    <asp:Panel ID="pnlJoinExam" runat="server" ClientIDMode="Static" CssClass="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="joinExamTitle">
         <div class="modal token-modal">
             <div class="modal-header">
                 <h2 id="joinExamTitle">Join Exam</h2>
-                <button type="button" class="close-button" data-close-modal="joinExamModal" aria-label="Close">&times;</button>
+                <asp:LinkButton ID="btnCloseJoinExam" runat="server" CssClass="close-button" CausesValidation="false" aria-label="Close">&times;</asp:LinkButton>
             </div>
             <p class="token-hint">Enter the exam token from your instructor.</p>
             <div class="form-group">
-                <label for="joinExamToken">Exam Token</label>
-                <input type="text" id="joinExamToken" class="form-control" placeholder="exam_..." maxlength="100" autocomplete="off" />
-                <span id="joinExamError" class="validation-message" role="alert"></span>
+                <label for="tboxJoinExamToken">Exam Token</label>
+                <asp:TextBox ID="tboxJoinExamToken" runat="server" ClientIDMode="Static" CssClass="form-control" MaxLength="100" placeholder="exam_..." autocomplete="off" />
+                <asp:Label ID="lblJoinExamError" runat="server" ClientIDMode="Static" CssClass="validation-message" role="alert" />
             </div>
             <div class="modal-actions">
-                <button type="button" class="secondary-button" data-close-modal="joinExamModal">Cancel</button>
-                <button type="button" id="btnSubmitJoinExam" class="submit-button modal-submit">Continue</button>
+                <asp:LinkButton ID="btnCancelJoinExam" runat="server" CssClass="secondary-button" CausesValidation="false">Cancel</asp:LinkButton>
+                <asp:LinkButton ID="btnContinueJoinExam" runat="server" ClientIDMode="Static" CssClass="submit-button modal-submit" OnClick="btnContinueJoinExam_Click" CausesValidation="false">Continue</asp:LinkButton>
             </div>
         </div>
-    </div>
+    </asp:Panel>
 
-    <div id="examPreviewModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="examPreviewHeading">
+    <asp:Panel ID="pnlExamPreview" runat="server" ClientIDMode="Static" CssClass="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="examPreviewHeading">
         <div class="modal token-modal exam-preview-modal">
             <div class="modal-header">
                 <h2 id="examPreviewHeading">Exam Details</h2>
-                <button type="button" class="close-button" data-close-modal="examPreviewModal" aria-label="Close">&times;</button>
+                <asp:LinkButton ID="btnCloseExamPreview" runat="server" CssClass="close-button" OnClick="btnCloseExamPreview_Click" CausesValidation="false" aria-label="Close">&times;</asp:LinkButton>
             </div>
             <p class="token-hint">Check the exam details before you start.</p>
             <div class="exam-preview-list">
-                <div class="exam-preview-item"><span>Title</span><strong id="examPreviewTitle">-</strong></div>
-                <div class="exam-preview-item"><span>Instructor</span><strong id="examPreviewInstructor">-</strong></div>
-                <div class="exam-preview-item"><span>Difficulty</span><strong id="examPreviewDifficulty">-</strong></div>
-                <div class="exam-preview-item"><span>Duration</span><strong id="examPreviewDuration">-</strong></div>
-                <div class="exam-preview-item"><span>Total Score</span><strong id="examPreviewTotalScore">-</strong></div>
+                <div class="exam-preview-item"><span>Title</span><strong><asp:Literal ID="litExamPreviewTitle" runat="server" Mode="Encode" Text="-" /></strong></div>
+                <div class="exam-preview-item"><span>Instructor</span><strong><asp:Literal ID="litExamPreviewInstructor" runat="server" Mode="Encode" Text="-" /></strong></div>
+                <div class="exam-preview-item"><span>Difficulty</span><strong><asp:Literal ID="litExamPreviewDifficulty" runat="server" Mode="Encode" Text="-" /></strong></div>
+                <div class="exam-preview-item"><span>Duration</span><strong><asp:Literal ID="litExamPreviewDuration" runat="server" Mode="Encode" Text="-" /></strong></div>
+                <div class="exam-preview-item"><span>Total Score</span><strong><asp:Literal ID="litExamPreviewTotalScore" runat="server" Mode="Encode" Text="-" /></strong></div>
             </div>
             <div class="exam-preview-description">
                 <span>Description</span>
-                <p id="examPreviewDescription">-</p>
+                <p><asp:Literal ID="litExamPreviewDescription" runat="server" Mode="Encode" Text="-" /></p>
             </div>
             <div class="modal-actions">
-                <button type="button" class="secondary-button" data-close-modal="examPreviewModal">Cancel</button>
-                <button type="button" id="btnStartExam" class="submit-button modal-submit">Start Exam</button>
+                <asp:LinkButton ID="btnCancelExamPreview" runat="server" CssClass="secondary-button" OnClick="btnCancelExamPreview_Click" CausesValidation="false">Cancel</asp:LinkButton>
+                <asp:LinkButton ID="btnStartExam" runat="server" ClientIDMode="Static" CssClass="submit-button modal-submit" OnClick="btnStartExam_Click" CausesValidation="false">Start Exam</asp:LinkButton>
             </div>
         </div>
-    </div>
+    </asp:Panel>
 
     <script src="./Assets/Scripts/JoinExamScript.js"></script>
 </asp:Content>
