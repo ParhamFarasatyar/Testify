@@ -11,4 +11,6 @@ public interface IExamDataAccess
     Exam GetById(int id);
 
     void Update(Exam exam);
+
+    Exam GetExamByToken(string token);
 }
