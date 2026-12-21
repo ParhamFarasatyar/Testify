@@ -103,7 +103,7 @@
                 <div class="exam-preview-item"><span>Title</span><strong><asp:Literal ID="litExamPreviewTitle" runat="server" Mode="Encode" Text="-" /></strong></div>
                 <div class="exam-preview-item"><span>Instructor</span><strong><asp:Literal ID="litExamPreviewInstructor" runat="server" Mode="Encode" Text="-" /></strong></div>
                 <div class="exam-preview-item"><span>Difficulty</span><strong><asp:Literal ID="litExamPreviewDifficulty" runat="server" Mode="Encode" Text="-" /></strong></div>
-                <div class="exam-preview-item"><span>Duration</span><strong><asp:Literal ID="litExamPreviewDuration" runat="server" Mode="Encode" Text="-" /></strong></div>
+                <div class="exam-preview-item"><span>Duration</span><strong><asp:Literal ID="litExamPreviewDuration" runat="server" Mode="Encode" Text="-" /> min</strong></div>
                 <div class="exam-preview-item"><span>Total Score</span><strong><asp:Literal ID="litExamPreviewTotalScore" runat="server" Mode="Encode" Text="-" /></strong></div>
             </div>
             <div class="exam-preview-description">
