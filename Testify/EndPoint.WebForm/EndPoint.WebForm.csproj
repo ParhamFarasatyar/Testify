@@ -102,8 +102,10 @@
     </ItemGroup>
     <ItemGroup>
         <Content Include="AccessDenied.aspx"/>
+        <Content Include="AttemptExam.aspx"/>
         <Content Include="AddUser.aspx"/>
         <Content Include="Administrator.aspx"/>
+        <Content Include="Assets\Scripts\AttemptExamScript.js"/>
         <Content Include="Assets\Scripts\CreateExamScript.js"/>
         <Content Include="Assets\Scripts\EditExamScript.js"/>
         <Content Include="Assets\Scripts\ExamTokenScript.js"/>
@@ -112,6 +114,7 @@
         <Content Include="Assets\Scripts\PageLoaderScript.js"/>
         <Content Include="Assets\Scripts\ToastScript.js"/>
         <Content Include="Assets\Styles\AccessDeniedStyle.css"/>
+        <Content Include="Assets\Styles\AttemptExamStyle.css"/>
         <Content Include="Assets\Styles\AddUserStyle.css"/>
         <Content Include="Assets\Styles\AdministratorStyle.css"/>
         <Content Include="Assets\Styles\CreateExamStyle.css"/>
@@ -165,6 +168,13 @@
         </Compile>
         <Compile Include="Administrator.aspx.designer.cs">
             <DependentUpon>Administrator.aspx</DependentUpon>
+        </Compile>
+        <Compile Include="AttemptExam.aspx.cs">
+            <DependentUpon>AttemptExam.aspx</DependentUpon>
+            <SubType>ASPXCodeBehind</SubType>
+        </Compile>
+        <Compile Include="AttemptExam.aspx.designer.cs">
+            <DependentUpon>AttemptExam.aspx</DependentUpon>
         </Compile>
         <Compile Include="Commons\AdminBasePage.cs">
             <SubType>ASPXCodeBehind</SubType>

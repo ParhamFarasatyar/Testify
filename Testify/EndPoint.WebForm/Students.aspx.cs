@@ -1,9 +1,14 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Linq;
+using System.Web.UI.WebControls;
 using EndPoint.WebForm.Commons;
 using EndPoint.WebForm.Cookies;
+using EndPoint.WebForm.PageInfos;
 using EndPoint.WebForm.ToastNotifications;
+using Testify.Application.BaseInfos.ExamAttemptsManagement.CheckStudentExamAttempt;
 using Testify.Application.BaseInfos.ExamAttemptsManagement.GetAllExamAttempts;
+using Testify.Application.BaseInfos.ExamAttemptsManagement.GetExamAttemptById;
 using Testify.Application.BaseInfos.ExamManagement.GetExamByToken;
 using Testify.Application.BaseInfos.UserManagement.GetUserById;
 using Testify.Application.Common.GetPage;
@@ -17,6 +22,12 @@ public partial class Students : StudentBasePage
         get => ViewState["CurrentPage"] is null ? 1 : (int)ViewState["CurrentPage"];
         set => ViewState["CurrentPage"] = value;
     }
+
+    private int ExamId
+    {
+        get => ViewState["ExamId"] is null ? 0 : (int)ViewState["ExamId"];
+        set => ViewState["ExamId"] = value;
+    }
     
     public IGetUserById GetUserById { get; set; }
     
@@ -26,10 +37,17 @@ public partial class Students : StudentBasePage
     
     public IGetExamByToken GetExamByToken { get; set; }
 
+    public IGetExamAttemptById GetExamAttemptById { get; set; }
+
+    public ICheckStudentExamAttempt CheckStudentExamAttempt { get; set; }
+
     protected void Page_Load(object sender, EventArgs e)
     {
         if (!IsPostBack)
+        {
+            SessionToast.ShowSessionMessage(this);
             CurrentPage = 1;
+        }
         
         BindExamAttempts();
     }
@@ -97,6 +115,7 @@ public partial class Students : StudentBasePage
             var response = GetExamByToken.Execute(token);
 
             pnlExamPreview.CssClass += " active";
+            ViewState["ExamId"] = response.Id;
             litExamPreviewTitle.Text = response.Title;
             litExamPreviewDescription.Text = response.Description;
             litExamPreviewInstructor.Text = response.InstructorFullName;
@@ -118,6 +137,69 @@ public partial class Students : StudentBasePage
 
     protected void btnStartExam_Click(object sender, EventArgs e)
     {
+        TryCatchException(() =>
+        {
+            var check = CheckStudentExamAttempt.Execute(new ICheckStudentExamAttempt.Request
+            {
+                ExamId = ExamId,
+                StudentId = AuthCookie.Get().UserId
+            });
+
+            if (check.HasAttempted)
+            {
+                Toast.Error(this, "You have already attempted this exam.", 3000);
+                pnlExamPreview.CssClass = pnlExamPreview.CssClass.Replace("active", "").Trim();
+                return;
+            }
+
+            RedirectTo(PageInfo.AttemptExam.Format(ExamId));
+        }, this);
+    }
+
+    protected void gvAnswers_RowCommand(object sender, GridViewCommandEventArgs e)
+    {
+        if (e.CommandName != "ViewDetail")
+            return;
+
+        if (!int.TryParse(e.CommandArgument?.ToString(), out var attemptId))
+            return;
+
+        TryCatchException(() =>
+        {
+            var response = GetExamAttemptById.Execute(new IGetExamAttemptById.Request
+            {
+                AttemptId = attemptId,
+                StudentId = AuthCookie.Get().UserId
+            });
+
+            litDetailExamTitle.Text = response.ExamTitle;
+            litDetailInstructor.Text = response.InstructorFullName;
+            litDetailDate.Text = response.Date.ToString("yyyy-MM-dd HH:mm");
+            litDetailScore.Text = $"{response.EarnedScore} / {response.TotalScore}";
+            litDetailRating.Text = response.Rate > 0 ? response.Rate.ToString() : "No rating yet";
+            litDetailAnswers.Text = BuildAnswersText(response.Answers);
+
+            pnlAttemptDetail.CssClass = "modal-overlay active";
+        }, this);
+    }
+
+    protected void btnCloseAttemptDetail_Click(object sender, EventArgs e)
+    {
+        pnlAttemptDetail.CssClass = "modal-overlay";
+    }
+
+    private static string BuildAnswersText(List<IGetExamAttemptById.AnswerItem> answers)
+    {
+        if (answers is null || answers.Count == 0)
+            return "No answers.";
+
+        return string.Join(Environment.NewLine, answers.Select((answer, index) =>
+        {
+            var selected = answer.SelectedOption ?? "No answer";
+            var status = answer.IsCorrect ? "Correct" : "Wrong";
+
+            return $"{index + 1}. {answer.QuestionTitle}{Environment.NewLine}   Your answer: {selected} ({status})";
+        }));
     }
 
     protected void btnPrevious_Click(object sender, EventArgs e)

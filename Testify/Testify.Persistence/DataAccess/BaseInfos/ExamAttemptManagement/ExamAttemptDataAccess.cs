@@ -7,5 +7,10 @@ namespace Testify.Persistence.DataAccess.BaseInfos.ExamAttemptManagement;
 
 public class ExamAttemptDataAccess(IDb db) : IExamAttemptDataAccess
 {
+    public void Create(ExamAttempt examAttempt)
+    {
+        db.Add(examAttempt);
+    }
+
     public IQueryable<ExamAttempt> GetAll() => db.Query<ExamAttempt>();
 }

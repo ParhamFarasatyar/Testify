@@ -46,7 +46,7 @@
 
             <div class="content-card">
                 <div class="table-wrapper">
-                    <asp:GridView ID="gvAnswers" runat="server" CssClass="data-grid" AutoGenerateColumns="false" EmptyDataText="No answered exams found">
+                    <asp:GridView ID="gvAnswers" runat="server" CssClass="data-grid" AutoGenerateColumns="false" EmptyDataText="No answered exams found" OnRowCommand="gvAnswers_RowCommand">
                         <Columns>
                             <asp:TemplateField HeaderText="Exam"><ItemTemplate><%# Eval("Title") %></ItemTemplate></asp:TemplateField>
                             <asp:TemplateField HeaderText="Instructor"><ItemTemplate><%# Eval("FirstName") %></ItemTemplate></asp:TemplateField>
@@ -114,6 +114,21 @@
                 <asp:LinkButton ID="btnCancelExamPreview" runat="server" CssClass="secondary-button" OnClick="btnCancelExamPreview_Click" CausesValidation="false">Cancel</asp:LinkButton>
                 <asp:LinkButton ID="btnStartExam" runat="server" ClientIDMode="Static" CssClass="submit-button modal-submit" OnClick="btnStartExam_Click" CausesValidation="false">Start Exam</asp:LinkButton>
             </div>
+        </div>
+    </asp:Panel>
+
+    <asp:Panel ID="pnlAttemptDetail" runat="server" ClientIDMode="Static" CssClass="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="attemptDetailHeading">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="attemptDetailHeading">Attempt Details</h2>
+                <asp:LinkButton ID="btnCloseAttemptDetail" runat="server" CssClass="close-button" OnClick="btnCloseAttemptDetail_Click" CausesValidation="false" aria-label="Close">&times;</asp:LinkButton>
+            </div>
+            <div class="detail-item"><label>Exam</label><pre><asp:Literal ID="litDetailExamTitle" runat="server" Mode="Encode" Text="-" /></pre></div>
+            <div class="detail-item"><label>Instructor</label><pre><asp:Literal ID="litDetailInstructor" runat="server" Mode="Encode" Text="-" /></pre></div>
+            <div class="detail-item"><label>Date</label><pre><asp:Literal ID="litDetailDate" runat="server" Mode="Encode" Text="-" /></pre></div>
+            <div class="detail-item"><label>Score</label><pre><asp:Literal ID="litDetailScore" runat="server" Mode="Encode" Text="-" /></pre></div>
+            <div class="detail-item"><label>Rating</label><pre><asp:Literal ID="litDetailRating" runat="server" Mode="Encode" Text="-" /></pre></div>
+            <div class="detail-item"><label>Answers</label><pre><asp:Literal ID="litDetailAnswers" runat="server" Mode="Encode" Text="-" /></pre></div>
         </div>
     </asp:Panel>
 

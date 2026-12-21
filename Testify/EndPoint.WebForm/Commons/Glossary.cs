@@ -10,6 +10,8 @@ public static class Glossary
 
     public const string Admin = "Admin Page";
 
+    public const string AttemptExam = "Attempt Exam Page";
+
     public const string EditExam = "Edit Exam Page";
 
     public const string EditUser = "Edit User Page";

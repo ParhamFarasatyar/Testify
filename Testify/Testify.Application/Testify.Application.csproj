@@ -52,8 +52,14 @@
         <Reference Include="System.Xml"/>
     </ItemGroup>
     <ItemGroup>
+        <Compile Include="BaseInfos\ExamAttemptsManagement\CheckStudentExamAttempt\CheckStudentExamAttempt.cs" />
+        <Compile Include="BaseInfos\ExamAttemptsManagement\CheckStudentExamAttempt\ICheckStudentExamAttempt.cs" />
         <Compile Include="BaseInfos\ExamAttemptsManagement\GetAllExamAttempts\GetAllExamAttempts.cs" />
         <Compile Include="BaseInfos\ExamAttemptsManagement\GetAllExamAttempts\IGetAllExamAttempts.cs" />
+        <Compile Include="BaseInfos\ExamAttemptsManagement\GetExamAttemptById\GetExamAttemptById.cs" />
+        <Compile Include="BaseInfos\ExamAttemptsManagement\GetExamAttemptById\IGetExamAttemptById.cs" />
+        <Compile Include="BaseInfos\ExamAttemptsManagement\SubmitExamAttempt\ISubmitExamAttempt.cs" />
+        <Compile Include="BaseInfos\ExamAttemptsManagement\SubmitExamAttempt\SubmitExamAttempt.cs" />
         <Compile Include="BaseInfos\ExamManagement\CreateExam\CreateExam.cs" />
         <Compile Include="BaseInfos\ExamManagement\CreateExam\ICreateExam.cs" />
         <Compile Include="BaseInfos\ExamManagement\DeleteExam\DeleteExam.cs" />
@@ -62,6 +68,9 @@
         <Compile Include="BaseInfos\ExamManagement\GetExamById\IGetExamById.cs" />
         <Compile Include="BaseInfos\ExamManagement\GetExamByToken\GetExamByToken.cs" />
         <Compile Include="BaseInfos\ExamManagement\GetExamByToken\IGetExamByToken.cs" />
+        <Compile Include="BaseInfos\ExamManagement\InstructorRatingCalculator.cs" />
+        <Compile Include="BaseInfos\ExamManagement\RateExam\IRateExam.cs" />
+        <Compile Include="BaseInfos\ExamManagement\RateExam\RateExam.cs" />
         <Compile Include="BaseInfos\ExamManagement\SearchExams\ISearchExams.cs" />
         <Compile Include="BaseInfos\ExamManagement\UpdateExam\IUpdateExam.cs" />
         <Compile Include="BaseInfos\ExamManagement\UpdateExam\UpdateExam.cs" />
@@ -69,6 +78,7 @@
         <Compile Include="BaseInfos\GetPage\GetPage.cs" />
         <Compile Include="BaseInfos\GetPage\IGetPage.cs" />
         <Compile Include="BaseInfos\IExamAttemptDataAccess.cs" />
+        <Compile Include="BaseInfos\IAnswerDataAccess.cs" />
         <Compile Include="BaseInfos\IExamDataAccess.cs" />
         <Compile Include="BaseInfos\ILogDataAccess.cs" />
         <Compile Include="BaseInfos\IPersonDataAccess.cs" />

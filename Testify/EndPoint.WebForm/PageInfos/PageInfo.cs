@@ -14,6 +14,8 @@ public static class PageInfo
 
     public static readonly PageInfoModel Admin = new(Glossary.Admin, Base + "Administrator.aspx");
 
+    public static readonly PageInfoModel AttemptExam = new(Glossary.AttemptExam, Base + "AttemptExam.aspx?id={0}");
+
     public static readonly PageInfoModel EditExam = new(Glossary.EditExam, Base + "EditExam.aspx?id={0}");
 
     public static readonly PageInfoModel EditUser = new(Glossary.EditUser, Base + "EditUser.aspx?id={0}");

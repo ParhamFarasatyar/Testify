@@ -1,11 +1,15 @@
 ﻿using Autofac;
 using Testify.Application;
 using Testify.Application.BaseInfos;
+using Testify.Application.BaseInfos.ExamAttemptsManagement.CheckStudentExamAttempt;
 using Testify.Application.BaseInfos.ExamAttemptsManagement.GetAllExamAttempts;
+using Testify.Application.BaseInfos.ExamAttemptsManagement.GetExamAttemptById;
+using Testify.Application.BaseInfos.ExamAttemptsManagement.SubmitExamAttempt;
 using Testify.Application.BaseInfos.ExamManagement.CreateExam;
 using Testify.Application.BaseInfos.ExamManagement.DeleteExam;
 using Testify.Application.BaseInfos.ExamManagement.GetExamById;
 using Testify.Application.BaseInfos.ExamManagement.GetExamByToken;
+using Testify.Application.BaseInfos.ExamManagement.RateExam;
 using Testify.Application.BaseInfos.ExamManagement.SearchExams;
 using Testify.Application.BaseInfos.ExamManagement.UpdateExam;
 using Testify.Application.BaseInfos.PersonManagement.SearchPersons;
@@ -98,7 +102,17 @@ public static class AutofacConfig
 
         builder.RegisterType<ExamAttemptDataAccess>().As<IExamAttemptDataAccess>().InstancePerRequest();
 
+        builder.RegisterType<AnswerDataAccess>().As<IAnswerDataAccess>().InstancePerRequest();
+
+        builder.RegisterType<GetExamAttemptById>().As<IGetExamAttemptById>().InstancePerRequest();
+
+        builder.RegisterType<CheckStudentExamAttempt>().As<ICheckStudentExamAttempt>().InstancePerRequest();
+
         builder.RegisterType<GetExamByToken>().As<IGetExamByToken>().InstancePerRequest();
+
+        builder.RegisterType<SubmitExamAttempt>().As<ISubmitExamAttempt>().InstancePerRequest();
+
+        builder.RegisterType<RateExam>().As<IRateExam>().InstancePerRequest();
 
         return builder.Build();
     }
