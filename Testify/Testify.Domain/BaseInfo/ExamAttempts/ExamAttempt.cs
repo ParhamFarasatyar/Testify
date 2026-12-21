@@ -19,9 +19,17 @@ public class ExamAttempt : IEntity
     
     public User  Student { get; set; }
     
-    public int ExamId { get; set; }
+    public int? ExamId { get; set; }
     
     public Exam Exam { get; set; }
+    
+    public string ExamTitle { get; set; }
+    
+    public string InstructorFullName { get; set; }
+    
+    public int TotalScore { get; set; }
+    
+    public int Rate { get; set; }
     
     public List<Answer> Answers { get; set; }
     

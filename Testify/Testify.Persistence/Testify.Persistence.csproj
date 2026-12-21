@@ -119,6 +119,10 @@
         <Compile Include="Migrations\202612200816021_ConfigureExamAttemptAndExamProperty.Designer.cs">
           <DependentUpon>202612200816021_ConfigureExamAttemptAndExamProperty.cs</DependentUpon>
         </Compile>
+        <Compile Include="Migrations\202612210851123_KeepAttemptsAfterExamDelete.cs" />
+        <Compile Include="Migrations\202612210851123_KeepAttemptsAfterExamDelete.Designer.cs">
+            <DependentUpon>202612210851123_KeepAttemptsAfterExamDelete.cs</DependentUpon>
+        </Compile>
         <Compile Include="Migrations\Configuration.cs" />
         <Compile Include="Properties\AssemblyInfo.cs" />
     </ItemGroup>
@@ -169,6 +173,9 @@
         </EmbeddedResource>
         <EmbeddedResource Include="Migrations\202612200816021_ConfigureExamAttemptAndExamProperty.resx">
           <DependentUpon>202612200816021_ConfigureExamAttemptAndExamProperty.cs</DependentUpon>
+        </EmbeddedResource>
+        <EmbeddedResource Include="Migrations\202612210851123_KeepAttemptsAfterExamDelete.resx">
+            <DependentUpon>202612210851123_KeepAttemptsAfterExamDelete.cs</DependentUpon>
         </EmbeddedResource>
     </ItemGroup>
     <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets"/>

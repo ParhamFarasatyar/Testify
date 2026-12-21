@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Linq;
+using Testify.Domain.BaseInfo.ExamAttempts;
 using Testify.Domain.BaseInfo.Exams;
 using Testify.Domain.Exceptions;
 
@@ -24,6 +25,10 @@ public class RateExam(IDb db) : IRateExam
             throw new AppException("Exam not found.");
 
         exam.Rate = request.Rate;
+
+        foreach (var attempt in db.Set<ExamAttempt>().Where(item => item.ExamId == request.ExamId))
+            attempt.Rate = request.Rate;
+
         db.SaveChanges();
 
         InstructorRatingCalculator.Recalculate(db, exam.InstructorId);

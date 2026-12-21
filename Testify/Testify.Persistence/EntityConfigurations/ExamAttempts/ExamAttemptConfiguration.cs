@@ -1,6 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations.Schema;
-using System.Data.Entity.Infrastructure.Annotations;
-using System.Data.Entity.ModelConfiguration;
+﻿using System.Data.Entity.ModelConfiguration;
 using Testify.Domain.BaseInfo.ExamAttempts;
 
 namespace Testify.Persistence.EntityConfigurations.ExamAttempts;
@@ -14,33 +12,21 @@ public class ExamAttemptConfiguration : EntityTypeConfiguration<ExamAttempt>
         HasKey(x => x.Id);
 
         HasRequired(x => x.Student).WithMany().HasForeignKey(x => x.StudentId);
-        Property(x => x.StudentId).HasColumnAnnotation(
-            IndexAnnotation.AnnotationName,
-            new IndexAnnotation(
-                new IndexAttribute("IX_ExamAttempt_Student_Exam")
-                {
-                    IsUnique = true,
-                    Order = 1
-                }
-            )
-        );
 
-        HasRequired(x => x.Exam)
+        HasOptional(x => x.Exam)
             .WithMany(e => e.Attempts)
             .HasForeignKey(x => x.ExamId)
             .WillCascadeOnDelete(false);
-        Property(x => x.ExamId).HasColumnAnnotation(
-            IndexAnnotation.AnnotationName,
-            new IndexAnnotation(
-                new IndexAttribute("IX_ExamAttempt_Student_Exam")
-                {
-                    IsUnique = true,
-                    Order = 2
-                }
-            )
-        );
 
         HasMany(x => x.Answers).WithRequired(a => a.ExamAttempt).HasForeignKey(a => a.ExamAttemptId);
+
+        Property(x => x.ExamTitle).IsRequired().HasMaxLength(50);
+
+        Property(x => x.InstructorFullName).IsOptional().HasMaxLength(200);
+
+        Property(x => x.TotalScore).IsRequired();
+
+        Property(x => x.Rate).IsRequired();
 
         Property(x => x.EarnedScore).IsRequired();
     }

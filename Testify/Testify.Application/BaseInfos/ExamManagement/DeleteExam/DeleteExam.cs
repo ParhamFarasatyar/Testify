@@ -21,7 +21,20 @@ public class DeleteExam(IDb db) : IDeleteExam
             return;
 
         foreach (var attempt in exam.Attempts.ToList())
-            db.Remove(attempt);
+        {
+            attempt.ExamId = null;
+            attempt.Exam = null;
+
+            foreach (var answer in attempt.Answers.ToList())
+            {
+                answer.QuestionId = null;
+                answer.Question = null;
+                answer.QuestionOptionId = null;
+                answer.QuestionOption = null;
+            }
+        }
+
+        db.SaveChanges();
 
         foreach (var question in exam.Questions.ToList())
             db.Remove(question);

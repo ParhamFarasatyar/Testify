@@ -48,8 +48,8 @@
                 <div class="table-wrapper">
                     <asp:GridView ID="gvAnswers" runat="server" CssClass="data-grid" AutoGenerateColumns="false" EmptyDataText="No answered exams found" OnRowCommand="gvAnswers_RowCommand">
                         <Columns>
-                            <asp:TemplateField HeaderText="Exam"><ItemTemplate><%# Eval("Title") %></ItemTemplate></asp:TemplateField>
-                            <asp:TemplateField HeaderText="Instructor"><ItemTemplate><%# Eval("FirstName") %></ItemTemplate></asp:TemplateField>
+                            <asp:TemplateField HeaderText="Exam"><ItemTemplate><%# Eval("ExamTitle") %></ItemTemplate></asp:TemplateField>
+                            <asp:TemplateField HeaderText="Instructor"><ItemTemplate><%# Eval("InstructorFullName") %></ItemTemplate></asp:TemplateField>
                             <asp:TemplateField HeaderText="Date"><ItemTemplate><%# Eval("Date", "{0:yyyy-MM-dd}") %></ItemTemplate></asp:TemplateField>
                             <asp:TemplateField HeaderText="Score"><ItemTemplate><%# Eval("EarnedScore") %> / <%# Eval("TotalScore") %></ItemTemplate></asp:TemplateField>
                             <asp:TemplateField HeaderText="Rating"><ItemTemplate><%# Eval("Rate") %></ItemTemplate></asp:TemplateField>

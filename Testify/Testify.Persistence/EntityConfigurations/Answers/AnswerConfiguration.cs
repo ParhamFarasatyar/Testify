@@ -1,6 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations.Schema;
-using System.Data.Entity.Infrastructure.Annotations;
-using System.Data.Entity.ModelConfiguration;
+﻿using System.Data.Entity.ModelConfiguration;
 using Testify.Domain.BaseInfo.Answers;
 
 namespace Testify.Persistence.EntityConfigurations.Answers;
@@ -13,7 +11,7 @@ public class AnswerConfiguration : EntityTypeConfiguration<Answer>
 
         HasKey(a => a.Id);
 
-        HasRequired(a => a.Question)
+        HasOptional(a => a.Question)
             .WithMany(q => q.Answers)
             .HasForeignKey(a => a.QuestionId)
             .WillCascadeOnDelete(false);
@@ -22,26 +20,10 @@ public class AnswerConfiguration : EntityTypeConfiguration<Answer>
             .WithMany()
             .HasForeignKey(a => a.QuestionOptionId);
 
-        Property(a => a.ExamAttemptId).HasColumnAnnotation(
-            IndexAnnotation.AnnotationName,
-            new IndexAnnotation(
-                new IndexAttribute("IX_Answer_ExamAttempt_Question")
-                {
-                    IsUnique = true,
-                    Order = 1
-                }
-            )
-        );
+        Property(a => a.QuestionTitle).IsRequired().HasMaxLength(50);
 
-        Property(a => a.QuestionId).HasColumnAnnotation(
-            IndexAnnotation.AnnotationName,
-            new IndexAnnotation(
-                new IndexAttribute("IX_Answer_ExamAttempt_Question")
-                {
-                    IsUnique = true,
-                    Order = 2
-                }
-            )
-        );
+        Property(a => a.SelectedOption).IsOptional().HasMaxLength(200);
+
+        Property(a => a.IsCorrect).IsRequired();
     }
 }

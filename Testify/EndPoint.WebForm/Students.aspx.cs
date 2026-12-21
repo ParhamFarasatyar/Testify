@@ -70,12 +70,12 @@ public partial class Students : StudentBasePage
         var resultList = response.Items.Select(i => new
         {
             i.Id,
-            i.Exam.Title,
-            i.Exam.Instructor.Person.FirstName,
+            i.ExamTitle,
+            i.InstructorFullName,
             i.Date,
             i.EarnedScore,
-            i.Exam.TotalScore,
-            i.Exam.Rate
+            i.TotalScore,
+            i.Rate
         }).ToList();
 
         gvAnswers.DataSource = resultList;

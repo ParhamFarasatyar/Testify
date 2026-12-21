@@ -1,17 +1,12 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Linq;
-using Testify.Application.BaseInfos.ExamManagement.GetExamById;
 using Testify.Domain.Exceptions;
 
 namespace Testify.Application.BaseInfos.ExamAttemptsManagement.GetExamAttemptById;
 
 public class GetExamAttemptById(
     IExamAttemptDataAccess examAttemptDataAccess,
-    IAnswerDataAccess answerDataAccess,
-    IGetExamById getExamById,
-    IUserDataAccess userDataAccess,
-    IPersonDataAccess personDataAccess) : IGetExamAttemptById
+    IAnswerDataAccess answerDataAccess) : IGetExamAttemptById
 {
     public IGetExamAttemptById.Response Execute(IGetExamAttemptById.Request request)
     {
@@ -27,39 +22,24 @@ public class GetExamAttemptById(
         if (attempt is null)
             throw new AppException("Attempt not found.");
 
-        var exam = getExamById.Execute(attempt.ExamId);
-        var instructorUser = userDataAccess.GetById(exam.InstructorId);
-
-        if (instructorUser is null)
-            throw new AppException("Instructor not found.");
-
-        var instructor = personDataAccess.GetById(instructorUser.PersonId);
-
         var answers = answerDataAccess.GetByExamAttemptId(attempt.Id)
             .ToList()
-            .Select(answer =>
+            .Select(answer => new IGetExamAttemptById.AnswerItem
             {
-                var question = exam.Questions.SingleOrDefault(item => item.Id == answer.QuestionId);
-                var option = question?.Options
-                    .SingleOrDefault(item => item.Id == answer.QuestionOptionId);
-
-                return new IGetExamAttemptById.AnswerItem
-                {
-                    QuestionTitle = question?.Title ?? "-",
-                    SelectedOption = option?.Content,
-                    IsCorrect = option?.IsCorrect == true
-                };
+                QuestionTitle = answer.QuestionTitle ?? "-",
+                SelectedOption = answer.SelectedOption,
+                IsCorrect = answer.IsCorrect
             }).ToList();
 
         return new IGetExamAttemptById.Response
         {
             AttemptId = attempt.Id,
-            ExamTitle = exam.Title,
-            InstructorFullName = $"{instructor.FirstName} {instructor.LastName}".Trim(),
+            ExamTitle = attempt.ExamTitle,
+            InstructorFullName = attempt.InstructorFullName,
             Date = attempt.Date,
             EarnedScore = attempt.EarnedScore,
-            TotalScore = exam.TotalScore > 0 ? exam.TotalScore : exam.Questions.Sum(question => question.Grade),
-            Rate = exam.Rate,
+            TotalScore = attempt.TotalScore,
+            Rate = attempt.Rate,
             Answers = answers
         };
     }

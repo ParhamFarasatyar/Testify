@@ -6,6 +6,7 @@ using Testify.Application.BaseInfos.ExamManagement;
 using Testify.Application.BaseInfos.ExamManagement.GetExamById;
 using Testify.Domain.BaseInfo.Answers;
 using Testify.Domain.BaseInfo.ExamAttempts;
+using Testify.Domain.BaseInfo.Persons;
 using Testify.Domain.BaseInfo.Users;
 using Testify.Domain.Exceptions;
 
@@ -60,7 +61,10 @@ public class SubmitExamAttempt(
             answers.Add(new Answer
             {
                 QuestionId = question.Id,
-                QuestionOptionId = optionId
+                QuestionOptionId = optionId,
+                QuestionTitle = question.Title,
+                SelectedOption = selectedOption?.Content,
+                IsCorrect = selectedOption?.IsCorrect == true
             });
         }
 
@@ -72,10 +76,18 @@ public class SubmitExamAttempt(
         if (earnedScore < 0)
             earnedScore = 0;
 
+        var totalScore = exam.TotalScore > 0
+            ? exam.TotalScore
+            : exam.Questions.Sum(question => question.Grade);
+
         var attempt = new ExamAttempt
         {
             StudentId = request.StudentId,
             ExamId = exam.Id,
+            ExamTitle = exam.Title,
+            InstructorFullName = GetInstructorFullName(exam.InstructorId),
+            TotalScore = totalScore,
+            Rate = exam.Rate,
             EarnedScore = earnedScore,
             Date = DateTime.UtcNow,
             Answers = answers
@@ -88,16 +100,25 @@ public class SubmitExamAttempt(
 
         db.SaveChanges();
 
-        var totalScore = exam.TotalScore > 0
-            ? exam.TotalScore
-            : exam.Questions.Sum(question => question.Grade);
-
         return new ISubmitExamAttempt.Response
         {
             AttemptId = attempt.Id,
             EarnedScore = earnedScore,
             TotalScore = totalScore
         };
+    }
+
+    private string GetInstructorFullName(int instructorId)
+    {
+        var instructor = (from user in db.Set<User>()
+                          join person in db.Set<Person>() on user.PersonId equals person.Id
+                          where user.Id == instructorId
+                          select person).SingleOrDefault();
+
+        if (instructor is null)
+            return string.Empty;
+
+        return $"{instructor.FirstName} {instructor.LastName}".Trim();
     }
 
     private void AddStudentXp(int studentId, int earnedScore)
