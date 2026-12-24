@@ -49,14 +49,14 @@ public partial class EmailTexttBox : UserControl
     {
         revInput.Enabled = UseRegex;
         revInput.ErrorMessage = RegexErrorMessage ?? string.Empty;
-        revInput.CssClass = ValidatorsCssClass ?? string.Empty;
+        revInput.CssClass = string.IsNullOrWhiteSpace(ValidatorsCssClass) ? "validation-message" : ValidatorsCssClass;
     }
 
     private void ConfigureRequiredValidator()
     {
         rfvInput.Enabled = IsRequired;
         rfvInput.ErrorMessage = RequiredErrorMessage ?? string.Empty;
-        rfvInput.CssClass = ValidatorsCssClass ?? string.Empty;
+        rfvInput.CssClass = string.IsNullOrWhiteSpace(ValidatorsCssClass) ? "validation-message" : ValidatorsCssClass;
     }
 
     private void ConfigureTextBox()

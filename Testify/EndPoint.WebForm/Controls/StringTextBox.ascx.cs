@@ -37,6 +37,6 @@ public partial class StringTextBox : UserControl
         tboxInput.MaxLength = MaxLength;
         rfvInput.Enabled = IsRequired;
         rfvInput.ErrorMessage = RequiredErrorMessage ?? string.Empty;
-        rfvInput.CssClass = ValidatorsCssClass ?? string.Empty;
+        rfvInput.CssClass = string.IsNullOrWhiteSpace(ValidatorsCssClass) ? "validation-message" : ValidatorsCssClass;
     }
 }

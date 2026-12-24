@@ -293,7 +293,7 @@ main {
 
 .password-toggle {
     position: absolute;
-    top: 50%;
+    top: 8px;
     right: 12px;
     display: flex;
     align-items: center;
@@ -305,7 +305,6 @@ main {
     background: transparent;
     border: none;
     cursor: pointer;
-    transform: translateY(-50%);
     transition: color .2s var(--ease);
 }
 

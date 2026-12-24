@@ -60,13 +60,13 @@ public partial class RangeTextBox : UserControl
         rvInput.ErrorMessage = RangeErrorMessage ?? string.Empty;
         rvInput.MinimumValue = RangeMinValue ?? "0";
         rvInput.MaximumValue = RangeMaxValue ?? "100";
-        rvInput.CssClass = ValidatorsCssClass ?? string.Empty;
+        rvInput.CssClass = string.IsNullOrWhiteSpace(ValidatorsCssClass) ? "validation-message" : ValidatorsCssClass;
     }
 
     private void ConfigureRequiredValidator()
     {
         rfvInput.Enabled = IsRequired;
-        rfvInput.CssClass = ValidatorsCssClass ?? string.Empty;
+        rfvInput.CssClass = string.IsNullOrWhiteSpace(ValidatorsCssClass) ? "validation-message" : ValidatorsCssClass;
         rfvInput.ErrorMessage = RequiredErrorMessage ?? string.Empty;
     }
 
