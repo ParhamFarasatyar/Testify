@@ -18,6 +18,36 @@
 
     var currentIndex = 0;
     var submitted = false;
+    var deadlineAt = 0;
+    var storageKey = "testify_exam_state:" + window.location.pathname + window.location.search;
+
+    function readState() {
+        try {
+            var raw = window.sessionStorage.getItem(storageKey);
+            return raw ? JSON.parse(raw) : null;
+        } catch (e) {
+            return null;
+        }
+    }
+
+    function writeState() {
+        try {
+            window.sessionStorage.setItem(storageKey, JSON.stringify({
+                deadline: deadlineAt,
+                index: currentIndex,
+                answers: collectAnswers()
+            }));
+        } catch (e) {
+            // The browser may block storage. The exam still works without it.
+        }
+    }
+
+    function clearState() {
+        try {
+            window.sessionStorage.removeItem(storageKey);
+        } catch (e) {
+        }
+    }
 
     // Rating stars work on the result modal only.
     function paintStars(value) {
@@ -58,6 +88,7 @@
 
     // After the exam ends, the server opens the result modal. Do not start the timer again.
     if (resultModal && resultModal.classList.contains("active")) {
+        clearState();
         return;
     }
 
@@ -89,6 +120,33 @@
         }
 
         nextButton.textContent = currentIndex === questions.length - 1 ? "Finish Exam" : "Next";
+        writeState();
+    }
+
+    function restoreAnswers(state) {
+        if (!state || !state.answers) {
+            return;
+        }
+
+        for (var a = 0; a < state.answers.length; a++) {
+            var item = state.answers[a];
+
+            if (!item || !item.OptionId) {
+                continue;
+            }
+
+            var question = questionContainer.querySelector('.attempt-question[data-question-id="' + item.QuestionId + '"]');
+
+            if (!question) {
+                continue;
+            }
+
+            var radio = question.querySelector('input[type="radio"][value="' + item.OptionId + '"]');
+
+            if (radio) {
+                radio.checked = true;
+            }
+        }
     }
 
     function collectAnswers() {
@@ -119,6 +177,7 @@
             answersField.value = JSON.stringify(collectAnswers());
         }
 
+        clearState();
         finishButton.click();
     }
 
@@ -140,30 +199,39 @@
         }
     }
 
-    function startTimer() {
-        var minutes = timeLimitField ? parseInt(timeLimitField.value, 10) : 0;
+    function updateTimer() {
+        secondsLeft = Math.max(0, Math.ceil((deadlineAt - Date.now()) / 1000));
+        renderTimer();
+    }
 
-        if (isNaN(minutes) || minutes <= 0) {
+    function startTimer() {
+        if (deadlineAt <= 0) {
+            var minutes = timeLimitField ? parseInt(timeLimitField.value, 10) : 0;
+
+            if (!isNaN(minutes) && minutes > 0) {
+                deadlineAt = Date.now() + minutes * 60 * 1000;
+            } else {
+                return;
+            }
+        }
+
+        updateTimer();
+        writeState();
+
+        if (secondsLeft <= 0) {
+            submitExam();
             return;
         }
 
-        secondsLeft = minutes * 60;
-        renderTimer();
-
         timerId = window.setInterval(function () {
-            secondsLeft--;
+            updateTimer();
 
             if (secondsLeft <= 0) {
-                secondsLeft = 0;
-                renderTimer();
                 window.clearInterval(timerId);
                 timerId = null;
                 submitExam();
-                return;
             }
-
-            renderTimer();
-        }, 1000);
+        }, 250);
     }
 
     if (questions.length === 0) {
@@ -180,8 +248,27 @@
         emptyState.classList.remove("visible");
     }
 
-    showQuestion(0);
+    var savedState = readState();
+
+    restoreAnswers(savedState);
+
+    if (savedState && savedState.deadline) {
+        deadlineAt = savedState.deadline;
+    }
+
+    var startIndex = savedState && typeof savedState.index === "number" &&
+        savedState.index >= 0 && savedState.index < questions.length
+        ? savedState.index
+        : 0;
+
+    showQuestion(startIndex);
     startTimer();
+
+    questionContainer.addEventListener("change", function (event) {
+        if (event.target && event.target.type === "radio") {
+            writeState();
+        }
+    });
 
     nextButton.addEventListener("click", function () {
         if (submitted) {
