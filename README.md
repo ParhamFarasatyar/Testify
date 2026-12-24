@@ -80,7 +80,7 @@ Testify/
 | Security | PBKDF2 (Rfc2898DeriveBytes, SHA-256), `MachineKey` protected auth cookie |
 | Frontend | Vanilla JavaScript, HTML, CSS |
 | Serialization | `JavaScriptSerializer` for exam questions and answers |
-| IDE / Build | Visual Studio, MSBuild |
+| IDE / Build | Visual Studio, MSBuild, JetBrains Rider |
 
 ---
 
